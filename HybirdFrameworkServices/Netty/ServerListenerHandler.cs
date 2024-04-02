@@ -1,9 +1,11 @@
 ﻿using System.Collections.Concurrent;
 using DotNetty.Transport.Channels;
+using HybirdFrameworkCore.Autofac.Attribute;
 using log4net;
 
 namespace HybirdFrameworkServices.Netty
 {
+    [Scope("InstancePerDependency")]
     public class ServerListenerHandler : ChannelHandlerAdapter
     {
         private readonly ILog Log = LogManager.GetLogger(typeof(ServerListenerHandler));
@@ -25,7 +27,6 @@ namespace HybirdFrameworkServices.Netty
         public override void ChannelRegistered(IChannelHandlerContext context)
         {
             base.ChannelRegistered(context);
-            Container[context.Channel.Id] = context.Channel;
             SendClientIp();
             Log.Info("register " + context.Channel);
         }
@@ -33,8 +34,6 @@ namespace HybirdFrameworkServices.Netty
         public override void ChannelUnregistered(IChannelHandlerContext context)
         {
             base.ChannelUnregistered(context);
-            IChannel? o;
-            Container.Remove(context.Channel.Id, out o);
             SendClientIp();
             Log.Info("unregister " + context.Channel);
         }
@@ -42,12 +41,15 @@ namespace HybirdFrameworkServices.Netty
         public override void ChannelActive(IChannelHandlerContext context)
         {
             base.ChannelActive(context);
+            Container[context.Channel.Id] = context.Channel;
             Log.Info("active " + context.Channel);
         }
 
         public override void ChannelInactive(IChannelHandlerContext context)
         {
             base.ChannelInactive(context);
+            IChannel? o;
+            Container.Remove(context.Channel.Id, out o);
             Log.Info("inactive " + context.Channel);
         }
 
@@ -68,4 +70,3 @@ namespace HybirdFrameworkServices.Netty
         }
     }
 }
-

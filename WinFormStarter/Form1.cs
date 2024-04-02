@@ -1,8 +1,8 @@
+using Autofac;
 using HybirdFrameworkEntity;
 using HybirdFrameworkServices.Netty;
 using HybirdFrameworkServices.System;
 using log4net;
-
 
 namespace WinFormStarter;
 
@@ -10,31 +10,39 @@ public partial class Form1 : Form
 {
     private ILog _log = LogManager.GetLogger(typeof(Form1));
     private SysUserServices _sysUserServices;
+
     Encode encode = new Encode();
 
-    private Server server;
+    private Server Server;
+
+
     public Form1(SysUserServices sysUserServices)
     {
         _sysUserServices = sysUserServices;
         InitializeComponent();
     }
 
+
     private void button1_Click(object sender, EventArgs e)
     {
-        _log.Info("this is a test");
-        MessageBox.Show(_sysUserServices.Query().Count.ToString());
+        //_log.Info("this is a test");
+        //MessageBox.Show(_sysUserServices.Query().Count.ToString());
     }
 
-    private void Form1_Load(object sender, EventArgs e)
+    private void FrmChargeResult_Load(object sender, EventArgs e)
     {
-
+        //TcpClientChargerTool tcpClientChargerTool = new TcpClientChargerTool();
+        //tcpClientChargerTool.F_ClientIP = "127.0.0.1";
+        //tcpClientChargerTool.F_ClientPort = 9000;
+        //tcpClientChargerTool.Connect();
     }
 
     private void BtnChrg01Connect_Click(object sender, EventArgs e)
     {
         int port = Convert.ToInt32(txtChargePort.Text);
-        server = new Server(port);
+        Server = new Server(port);
     }
+
     #region
     private void btnCmd1_Click(object sender, EventArgs e)
     {
@@ -52,7 +60,7 @@ public partial class Form1 : Form
         setData[7] = 7;
         byte[] bytes = encode.Send1(type, startAddress, num, setData);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -73,7 +81,7 @@ public partial class Form1 : Form
         setData[7] = 7;
         byte[] bytes = encode.Send3(type, startAddress, setData);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -95,7 +103,7 @@ public partial class Form1 : Form
         setData[7] = 7;
         byte[] bytes = encode.Send5(type, startAddress, num, setData);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -122,7 +130,7 @@ public partial class Form1 : Form
         CMD.DisOrChargeMark = 13;
         byte[] bytes = encode.Send7(CMD);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -134,7 +142,7 @@ public partial class Form1 : Form
         byte sign = 0;
         byte[] bytes = encode.Send113(chargeNum, sign);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -146,7 +154,7 @@ public partial class Form1 : Form
         uint func = 0;
         byte[] bytes = encode.Send201(CMD, func);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -157,7 +165,7 @@ public partial class Form1 : Form
         string fileName = "";
         byte[] bytes = encode.Send1003(fileName);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -168,7 +176,7 @@ public partial class Form1 : Form
         uint fileLength = 0;
         byte[] bytes = encode.Send1005(fileLength);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -179,7 +187,7 @@ public partial class Form1 : Form
         string updata = "";
         byte[] bytes = encode.Send1007(updata);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -190,7 +198,7 @@ public partial class Form1 : Form
         uint Reserved1 = 0;
         byte[] bytes = encode.Send1009(Reserved1);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -201,7 +209,7 @@ public partial class Form1 : Form
         uint Reserved1 = 0;
         byte[] bytes = encode.Send1011(Reserved1);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -213,7 +221,7 @@ public partial class Form1 : Form
         string description = "";
         byte[] bytes = encode.Send1021(results, description);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -225,7 +233,7 @@ public partial class Form1 : Form
         uint startIndex = 0;
         byte[] bytes = encode.Send401(chargingSerialNum, startIndex);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -245,7 +253,7 @@ public partial class Form1 : Form
     {
         byte[] bytes = encode.Send1101();
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -256,7 +264,7 @@ public partial class Form1 : Form
         CMD1103 CMD = new CMD1103();
         byte[] bytes = encode.Send1103(CMD);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -267,7 +275,7 @@ public partial class Form1 : Form
         CMD1105 CMD = new CMD1105();
         byte[] bytes = encode.Send1105(CMD);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -277,7 +285,7 @@ public partial class Form1 : Form
     {
         byte[] bytes = encode.Send1107();
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -288,7 +296,7 @@ public partial class Form1 : Form
         CMD1301 CMD = new CMD1301();
         byte[] bytes = encode.Send1301(CMD);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -299,7 +307,7 @@ public partial class Form1 : Form
         CMD1401 CMD = new CMD1401();
         byte[] bytes = encode.Send1401(CMD);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -310,7 +318,7 @@ public partial class Form1 : Form
         CMD1406 CMD = new CMD1406();
         byte[] bytes = encode.Send1406(CMD);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -323,7 +331,7 @@ public partial class Form1 : Form
         uint value04 = 0;
         byte[] bytes = encode.Send205(value03, value04);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -335,7 +343,7 @@ public partial class Form1 : Form
         string value05 = ";";
         byte[] bytes = encode.Send209(CMD210, value05);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -346,7 +354,7 @@ public partial class Form1 : Form
         CMD203 CMD = new CMD203();
         byte[] bytes = encode.Send203(CMD);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -363,7 +371,7 @@ public partial class Form1 : Form
         ulong value11 = 0;
         byte[] bytes = encode.Send207(CMD208, value06, value07, value08, value09, value10, value11);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -374,7 +382,7 @@ public partial class Form1 : Form
         uint instruct = 0;
         byte[] bytes = encode.Send1001(instruct);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -384,7 +392,7 @@ public partial class Form1 : Form
     {
         byte[] bytes = encode.Send301();
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -394,7 +402,7 @@ public partial class Form1 : Form
     {
         byte[] bytes = encode.Send303();
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
@@ -406,9 +414,14 @@ public partial class Form1 : Form
         uint value05 = 0;
         byte[] bytes = encode.Send221(CMD221, value05);
 
-        if (server != null)
+        if (Server != null)
         {
             Server.Send(bytes);
         }
+    }
+
+    private void BtnCloseConnect_Click(object sender, EventArgs e)
+    {
+        Server.Dispose();
     }
 }

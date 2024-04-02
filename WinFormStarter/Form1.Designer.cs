@@ -1,4 +1,9 @@
-﻿namespace WinFormStarter;
+﻿using static System.Net.Mime.MediaTypeNames;
+using System.Drawing.Printing;
+using System.Windows.Forms;
+using System.Xml.Linq;
+
+namespace WinFormStarter;
 
 partial class Form1
 {
@@ -65,12 +70,14 @@ partial class Form1
         btnCmd1107 = new Button();
         groupBox9 = new GroupBox();
         groupBox3 = new GroupBox();
+        lstBoxConnect = new ListBox();
         label3 = new Label();
         txtDestAddr = new TextBox();
         label2 = new Label();
         txtChargePort = new TextBox();
         BtnCloseConnect = new Button();
         BtnChrg01Connect = new Button();
+        groupBox1 = new GroupBox();
         groupBox5 = new GroupBox();
         lstSendFrameInfo = new ListBox();
         groupBox8 = new GroupBox();
@@ -78,6 +85,7 @@ partial class Form1
         btnCmd3 = new Button();
         btnCmd1 = new Button();
         btnCmd5 = new Button();
+        groupBox2 = new GroupBox();
         groupBox10.SuspendLayout();
         groupBox16.SuspendLayout();
         groupBox15.SuspendLayout();
@@ -94,7 +102,7 @@ partial class Form1
         // 
         // button1
         // 
-        button1.Location = new Point(1087, -2);
+        button1.Location = new Point(1085, 0);
         button1.Margin = new Padding(2, 1, 2, 1);
         button1.Name = "button1";
         button1.Size = new Size(100, 28);
@@ -106,10 +114,10 @@ partial class Form1
         // groupBox10
         // 
         groupBox10.Controls.Add(btnCmd113);
-        groupBox10.Location = new Point(599, 139);
+        groupBox10.Location = new Point(589, 130);
         groupBox10.Name = "groupBox10";
         groupBox10.Size = new Size(136, 65);
-        groupBox10.TabIndex = 169;
+        groupBox10.TabIndex = 157;
         groupBox10.TabStop = false;
         groupBox10.Text = "答充电桩上报充电";
         // 
@@ -128,11 +136,11 @@ partial class Form1
         lstRecvFrameInfo.Anchor = AnchorStyles.None;
         lstRecvFrameInfo.FormattingEnabled = true;
         lstRecvFrameInfo.ItemHeight = 20;
-        lstRecvFrameInfo.Location = new Point(12, 704);
+        lstRecvFrameInfo.Location = new Point(2, 695);
         lstRecvFrameInfo.Margin = new Padding(5);
         lstRecvFrameInfo.Name = "lstRecvFrameInfo";
         lstRecvFrameInfo.Size = new Size(1130, 124);
-        lstRecvFrameInfo.TabIndex = 158;
+        lstRecvFrameInfo.TabIndex = 145;
         // 
         // groupBox16
         // 
@@ -143,10 +151,10 @@ partial class Form1
         groupBox16.Controls.Add(btnCmd1001);
         groupBox16.Controls.Add(btnCmd1003);
         groupBox16.Controls.Add(btnCmd1007);
-        groupBox16.Location = new Point(17, 316);
+        groupBox16.Location = new Point(7, 307);
         groupBox16.Name = "groupBox16";
         groupBox16.Size = new Size(1007, 75);
-        groupBox16.TabIndex = 166;
+        groupBox16.TabIndex = 154;
         groupBox16.TabStop = false;
         groupBox16.Text = "升级命令";
         // 
@@ -224,10 +232,10 @@ partial class Form1
         // 
         groupBox15.Controls.Add(btnCmd421);
         groupBox15.Controls.Add(btnCmd401);
-        groupBox15.Location = new Point(886, 139);
+        groupBox15.Location = new Point(876, 130);
         groupBox15.Name = "groupBox15";
         groupBox15.Size = new Size(271, 75);
-        groupBox15.TabIndex = 167;
+        groupBox15.TabIndex = 155;
         groupBox15.TabStop = false;
         groupBox15.Text = "历史数据";
         // 
@@ -255,10 +263,10 @@ partial class Form1
         // 
         groupBox14.Controls.Add(btnCmd301);
         groupBox14.Controls.Add(btnCmd303);
-        groupBox14.Location = new Point(886, 235);
+        groupBox14.Location = new Point(876, 226);
         groupBox14.Name = "groupBox14";
         groupBox14.Size = new Size(273, 75);
-        groupBox14.TabIndex = 168;
+        groupBox14.TabIndex = 156;
         groupBox14.TabStop = false;
         groupBox14.Text = "直流充电桩BMS信息数据（预留）";
         // 
@@ -290,10 +298,10 @@ partial class Form1
         groupBox13.Controls.Add(btnCmd201);
         groupBox13.Controls.Add(btnCmd203);
         groupBox13.Controls.Add(btnCmd207);
-        groupBox13.Location = new Point(17, 235);
+        groupBox13.Location = new Point(7, 226);
         groupBox13.Name = "groupBox13";
         groupBox13.Size = new Size(858, 75);
-        groupBox13.TabIndex = 163;
+        groupBox13.TabIndex = 151;
         groupBox13.TabStop = false;
         groupBox13.Text = "充电信息数据";
         // 
@@ -361,10 +369,10 @@ partial class Form1
         // 
         groupBox7.Controls.Add(btnCmd1401);
         groupBox7.Controls.Add(btnCmd1406);
-        groupBox7.Location = new Point(743, 404);
+        groupBox7.Location = new Point(733, 395);
         groupBox7.Name = "groupBox7";
         groupBox7.Size = new Size(281, 75);
-        groupBox7.TabIndex = 164;
+        groupBox7.TabIndex = 152;
         groupBox7.TabStop = false;
         groupBox7.Text = "FTP远程升级、FTP日志上传";
         // 
@@ -391,10 +399,10 @@ partial class Form1
         // groupBox6
         // 
         groupBox6.Controls.Add(btnCmd1301);
-        groupBox6.Location = new Point(590, 404);
+        groupBox6.Location = new Point(580, 395);
         groupBox6.Name = "groupBox6";
         groupBox6.Size = new Size(130, 75);
-        groupBox6.TabIndex = 165;
+        groupBox6.TabIndex = 153;
         groupBox6.TabStop = false;
         groupBox6.Text = "白名单报文";
         // 
@@ -414,10 +422,10 @@ partial class Form1
         groupBox4.Controls.Add(btnCmd1101);
         groupBox4.Controls.Add(btnCmd1103);
         groupBox4.Controls.Add(btnCmd1107);
-        groupBox4.Location = new Point(15, 404);
+        groupBox4.Location = new Point(5, 395);
         groupBox4.Name = "groupBox4";
         groupBox4.Size = new Size(562, 75);
-        groupBox4.TabIndex = 162;
+        groupBox4.TabIndex = 150;
         groupBox4.TabStop = false;
         groupBox4.Text = "与计费策略相关的指令";
         // 
@@ -464,16 +472,18 @@ partial class Form1
         // groupBox9
         // 
         groupBox9.Controls.Add(groupBox3);
-        groupBox9.Location = new Point(14, 35);
+        groupBox9.Controls.Add(groupBox1);
+        groupBox9.Location = new Point(4, 26);
         groupBox9.Name = "groupBox9";
         groupBox9.Size = new Size(1161, 98);
-        groupBox9.TabIndex = 161;
+        groupBox9.TabIndex = 149;
         groupBox9.TabStop = false;
         groupBox9.Text = "站控发送指令";
         // 
         // groupBox3
         // 
         groupBox3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        groupBox3.Controls.Add(lstBoxConnect);
         groupBox3.Controls.Add(label3);
         groupBox3.Controls.Add(txtDestAddr);
         groupBox3.Controls.Add(label2);
@@ -485,15 +495,26 @@ partial class Form1
         groupBox3.Margin = new Padding(5);
         groupBox3.Name = "groupBox3";
         groupBox3.Padding = new Padding(5);
-        groupBox3.Size = new Size(685, 63);
+        groupBox3.Size = new Size(1041, 63);
         groupBox3.TabIndex = 80;
         groupBox3.TabStop = false;
         groupBox3.Text = "充电机连接";
         // 
+        // lstBoxConnect
+        // 
+        lstBoxConnect.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        lstBoxConnect.FormattingEnabled = true;
+        lstBoxConnect.ItemHeight = 20;
+        lstBoxConnect.Location = new Point(707, 24);
+        lstBoxConnect.Margin = new Padding(5);
+        lstBoxConnect.Name = "lstBoxConnect";
+        lstBoxConnect.Size = new Size(324, 24);
+        lstBoxConnect.TabIndex = 71;
+        // 
         // label3
         // 
         label3.AutoSize = true;
-        label3.Location = new Point(152, 35);
+        label3.Location = new Point(150, 33);
         label3.Name = "label3";
         label3.Size = new Size(94, 20);
         label3.TabIndex = 20;
@@ -510,7 +531,7 @@ partial class Form1
         // label2
         // 
         label2.AutoSize = true;
-        label2.Location = new Point(15, 33);
+        label2.Location = new Point(13, 31);
         label2.Name = "label2";
         label2.Size = new Size(55, 20);
         label2.TabIndex = 18;
@@ -533,6 +554,7 @@ partial class Form1
         BtnCloseConnect.TabIndex = 14;
         BtnCloseConnect.Text = "关闭服务";
         BtnCloseConnect.UseVisualStyleBackColor = true;
+        BtnCloseConnect.Click += BtnCloseConnect_Click;
         // 
         // BtnChrg01Connect
         // 
@@ -545,16 +567,28 @@ partial class Form1
         BtnChrg01Connect.UseVisualStyleBackColor = true;
         BtnChrg01Connect.Click += BtnChrg01Connect_Click;
         // 
+        // groupBox1
+        // 
+        groupBox1.Font = new Font("微软雅黑", 9F, FontStyle.Regular, GraphicsUnit.Point);
+        groupBox1.Location = new Point(879, 33);
+        groupBox1.Margin = new Padding(5);
+        groupBox1.Name = "groupBox1";
+        groupBox1.Padding = new Padding(5);
+        groupBox1.Size = new Size(274, 57);
+        groupBox1.TabIndex = 79;
+        groupBox1.TabStop = false;
+        groupBox1.Text = "充电机连接状态";
+        // 
         // groupBox5
         // 
         groupBox5.Controls.Add(lstSendFrameInfo);
         groupBox5.Font = new Font("微软雅黑", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        groupBox5.Location = new Point(12, 500);
+        groupBox5.Location = new Point(2, 491);
         groupBox5.Margin = new Padding(5);
         groupBox5.Name = "groupBox5";
         groupBox5.Padding = new Padding(5);
         groupBox5.Size = new Size(1154, 172);
-        groupBox5.TabIndex = 159;
+        groupBox5.TabIndex = 147;
         groupBox5.TabStop = false;
         groupBox5.Text = "发送数据帧信息";
         // 
@@ -563,10 +597,10 @@ partial class Form1
         lstSendFrameInfo.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         lstSendFrameInfo.FormattingEnabled = true;
         lstSendFrameInfo.ItemHeight = 20;
-        lstSendFrameInfo.Location = new Point(16, 32);
+        lstSendFrameInfo.Location = new Point(14, 30);
         lstSendFrameInfo.Margin = new Padding(5);
         lstSendFrameInfo.Name = "lstSendFrameInfo";
-        lstSendFrameInfo.Size = new Size(1113, 124);
+        lstSendFrameInfo.Size = new Size(1115, 124);
         lstSendFrameInfo.TabIndex = 73;
         // 
         // groupBox8
@@ -575,10 +609,10 @@ partial class Form1
         groupBox8.Controls.Add(btnCmd3);
         groupBox8.Controls.Add(btnCmd1);
         groupBox8.Controls.Add(btnCmd5);
-        groupBox8.Location = new Point(15, 139);
+        groupBox8.Location = new Point(5, 130);
         groupBox8.Name = "groupBox8";
         groupBox8.Size = new Size(555, 70);
-        groupBox8.TabIndex = 160;
+        groupBox8.TabIndex = 148;
         groupBox8.TabStop = false;
         groupBox8.Text = "设置/查询工作参数和命令";
         // 
@@ -628,6 +662,19 @@ partial class Form1
         btnCmd5.UseVisualStyleBackColor = true;
         btnCmd5.Click += btnCmd5_Click;
         // 
+        // groupBox2
+        // 
+        groupBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+        groupBox2.Font = new Font("微软雅黑", 9F, FontStyle.Regular, GraphicsUnit.Point);
+        groupBox2.Location = new Point(2, 767);
+        groupBox2.Margin = new Padding(5);
+        groupBox2.Name = "groupBox2";
+        groupBox2.Padding = new Padding(5);
+        groupBox2.Size = new Size(1545, 0);
+        groupBox2.TabIndex = 146;
+        groupBox2.TabStop = false;
+        groupBox2.Text = "接收数据帧信息";
+        // 
         // Form1
         // 
         AutoScaleDimensions = new SizeF(9F, 20F);
@@ -645,11 +692,12 @@ partial class Form1
         Controls.Add(groupBox9);
         Controls.Add(groupBox5);
         Controls.Add(groupBox8);
+        Controls.Add(groupBox2);
         Controls.Add(button1);
         Margin = new Padding(2, 1, 2, 1);
         Name = "Form1";
-        Text = "Form1";
-        Load += Form1_Load;
+        Text = "换电平台";
+        Load += FrmChargeResult_Load;
         groupBox10.ResumeLayout(false);
         groupBox16.ResumeLayout(false);
         groupBox15.ResumeLayout(false);
@@ -665,6 +713,7 @@ partial class Form1
         groupBox8.ResumeLayout(false);
         ResumeLayout(false);
     }
+
 
     #endregion
 
@@ -711,6 +760,8 @@ partial class Form1
     private TextBox txtChargePort;
     private Button BtnCloseConnect;
     private Button BtnChrg01Connect;
+    private GroupBox groupBox1;
+    private ListBox lstBoxConnect;
     private GroupBox groupBox5;
     private ListBox lstSendFrameInfo;
     private GroupBox groupBox8;
@@ -718,4 +769,5 @@ partial class Form1
     private Button btnCmd3;
     private Button btnCmd1;
     private Button btnCmd5;
+    private GroupBox groupBox2;
 }

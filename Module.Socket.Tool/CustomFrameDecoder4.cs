@@ -101,7 +101,7 @@ namespace Module.Socket.Tool
                             new Decode().decode(ipAddress, port, bytes);
                         }
                     }
-                    //ctx.Channel.WriteAsync(bytes);
+                    //ctx.Channel.WriteAndFlushAsync(bytes);
                 }
                 output.Add(bytes);
             }

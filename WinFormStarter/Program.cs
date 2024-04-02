@@ -1,9 +1,10 @@
 using Autofac;
 using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Configuration;
+using HybirdFrameworkServices.System;
+using log4net.Config;
 using SqlSugar;
 using SqlSugar.IOC;
-
 
 namespace WinFormStarter
 {
@@ -23,7 +24,7 @@ static class Program
         // To customize application configuration such as set high DPI settings or default font,
         // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
-        log4net.Config.XmlConfigurator.ConfigureAndWatch(new FileInfo(AppDomain.CurrentDomain.BaseDirectory + @"\log4net.xml"));
+        XmlConfigurator.ConfigureAndWatch(new FileInfo(AppDomain.CurrentDomain.BaseDirectory + @"\log4net.xml"));
         Application.ThreadException += new ThreadExceptionEventHandler(Application_ThreadException);
         // 创建容器
         var builder = new ContainerBuilder();
@@ -49,6 +50,7 @@ static class Program
         builder.RegisterModule(new AutofacModuleRegister());
         // 构建容器
         Container = builder.Build();
+        AppInfo.Container = Container;
         Application.Run(Container.ResolveNamed<Form>("Form1"));
     }
 
