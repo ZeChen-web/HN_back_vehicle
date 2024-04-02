@@ -12,9 +12,9 @@
       }
     ],
     "additionalProbingPaths": [
-      "C:\\Users\\hua\\.dotnet\\store\\|arch|\\|tfm|",
-      "C:\\Users\\hua\\.nuget\\packages",
-      "D:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      "C:\\Users\\CZ\\.dotnet\\store\\|arch|\\|tfm|",
+      "C:\\Users\\CZ\\.nuget\\packages",
+      "D:\\vs2019\\共享组件\\NuGetPackages"
     ],
     "configProperties": {
       "Microsoft.NETCore.DotNetHostPolicy.SetAppPaths": true
