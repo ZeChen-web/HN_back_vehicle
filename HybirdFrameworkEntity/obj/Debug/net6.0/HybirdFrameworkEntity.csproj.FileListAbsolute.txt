@@ -1,0 +1,12 @@
+D:\Desktop\MyFrame\Frame\hybirdMyFrame\HybirdFrameworkEntity\bin\Debug\net6.0\HybirdFrameworkEntity.deps.json
+D:\Desktop\MyFrame\Frame\hybirdMyFrame\HybirdFrameworkEntity\bin\Debug\net6.0\HybirdFrameworkEntity.dll
+D:\Desktop\MyFrame\Frame\hybirdMyFrame\HybirdFrameworkEntity\bin\Debug\net6.0\HybirdFrameworkEntity.pdb
+D:\Desktop\MyFrame\Frame\hybirdMyFrame\HybirdFrameworkEntity\obj\Debug\net6.0\HybirdFrameworkEntity.csproj.AssemblyReference.cache
+D:\Desktop\MyFrame\Frame\hybirdMyFrame\HybirdFrameworkEntity\obj\Debug\net6.0\HybirdFrameworkEntity.GeneratedMSBuildEditorConfig.editorconfig
+D:\Desktop\MyFrame\Frame\hybirdMyFrame\HybirdFrameworkEntity\obj\Debug\net6.0\HybirdFrameworkEntity.AssemblyInfoInputs.cache
+D:\Desktop\MyFrame\Frame\hybirdMyFrame\HybirdFrameworkEntity\obj\Debug\net6.0\HybirdFrameworkEntity.AssemblyInfo.cs
+D:\Desktop\MyFrame\Frame\hybirdMyFrame\HybirdFrameworkEntity\obj\Debug\net6.0\HybirdFrameworkEntity.csproj.CoreCompileInputs.cache
+D:\Desktop\MyFrame\Frame\hybirdMyFrame\HybirdFrameworkEntity\obj\Debug\net6.0\HybirdFrameworkEntity.dll
+D:\Desktop\MyFrame\Frame\hybirdMyFrame\HybirdFrameworkEntity\obj\Debug\net6.0\refint\HybirdFrameworkEntity.dll
+D:\Desktop\MyFrame\Frame\hybirdMyFrame\HybirdFrameworkEntity\obj\Debug\net6.0\HybirdFrameworkEntity.pdb
+D:\Desktop\MyFrame\Frame\hybirdMyFrame\HybirdFrameworkEntity\obj\Debug\net6.0\ref\HybirdFrameworkEntity.dll
