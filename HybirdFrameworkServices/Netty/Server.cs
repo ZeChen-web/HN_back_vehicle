@@ -1,6 +1,7 @@
 ﻿using System.Collections.Concurrent;
 using System.Net;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using System.Threading.Channels;
 using DotNetty.Buffers;
 using DotNetty.Handlers.Logging;
@@ -11,7 +12,6 @@ using DotNetty.Transport.Channels.Sockets;
 using HybirdFrameworkCore.Autofac.Attribute;
 using HybirdFrameworkServices.System;
 using log4net;
-using Module.Socket.Tool;
 
 namespace HybirdFrameworkServices.Netty
 {
@@ -31,7 +31,7 @@ namespace HybirdFrameworkServices.Netty
 
         private int _port = 9000;
 
-        public Server(int port)
+        public void connect(int port)
         {
             _port = port;
             IByteBuffer delimiter = Unpooled.CopiedBuffer(new byte[] { 0xAA, 0xF5 });
@@ -55,12 +55,13 @@ namespace HybirdFrameworkServices.Netty
                                                                       //pipeline.AddLast(msgHandler);
                                                                       //业务handler ，这里是实际处理业务的Handler
 
-                    pipeline.AddLast(new CustomFrameDecoder4(new IByteBuffer[] { delimiter }, false, false));
+                    pipeline.AddLast(new CustomFrameDecoder(new IByteBuffer[] { delimiter }, false, false));
                     pipeline.AddLast(new CustomFrameEncoder());
-
+                    //// 添加客户端连接监控Handler  
+                    //pipeline.AddLast(new ClientConnectionMonitorHandler());
                     //pipeline.AddLast("idleStateHandler", new IdleStateHandler(30, 0, 0)); // 触发读取超时
-                                                                                          //pipeline.AddLast(new ReconnectHandler(this));
-                                                                                          //pipeline.AddLast(new ClientHandler(this));
+                    //pipeline.AddLast(new ReconnectHandler(this));
+                    //pipeline.AddLast(new ClientHandler(this));
                 }));
             Begin(_port);
         }
@@ -81,9 +82,13 @@ namespace HybirdFrameworkServices.Netty
                 channel.WriteAndFlushAsync(bytes);
             }
         }
-
-
-        
+        public void Send(byte[] bytes,string id)
+        {
+            foreach (IChannel channel in _container.Values)
+            {
+                channel.WriteAndFlushAsync(bytes);
+            }
+        }
 
         /// <summary>
         /// ??netty
@@ -92,6 +97,28 @@ namespace HybirdFrameworkServices.Netty
         {
             Log.Info(this + " Dispose");
             bossGroup?.ShutdownGracefullyAsync();
+        }
+        /// <summary>
+        /// 断开连接
+        /// </summary>
+        public void Disconnect(string ip)
+        {
+            Log.Info(this + " Disconnect");
+
+            foreach (IChannel channel in _container.Values)
+            {
+                string input = channel.RemoteAddress.ToString();
+
+                // 正则表达式匹配IPv4地址和端口号  
+                string pattern = @"\[(::ffff:)?(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\]:(\d+)";
+                Match match = Regex.Match(input, pattern);
+
+                // 获取IP地址（不包括IPv6前缀）  
+                string ipAddress = match.Groups[2].Value;
+                if (ip == ipAddress)
+                    channel.DisconnectAsync();
+            }
+
         }
     }
 }

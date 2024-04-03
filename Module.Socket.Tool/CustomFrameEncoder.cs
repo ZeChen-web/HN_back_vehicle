@@ -10,6 +10,9 @@ using System.Threading.Tasks;
 
 namespace Module.Socket.Tool
 {
+    /// <summary>
+    /// 发送数据
+    /// </summary>
     public class CustomFrameEncoder : MessageToByteEncoder<byte[]>
     {
 

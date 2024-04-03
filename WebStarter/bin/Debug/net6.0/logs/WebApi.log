@@ -1,12 +1,4 @@
-﻿2024-04-02 09:30:46,687 INFO 1 Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5034
-2024-04-02 09:30:46,776 INFO 1 Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
-2024-04-02 09:30:46,787 INFO 1 Microsoft.Hosting.Lifetime - Hosting environment: Development
-2024-04-02 09:30:46,791 INFO 1 Microsoft.Hosting.Lifetime - Content root path: D:\lxw\work\pro\c#\hybird_framework\WebStarter\
-2024-04-02 09:32:11,957 INFO 1 Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5034
-2024-04-02 09:32:12,026 INFO 1 Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
-2024-04-02 09:32:12,036 INFO 1 Microsoft.Hosting.Lifetime - Hosting environment: Development
-2024-04-02 09:32:12,045 INFO 1 Microsoft.Hosting.Lifetime - Content root path: D:\lxw\work\pro\c#\hybird_framework\WebStarter\
-2024-04-02 13:21:51,544 INFO 1 Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5034
-2024-04-02 13:21:51,595 INFO 1 Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
-2024-04-02 13:21:51,599 INFO 1 Microsoft.Hosting.Lifetime - Hosting environment: Development
-2024-04-02 13:21:51,601 INFO 1 Microsoft.Hosting.Lifetime - Content root path: D:\Desktop\MyFrame\Frame\hybirdMyFrame\WebStarter\
+﻿2024-04-07 11:50:38,204 INFO 1 Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5034
+2024-04-07 11:50:38,281 INFO 1 Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2024-04-07 11:50:38,286 INFO 1 Microsoft.Hosting.Lifetime - Hosting environment: Development
+2024-04-07 11:50:38,288 INFO 1 Microsoft.Hosting.Lifetime - Content root path: D:\桌面\hybird_framework\hybird_framework\WebStarter\

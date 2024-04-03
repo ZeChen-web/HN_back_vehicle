@@ -1,5 +1,6 @@
 using Autofac;
 using HybirdFrameworkEntity;
+using HybirdFrameworkServices;
 using HybirdFrameworkServices.Netty;
 using HybirdFrameworkServices.System;
 using log4net;
@@ -11,7 +12,7 @@ public partial class Form1 : Form
     private ILog _log = LogManager.GetLogger(typeof(Form1));
     private SysUserServices _sysUserServices;
 
-    Encode encode = new Encode();
+    ChargerMgrTool encode = new ChargerMgrTool();
 
     private Server Server;
 
@@ -26,7 +27,9 @@ public partial class Form1 : Form
     private void button1_Click(object sender, EventArgs e)
     {
         //_log.Info("this is a test");
-        //MessageBox.Show(_sysUserServices.Query().Count.ToString());
+        //var lstSysUserServices = _sysUserServices.Query();
+
+        MessageBox.Show(_sysUserServices.Query().Count.ToString());
     }
 
     private void FrmChargeResult_Load(object sender, EventArgs e)
@@ -40,7 +43,8 @@ public partial class Form1 : Form
     private void BtnChrg01Connect_Click(object sender, EventArgs e)
     {
         int port = Convert.ToInt32(txtChargePort.Text);
-        Server = new Server(port);
+        Server = new Server();
+        Server.connect(port);
     }
 
     #region
@@ -423,5 +427,103 @@ public partial class Form1 : Form
     private void BtnCloseConnect_Click(object sender, EventArgs e)
     {
         Server.Dispose();
+    }
+
+    private void btnCmd101_Click(object sender, EventArgs e)
+    {
+        ushort heartbeatNum = 0;
+        byte[] bytes = encode.Send101(heartbeatNum);
+
+        if (Server != null)
+        {
+            Server.Send(bytes);
+        }
+    }
+
+    private void btnCmd103_Click(object sender, EventArgs e)
+    {
+        byte chargeNum = 0;
+        bool reportMessage = false;
+        byte[] bytes = encode.Send103(chargeNum, reportMessage);
+
+        if (Server != null)
+        {
+            Server.Send(bytes);
+        }
+    }
+
+    private void btnCmd105_Click(object sender, EventArgs e)
+    {
+        CMD105 CMD = new CMD105();
+        byte[] bytes = encode.Send105(CMD);
+
+        if (Server != null)
+        {
+            Server.Send(bytes);
+        }
+    }
+
+    private void btnCmd107_Click(object sender, EventArgs e)
+    {
+        byte[] bytes = encode.Send107();
+
+        if (Server != null)
+        {
+            Server.Send(bytes);
+        }
+    }
+
+    private void btnCmd109_Click(object sender, EventArgs e)
+    {
+        byte[] bytes = encode.Send109();
+
+        if (Server != null)
+        {
+            Server.Send(bytes);
+        }
+    }
+
+    private void btnCmd111_Click(object sender, EventArgs e)
+    {
+        byte messageType = 0;
+        byte[] bytes = encode.Send111(messageType);
+
+        if (Server != null)
+        {
+            Server.Send(bytes);
+        }
+    }
+
+    private void btnCmd1502_Click(object sender, EventArgs e)
+    {
+        uint responseCode = 0;
+        byte[] bytes = encode.Send1502(responseCode);
+
+        if (Server != null)
+        {
+            Server.Send(bytes);
+        }
+    }
+
+    private void btnCmd1504_Click(object sender, EventArgs e)
+    {
+        uint logo = 0;
+        uint successReservedMessageNum = 0;
+        byte[] bytes = encode.Send1504(logo, successReservedMessageNum);
+
+        if (Server != null)
+        {
+            Server.Send(bytes);
+        }
+    }
+
+    private void btnCmd1506_Click(object sender, EventArgs e)
+    {
+        byte[] bytes = encode.Send1506();
+
+        if (Server != null)
+        {
+            Server.Send(bytes);
+        }
     }
 }

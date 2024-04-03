@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using HybirdFrameworkEntity;
+using BatCharging.Service;
 
 namespace Module.Socket.Tool
 {
@@ -81,8 +82,8 @@ namespace Module.Socket.Tool
                     }
 
                     // 取校验和的低8位  
-                    byte b1 = (byte)(checksum & 0xFF);
-                    byte b2 = (byte)(bytes[bytes.Count() - 1] & 0xFF);
+                    //byte b1 = (byte)(checksum & 0xFF);
+                    //byte b2 = (byte)(bytes[bytes.Count() - 1] & 0xFF);
                     if ((byte)(bytes[bytes.Count() - 1] & 0xFF) == (byte)(checksum & 0xFF))
                     {
                         var info = bytes[4];
@@ -94,11 +95,11 @@ namespace Module.Socket.Tool
                             byteList.Remove(8);//移除前面两个长度
                             bytes = byteList.ToArray();
 
-                            new Decode().decode(ipAddress, port, bytes);
+                            new ChargerMgrTool().decode(ipAddress, port, bytes);
                         }
                         else //不加密
                         {
-                            new Decode().decode(ipAddress, port, bytes);
+                            new ChargerMgrTool().decode(ipAddress, port, bytes);
                         }
                     }
                     //ctx.Channel.WriteAndFlushAsync(bytes);
