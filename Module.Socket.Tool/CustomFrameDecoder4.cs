@@ -81,8 +81,8 @@ namespace Module.Socket.Tool
                     }
 
                     // 取校验和的低8位  
-                    byte b1 = (byte)(checksum & 0xFF);
-                    byte b2 = (byte)(bytes[bytes.Count() - 1] & 0xFF);
+                    //byte b1 = (byte)(checksum & 0xFF);
+                    //byte b2 = (byte)(bytes[bytes.Count() - 1] & 0xFF);
                     if ((byte)(bytes[bytes.Count() - 1] & 0xFF) == (byte)(checksum & 0xFF))
                     {
                         var info = bytes[4];
