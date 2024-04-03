@@ -42,7 +42,7 @@ namespace Module.Socket.Tool
                     return;
                 }
 
-                if (buffer.ReadableBytes < frameLengthIndex + 2)
+                if (buffer.ReadableBytes < frameLengthIndex + 7)
                 {
                     // 数据不足，等待更多数据
                     return;
@@ -58,7 +58,7 @@ namespace Module.Socket.Tool
                     return;
                 }
 
-                byte[] bytes = new byte[totalFrameLength];
+                byte[] bytes = new byte[frameLength];
                 buffer.ReadBytes(bytes);
 
                 {
@@ -81,9 +81,9 @@ namespace Module.Socket.Tool
                     }
 
                     // 取校验和的低8位  
-                    //byte b1 = (byte)(checksum & 0xFF);
-                    //byte b2 = bytes[bytes.Count() - 1];
-                    if (bytes[bytes.Count() - 1] == (byte)(checksum & 0xFF))
+                    byte b1 = (byte)(checksum & 0xFF);
+                    byte b2 = (byte)(bytes[bytes.Count() - 1] & 0xFF);
+                    if ((byte)(bytes[bytes.Count() - 1] & 0xFF) == (byte)(checksum & 0xFF))
                     {
                         var info = bytes[4];
                         if ((info & (1 << 1)) != 0)//AES加密
@@ -93,7 +93,7 @@ namespace Module.Socket.Tool
                             byteList.Remove(8);
                             byteList.Remove(8);//移除前面两个长度
                             bytes = byteList.ToArray();
-                            
+
                             new Decode().decode(ipAddress, port, bytes);
                         }
                         else //不加密
