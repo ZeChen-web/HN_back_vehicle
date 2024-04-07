@@ -1,6 +1,7 @@
 using Autofac;
 using HybirdFrameworkEntity;
 using HybirdFrameworkServices;
+using HybirdFrameworkServices.Charger.BatCharging.Manager;
 using HybirdFrameworkServices.Netty;
 using HybirdFrameworkServices.System;
 using log4net;
@@ -47,7 +48,7 @@ public partial class Form1 : Form
         Server.connect(port);
     }
 
-    #region
+    #region 按钮方法
     private void btnCmd1_Click(object sender, EventArgs e)
     {
         byte type = 1;//类型 0-查询/1-设置
@@ -327,8 +328,6 @@ public partial class Form1 : Form
             Server.Send(bytes);
         }
     }
-    #endregion
-
     private void btnCmd205_Click(object sender, EventArgs e)
     {
         uint value03 = 0;
@@ -526,4 +525,5 @@ public partial class Form1 : Form
             Server.Send(bytes);
         }
     }
+    #endregion
 }

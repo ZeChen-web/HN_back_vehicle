@@ -1,4 +1,5 @@
-﻿using DotNetty.Transport.Channels;
+﻿using DotNetty.Buffers;
+using DotNetty.Transport.Channels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,7 +20,6 @@ namespace HybirdFrameworkServices
         public override void HandlerAdded(IChannelHandlerContext ctx)
         {
             Console.WriteLine("Client connected: " + ctx.Channel.RemoteAddress);
-
             string input = ctx.Channel.RemoteAddress.ToString();
 
             // 正则表达式匹配IPv4地址和端口号  
@@ -31,10 +31,12 @@ namespace HybirdFrameworkServices
             switch (ipAddress)
             {
                 case "127.0.0.1":
-                    CmnChargingsEqmInfo._ID = ctx.Channel.Id;
-                    CmnChargingsEqmInfo._CHR0IPADDR = ipAddress;
-                    CmnChargingsEqmInfo._CHR0PORT = Convert.ToInt32(match.Groups[3].Value);
-                    CmnChargingsEqmInfo._CHR01.ChargerNetHeartBeatThread();
+                    CmnChargingsEqmInfo._CHR01.F_ThreadStart = true;
+                    CmnChargingsEqmInfo._CHR01.F_NetConnected = true;
+                    CmnChargingsEqmInfo._CHR01.F_IPAddr = ipAddress;
+                    CmnChargingsEqmInfo._CHR01.F_Port = Convert.ToInt32(match.Groups[3].Value);
+                    CmnChargingsEqmInfo._CHR01.F_RecvingDataTime = DateTime.Now;
+                    CmnChargingsEqmInfo._CHR01.ChargerNetCheckThread();
                     break;
                 case "127.0.0.2":
                     break;
@@ -70,7 +72,9 @@ namespace HybirdFrameworkServices
             switch (ipAddress)
             {
                 case "127.0.0.1":
-                    CmnChargingsEqmInfo._CHR01 = null;
+                    CmnChargingsEqmInfo._CHR01.F_ThreadStart = false;
+                    CmnChargingsEqmInfo._CHR01.F_NetConnected = false;
+                    CmnChargingsEqmInfo._CHR01.F_IsAuthed = false;
                     break;
                 case "127.0.0.2":
                     break;

@@ -58,7 +58,7 @@ namespace HybirdFrameworkServices.Netty
                     pipeline.AddLast(new CustomFrameDecoder(new IByteBuffer[] { delimiter }, false, false));
                     pipeline.AddLast(new CustomFrameEncoder());
                     //// 添加客户端连接监控Handler  
-                    //pipeline.AddLast(new ClientConnectionMonitorHandler());
+                    pipeline.AddLast(new ClientConnectionMonitorHandler());
                     //pipeline.AddLast("idleStateHandler", new IdleStateHandler(30, 0, 0)); // 触发读取超时
                     //pipeline.AddLast(new ReconnectHandler(this));
                     //pipeline.AddLast(new ClientHandler(this));
@@ -82,12 +82,15 @@ namespace HybirdFrameworkServices.Netty
                 channel.WriteAndFlushAsync(bytes);
             }
         }
-        public void Send(byte[] bytes,string id)
+        public void Send(byte[] bytes, IChannelId id)
         {
-            foreach (IChannel channel in _container.Values)
-            {
-                channel.WriteAndFlushAsync(bytes);
-            }
+            //foreach (IChannel channel in _container.Values)
+            //{
+            //    channel.WriteAndFlushAsync(bytes);
+            //}
+
+            if (_container.ContainsKey(id))
+                _container[id].WriteAndFlushAsync(bytes);
         }
 
         /// <summary>

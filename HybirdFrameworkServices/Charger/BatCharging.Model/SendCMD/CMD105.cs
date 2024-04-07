@@ -28,6 +28,8 @@ namespace HybirdFrameworkServices
         public byte LoginVerify { get; set; }
         /// <summary>
         /// 加密标识
+        /// <code>0-不加密</code>
+        /// <code>1-ASE 加密</code>
         /// </summary>
         public byte EncryptionFlag { get; set; }
         /// <summary>

@@ -28,7 +28,6 @@ namespace HybirdFrameworkServices
 
         protected override void Decode(IChannelHandlerContext ctx, IByteBuffer buffer, List<object> output)
         {
-
             // 查找分隔符
             IByteBuffer delimiter = FindDelimiter(buffer);
             if (delimiter != null)
@@ -62,18 +61,6 @@ namespace HybirdFrameworkServices
                 buffer.ReadBytes(bytes);
 
                 {
-                    string input = ctx.Channel.RemoteAddress.ToString();
-
-                    // 正则表达式匹配IPv4地址和端口号  
-                    string pattern = @"\[(::ffff:)?(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\]:(\d+)";
-                    Match match = Regex.Match(input, pattern);
-
-                    // 获取IP地址（不包括IPv6前缀）  
-                    string ipAddress = match.Groups[2].Value;
-                    // 获取端口号  
-                    string port = match.Groups[3].Value;
-
-
                     int checksum = 0;
                     for (int i = 6; i < bytes.Count() - 1; i++)//这里有校验域所以减一
                     {
@@ -94,11 +81,45 @@ namespace HybirdFrameworkServices
                             byteList.Remove(8);//移除前面两个长度
                             bytes = byteList.ToArray();
 
-                            new ChargerMgrTool().decode(ipAddress, port, bytes);
+                            CmnChargingsEqmInfo._CHR01.decode(bytes);
                         }
                         else //不加密
                         {
-                            new ChargerMgrTool().decode(ipAddress, port, bytes);
+                            //CmnChargingsEqmInfo._CHR01.decode(bytes);
+
+                            string input = ctx.Channel.RemoteAddress.ToString();
+
+                            // 正则表达式匹配IPv4地址和端口号  
+                            string pattern = @"\[(::ffff:)?(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\]:(\d+)";
+                            Match match = Regex.Match(input, pattern);
+
+                            // 获取IP地址（不包括IPv6前缀）  
+                            string ipAddress = match.Groups[2].Value;
+                            switch (ipAddress)
+                            {
+                                case "127.0.0.1":
+                                    CmnChargingsEqmInfo._CHR01.ID = ctx.Channel.Id;
+                                    CmnChargingsEqmInfo._CHR01.decode(bytes);
+                                    break;
+                                case "127.0.0.2":
+                                    CmnChargingsEqmInfo._CHR02.ID = ctx.Channel.Id;
+                                    CmnChargingsEqmInfo._CHR02.decode(bytes);
+                                    break;
+                                case "127.0.0.3":
+                                    CmnChargingsEqmInfo._CHR03.ID = ctx.Channel.Id;
+                                    CmnChargingsEqmInfo._CHR03.decode(bytes);
+                                    break;
+                                case "127.0.0.4":
+                                    break;
+                                case "127.0.0.5":
+                                    break;
+                                case "127.0.0.6":
+                                    break;
+                                case "127.0.0.7":
+                                    break;
+                                case "127.0.0.8":
+                                    break;
+                            }
                         }
                     }
                     //ctx.Channel.WriteAndFlushAsync(bytes);
