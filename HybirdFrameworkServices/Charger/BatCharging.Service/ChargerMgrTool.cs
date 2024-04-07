@@ -735,6 +735,7 @@ namespace HybirdFrameworkServices
                         {
                             F_EqmCode = CMD106.ASCIINum;
                             F_Sign = CMD106.Sign == 1 ? true : false;
+                            F_IsAuthed = true;
                         }
                     }
                     break;
