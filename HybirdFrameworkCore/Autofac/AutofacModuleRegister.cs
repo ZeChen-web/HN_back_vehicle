@@ -58,11 +58,11 @@ namespace HybirdFrameworkCore.Autofac
                 ScopeAttribute? scope = type.GetCustomAttribute<ScopeAttribute>();
                 if (scope != null)
                 {
-                    if (ScopeConst.InstancePerLifetimeScope == scope.scope)
+                    if (ScopeConst.InstancePerLifetimeScope == scope.Scope)
                     {
                         InstancePerLifetimeScopeList.Add(type);
                     }
-                    else if (ScopeConst.InstancePerDependency == scope.scope)
+                    else if (ScopeConst.InstancePerDependency == scope.Scope)
                     {
                         instancePerDependencyList.Add(type);
                     }

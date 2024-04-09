@@ -51,7 +51,7 @@ static class Program
         // 构建容器
         Container = builder.Build();
         AppInfo.Container = Container;
-        Application.Run(Container.ResolveNamed<Form>("Form1"));
+        Application.Run(Container.ResolveNamed<Form>("Form2"));
     }
 
     private static void Application_ThreadException(object sender, ThreadExceptionEventArgs ex)

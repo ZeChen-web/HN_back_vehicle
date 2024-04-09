@@ -1,17 +1,10 @@
-﻿using System.Collections.Concurrent;
-using System.Net;
-using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
-using System.Threading.Channels;
-using DotNetty.Buffers;
+﻿using DotNetty.Buffers;
 using DotNetty.Handlers.Logging;
 using DotNetty.Handlers.Timeout;
 using DotNetty.Transport.Bootstrapping;
 using DotNetty.Transport.Channels;
 using DotNetty.Transport.Channels.Sockets;
 using HybirdFrameworkCore.Autofac.Attribute;
-using HybirdFrameworkServices.ChargerManage.Handler;
-using HybirdFrameworkServices.System;
 using log4net;
 
 namespace HybirdFrameworkServices.Netty
@@ -27,8 +20,6 @@ namespace HybirdFrameworkServices.Netty
         static MultithreadEventLoopGroup? bossGroup;
         static MultithreadEventLoopGroup? workerGroup;
         static ServerBootstrap? bootstrap;
-
-        static ConcurrentDictionary<IChannelId, IChannel> _container = ServerListenerHandler.Container;
 
         private int _port = 9000;
 
@@ -56,9 +47,9 @@ namespace HybirdFrameworkServices.Netty
                                                                       //pipeline.AddLast(msgHandler);
                                                                       //业务handler ，这里是实际处理业务的Handler
 
-                    pipeline.AddLast(new CustomFrameDecoder(new IByteBuffer[] { delimiter }, false, false));
-                    pipeline.AddLast(new CustomFrameEncoder());
-                    pipeline.AddLast(new CMD206Handler());
+                    pipeline.AddLast(new Decoder());
+                    pipeline.AddLast(new Encoder());
+                    pipeline.AddLast(new MsgHandler());
              
                 }));
             Begin(_port);
@@ -73,23 +64,6 @@ namespace HybirdFrameworkServices.Netty
             Log.Info($"netty success listen {_port}");
         }
 
-        public void Send(byte[] bytes)
-        {
-            foreach (IChannel channel in _container.Values)
-            {
-                channel.WriteAndFlushAsync(bytes);
-            }
-        }
-        public void Send(byte[] bytes, IChannelId id)
-        {
-            //foreach (IChannel channel in _container.Values)
-            //{
-            //    channel.WriteAndFlushAsync(bytes);
-            //}
-
-            if (_container.ContainsKey(id))
-                _container[id].WriteAndFlushAsync(bytes);
-        }
 
         /// <summary>
         /// ??netty
@@ -98,28 +72,6 @@ namespace HybirdFrameworkServices.Netty
         {
             Log.Info(this + " Dispose");
             bossGroup?.ShutdownGracefullyAsync();
-        }
-        /// <summary>
-        /// 断开连接
-        /// </summary>
-        public void Disconnect(string ip)
-        {
-            Log.Info(this + " Disconnect");
-
-            foreach (IChannel channel in _container.Values)
-            {
-                string input = channel.RemoteAddress.ToString();
-
-                // 正则表达式匹配IPv4地址和端口号  
-                string pattern = @"\[(::ffff:)?(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\]:(\d+)";
-                Match match = Regex.Match(input, pattern);
-
-                // 获取IP地址（不包括IPv6前缀）  
-                string ipAddress = match.Groups[2].Value;
-                if (ip == ipAddress)
-                    channel.DisconnectAsync();
-            }
-
         }
     }
 }
