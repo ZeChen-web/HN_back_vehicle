@@ -10,6 +10,7 @@ using DotNetty.Transport.Bootstrapping;
 using DotNetty.Transport.Channels;
 using DotNetty.Transport.Channels.Sockets;
 using HybirdFrameworkCore.Autofac.Attribute;
+using HybirdFrameworkServices.ChargerManage.Handler;
 using HybirdFrameworkServices.System;
 using log4net;
 
@@ -57,11 +58,8 @@ namespace HybirdFrameworkServices.Netty
 
                     pipeline.AddLast(new CustomFrameDecoder(new IByteBuffer[] { delimiter }, false, false));
                     pipeline.AddLast(new CustomFrameEncoder());
-                    //// 添加客户端连接监控Handler  
-                    pipeline.AddLast(new ClientConnectionMonitorHandler());
-                    //pipeline.AddLast("idleStateHandler", new IdleStateHandler(30, 0, 0)); // 触发读取超时
-                    //pipeline.AddLast(new ReconnectHandler(this));
-                    //pipeline.AddLast(new ClientHandler(this));
+                    pipeline.AddLast(new CMD206Handler());
+             
                 }));
             Begin(_port);
         }

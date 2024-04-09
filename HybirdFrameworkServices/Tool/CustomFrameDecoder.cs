@@ -8,13 +8,19 @@ using DotNetty.Codecs;
 using DotNetty.Transport.Channels;
 using System;
 using System.Collections.Generic;
+using System.Net;
+using System.Numerics;
 using System.Text.RegularExpressions;
 using HybirdFrameworkEntity;
+using HybirdFrameworkServices.ChargerManage;
+using HybirdFrameworkServices.ChargerManage.Msg;
 
 namespace HybirdFrameworkServices
 {
     public class CustomFrameDecoder : ByteToMessageDecoder
     {
+
+      
         private readonly IByteBuffer[] delimiters;
         private readonly bool stripDelimiter;
         private readonly bool failFast;
@@ -49,83 +55,46 @@ namespace HybirdFrameworkServices
 
                 // 读取长度字段
                 int frameLength = buffer.GetUnsignedShortLE(buffer.ReaderIndex + frameLengthIndex);
-                int totalFrameLength = delimiterIndex + delimiter.Capacity + 2 + frameLength;
 
-                if (buffer.ReadableBytes < totalFrameLength)
+                if (buffer.ReadableBytes < frameLength)
                 {
                     // 数据不足，等待更多数据
                     return;
                 }
-
-                byte[] bytes = new byte[frameLength];
-                buffer.ReadBytes(bytes);
-
-                {
-                    int checksum = 0;
-                    for (int i = 6; i < bytes.Count() - 1; i++)//这里有校验域所以减一
-                    {
-                        checksum += bytes[i];
-                    }
-
-                    // 取校验和的低8位  
-                    //byte b1 = (byte)(checksum & 0xFF);
-                    //byte b2 = (byte)(bytes[bytes.Count() - 1] & 0xFF);
-                    if ((byte)(bytes[bytes.Count() - 1] & 0xFF) == (byte)(checksum & 0xFF))
-                    {
-                        var info = bytes[4];
-                        if ((info & (1 << 1)) != 0)//AES加密
-                        {
-                            //这里要解密
-                            List<byte> byteList = bytes.ToList();
-                            byteList.Remove(8);
-                            byteList.Remove(8);//移除前面两个长度
-                            bytes = byteList.ToArray();
-
-                            CmnChargingsEqmInfo._CHR01.decode(bytes);
-                        }
-                        else //不加密
-                        {
-                            //CmnChargingsEqmInfo._CHR01.decode(bytes);
-
-                            string input = ctx.Channel.RemoteAddress.ToString();
-
-                            // 正则表达式匹配IPv4地址和端口号  
-                            string pattern = @"\[(::ffff:)?(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\]:(\d+)";
-                            Match match = Regex.Match(input, pattern);
-
-                            // 获取IP地址（不包括IPv6前缀）  
-                            string ipAddress = match.Groups[2].Value;
-                            switch (ipAddress)
-                            {
-                                case "127.0.0.1":
-                                    CmnChargingsEqmInfo._CHR01.ID = ctx.Channel.Id;
-                                    CmnChargingsEqmInfo._CHR01.decode(bytes);
-                                    break;
-                                case "127.0.0.2":
-                                    CmnChargingsEqmInfo._CHR02.ID = ctx.Channel.Id;
-                                    CmnChargingsEqmInfo._CHR02.decode(bytes);
-                                    break;
-                                case "127.0.0.3":
-                                    CmnChargingsEqmInfo._CHR03.ID = ctx.Channel.Id;
-                                    CmnChargingsEqmInfo._CHR03.decode(bytes);
-                                    break;
-                                case "127.0.0.4":
-                                    break;
-                                case "127.0.0.5":
-                                    break;
-                                case "127.0.0.6":
-                                    break;
-                                case "127.0.0.7":
-                                    break;
-                                case "127.0.0.8":
-                                    break;
-                            }
-                        }
-                    }
-                    //ctx.Channel.WriteAndFlushAsync(bytes);
-                }
-                output.Add(bytes);
+                ;
+                IPEndPoint remoteAddress = (IPEndPoint)ctx.Channel.RemoteAddress;
+                string clientIP = remoteAddress.Address.ToString();
+                
+                output.Add( this.Parse(buffer,clientIP));
             }
+        }
+
+
+        //将消息给每个充电机对象
+        public  BaseMsg Parse(IByteBuffer byteBuffer,string clientIp)
+        {
+            BaseMsg baseMsg = null;
+            //将cmd解析出来
+            ushort cmd = byteBuffer.GetUnsignedShortLE(6);
+            baseMsg = cmd switch
+            {
+                206 => new CMD206(byteBuffer,clientIp),
+                202=> new CMD202(byteBuffer,clientIp),
+                
+                _ => new BaseMsg(byteBuffer,clientIp),
+            };
+            baseMsg.Parse();
+  
+           return baseMsg;
+            
+            
+            
+            
+            
+            
+            
+            
+            
         }
 
         private IByteBuffer FindDelimiter(IByteBuffer buffer)

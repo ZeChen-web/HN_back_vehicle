@@ -15,20 +15,20 @@ using HybirdFrameworkServices.Charger.BatCharging.Service;
 namespace HybirdFrameworkServices
 {
     /// <summary>
-    /// 1ºÅ³äµç»ú¹ÜÀí¹¤¾ß
+    /// 1å·å……ç”µæœºç®¡ç†å·¥å…·
     /// </summary>
     public class ChargerMgrTool
     {
         Server Server = new Server();
-        #region ¶¨ÒåËø
+        #region å®šä¹‰é”
 
-        private object lockObj = new object(); //Ïß³ÌÍ¬²½Ëø
+        private object lockObj = new object(); //çº¿ç¨‹åŒæ­¥é”
 
-        #endregion ¶¨ÒåËø
+        #endregion å®šä¹‰é”
 
-        #region ×Ö¶ÎÊôĞÔ
+        #region å­—æ®µå±æ€§
 
-        #region ³äµç»úĞÅÏ¢
+        #region å……ç”µæœºä¿¡æ¯
         private IChannelId _id;
         public IChannelId ID
         {
@@ -43,12 +43,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// IPµØÖ·
+        /// IPåœ°å€
         /// </summary>
         private string _ip_addr;
 
         /// <summary>
-        /// ÍøÂçIPµØÖ·
+        /// ç½‘ç»œIPåœ°å€
         /// </summary>
         public string F_IPAddr
         {
@@ -63,12 +63,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ÍøÂç¶Ë¿ÚºÅ
+        /// ç½‘ç»œç«¯å£å·
         /// </summary>
         private int _ip_port = 4567;
 
         /// <summary>
-        /// ÍøÂç¶Ë¿ÚºÅ
+        /// ç½‘ç»œç«¯å£å·
         /// </summary>
         public int F_Port
         {
@@ -83,12 +83,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// Í¨Ñ¶ÊÇ·ñÒÑÁ¬½Ó
+        /// é€šè®¯æ˜¯å¦å·²è¿æ¥
         /// </summary>
         private bool _net_connected = false;
 
         /// <summary>
-        /// Í¨Ñ¶ÊÇ·ñÒÑÁ¬½Ó
+        /// é€šè®¯æ˜¯å¦å·²è¿æ¥
         /// </summary>
         public bool F_NetConnected
         {
@@ -102,11 +102,11 @@ namespace HybirdFrameworkServices
             }
         }
         /// <summary>
-        /// Ïß³ÌÊÇ·ñÆô¶¯
+        /// çº¿ç¨‹æ˜¯å¦å¯åŠ¨
         /// </summary>
         private bool _thread_start;
         /// <summary>
-        /// Ïß³ÌÊÇ·ñÆô¶¯
+        /// çº¿ç¨‹æ˜¯å¦å¯åŠ¨
         /// </summary>
         public bool F_ThreadStart
         {
@@ -121,12 +121,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ÊÇ·ñÓë³äµç»úÒÑ¾­¼øÈ¨
+        /// æ˜¯å¦ä¸å……ç”µæœºå·²ç»é‰´æƒ
         /// </summary>
         private bool _is_authed = false;
 
         /// <summary>
-        /// Õ¾¿ØÓë³äµç»úÊÇ·ñÒÑ¾­¼øÈ¨
+        /// ç«™æ§ä¸å……ç”µæœºæ˜¯å¦å·²ç»é‰´æƒ
         /// </summary>
         public bool F_IsAuthed
         {
@@ -142,12 +142,12 @@ namespace HybirdFrameworkServices
 
 
         /// <summary>
-        /// Í¨Ñ¶ÅĞ¶Ï¶ÏÏß³¬Ê±Ê±¼ä£¨µ¥Î»£ºÃë£©
+        /// é€šè®¯åˆ¤æ–­æ–­çº¿è¶…æ—¶æ—¶é—´ï¼ˆå•ä½ï¼šç§’ï¼‰
         /// </summary>
         private int _net_check_time_out = 30;
 
         /// <summary>
-        /// Í¨Ñ¶ÅĞ¶Ï¶ÏÏß³¬Ê±Ê±¼ä£¨µ¥Î»£ºÃë£©
+        /// é€šè®¯åˆ¤æ–­æ–­çº¿è¶…æ—¶æ—¶é—´ï¼ˆå•ä½ï¼šç§’ï¼‰
         /// </summary>
         public int F_NetCheckTimeOut
         {
@@ -162,11 +162,11 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ³äµç»ú±àÂë
+        /// å……ç”µæœºç¼–ç 
         /// </summary>
         private string _eqmcode;
         /// <summary>
-        /// ³äµç»ú±àÂë
+        /// å……ç”µæœºç¼–ç 
         /// </summary>
         public string F_EqmCode
         {
@@ -181,11 +181,11 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ¼ÓÃÜ±êÊ¶
+        /// åŠ å¯†æ ‡è¯†
         /// </summary>
         private bool _sign;
         /// <summary>
-        /// ¼ÓÃÜ±êÊ¶
+        /// åŠ å¯†æ ‡è¯†
         /// </summary>
         public bool F_Sign
         {
@@ -200,12 +200,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ½ÓÊÕÊı¾İÊ±¿Ì
+        /// æ¥æ”¶æ•°æ®æ—¶åˆ»
         /// </summary>
         private DateTime _recving_data_time = DateTime.Now;
 
         /// <summary>
-        /// ½ÓÊÕÊı¾İÊ±¿Ì
+        /// æ¥æ”¶æ•°æ®æ—¶åˆ»
         /// </summary>
         public DateTime F_RecvingDataTime
         {
@@ -219,11 +219,11 @@ namespace HybirdFrameworkServices
             }
         }
         /// <summary>
-        /// ĞÄÌøÀÛ¼ÓÖµ
+        /// å¿ƒè·³ç´¯åŠ å€¼
         /// </summary>
         private ushort _accumulation;
         /// <summary>
-        /// ĞÄÌøÀÛ¼ÓÖµ
+        /// å¿ƒè·³ç´¯åŠ å€¼
         /// </summary>
         public ushort F_Accumulation
         {
@@ -244,12 +244,12 @@ namespace HybirdFrameworkServices
 
 
         /// <summary>
-        /// ÊÇ·ñÒÑ¾­¿ªÊ¼³äµç
+        /// æ˜¯å¦å·²ç»å¼€å§‹å……ç”µ
         /// </summary>
         private bool _is_charged = false;
 
         /// <summary>
-        /// ³äµç»úÊÇ·ñÒÑ¾­¿ªÊ¼³äµç
+        /// å……ç”µæœºæ˜¯å¦å·²ç»å¼€å§‹å……ç”µ
         /// </summary>
         public bool F_IsCharged
         {
@@ -264,12 +264,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ÊÇ·ñÍ£Ö¹³äµç
+        /// æ˜¯å¦åœæ­¢å……ç”µ
         /// </summary>
         private bool _is_stoped = false;
 
         /// <summary>
-        /// ÊÇ·ñÍ£Ö¹³äµç
+        /// æ˜¯å¦åœæ­¢å……ç”µ
         /// </summary>
         public bool F_IsStoped
         {
@@ -285,12 +285,12 @@ namespace HybirdFrameworkServices
 
 
         /// <summary>
-        /// ³äµç¿ªÊ¼Ê±¼ä£¨Ä¬ÈÏ2000-1-1£©
+        /// å……ç”µå¼€å§‹æ—¶é—´ï¼ˆé»˜è®¤2000-1-1ï¼‰
         /// </summary>
         private DateTime _charging_start_time = Convert.ToDateTime("2000-1-1");
 
         /// <summary>
-        /// ³äµç¿ªÊ¼Ê±¼ä£¨Ä¬ÈÏ2000-1-1£©
+        /// å……ç”µå¼€å§‹æ—¶é—´ï¼ˆé»˜è®¤2000-1-1ï¼‰
         /// </summary>
         public DateTime F_ChargingStartTime
         {
@@ -305,12 +305,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ³äµçÍ£Ö¹Ê±¼ä£¨Ä¬ÈÏ2000-1-1£©
+        /// å……ç”µåœæ­¢æ—¶é—´ï¼ˆé»˜è®¤2000-1-1ï¼‰
         /// </summary>
         private DateTime _charging_stop_time = Convert.ToDateTime("2000-1-1");
 
         /// <summary>
-        /// ³äµçÍ£Ö¹Ê±¼ä£¨Ä¬ÈÏ2000-1-1£©
+        /// å……ç”µåœæ­¢æ—¶é—´ï¼ˆé»˜è®¤2000-1-1ï¼‰
         /// </summary>
         public DateTime F_ChargingStopTime
         {
@@ -325,12 +325,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ÉèÖÃ³äµçÍ£Ö¹µÄÔ­Òò.0Õı³£Í£»ú 1·şÎñÆ÷·¢ÏÖ×®Òì³£,Ç¿ÖÆÍ£»ú
+        /// è®¾ç½®å……ç”µåœæ­¢çš„åŸå› .0æ­£å¸¸åœæœº 1æœåŠ¡å™¨å‘ç°æ¡©å¼‚å¸¸,å¼ºåˆ¶åœæœº
         /// </summary>
         private byte _stop_reason = 0;
 
         /// <summary>
-        /// ÉèÖÃ³äµçÍ£Ö¹µÄÔ­Òò.0Õı³£Í£»ú 1·şÎñÆ÷·¢ÏÖ×®Òì³£,Ç¿ÖÆÍ£»ú
+        /// è®¾ç½®å……ç”µåœæ­¢çš„åŸå› .0æ­£å¸¸åœæœº 1æœåŠ¡å™¨å‘ç°æ¡©å¼‚å¸¸,å¼ºåˆ¶åœæœº
         /// </summary>
         public byte F_StopReason
         {
@@ -345,12 +345,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ÄÜÑ­»··¢ËÍÔ¶³ÌÍ£Ö¹³äµçÖ¸Áî£¬ÊÕµ½³äµç»ú»Ø¸´³äµçÍ£Ö¹Íê³Éºó£¬ÖÃÎªFalse
+        /// èƒ½å¾ªç¯å‘é€è¿œç¨‹åœæ­¢å……ç”µæŒ‡ä»¤ï¼Œæ”¶åˆ°å……ç”µæœºå›å¤å……ç”µåœæ­¢å®Œæˆåï¼Œç½®ä¸ºFalse
         /// </summary>
         private bool _is_can_send_stop_cmd = true;
 
         /// <summary>
-        /// ÉèÖÃ³äµçÍ£Ö¹µÄÔ­Òò.0Õı³£Í£»ú 1·şÎñÆ÷·¢ÏÖ×®Òì³£,Ç¿ÖÆÍ£»ú
+        /// è®¾ç½®å……ç”µåœæ­¢çš„åŸå› .0æ­£å¸¸åœæœº 1æœåŠ¡å™¨å‘ç°æ¡©å¼‚å¸¸,å¼ºåˆ¶åœæœº
         /// </summary>
         public bool F_IsCanSendStopCmd
         {
@@ -365,12 +365,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ³äµç¼ÇÂ¼ÊÇ·ñÒÑ¾­·¢ËÍ¸øÔÆÆ½Ì¨
+        /// å……ç”µè®°å½•æ˜¯å¦å·²ç»å‘é€ç»™äº‘å¹³å°
         /// </summary>
         internal bool _record_to_cloud_sended = false;
 
         /// <summary>
-        /// ³äµç¼ÇÂ¼ÊÇ·ñÒÑ¾­·¢ËÍ¸øÔÆÆ½Ì¨
+        /// å……ç”µè®°å½•æ˜¯å¦å·²ç»å‘é€ç»™äº‘å¹³å°
         /// </summary>
         public bool F_RecordToCloudSended
         {
@@ -386,12 +386,12 @@ namespace HybirdFrameworkServices
 
 
         /// <summary>
-        /// ³äµç»ú¹¤×÷×´Ì¬-´ÓÒ£ĞÅÊı¾İ°üÖĞµÃµ½¡£0:´ı»ú£»1£º¹¤×÷£»2£º¹¤×÷Íê³É£»3£º³ä/·ÅµçÔİÍ£
+        /// å……ç”µæœºå·¥ä½œçŠ¶æ€-ä»é¥ä¿¡æ•°æ®åŒ…ä¸­å¾—åˆ°ã€‚0:å¾…æœºï¼›1ï¼šå·¥ä½œï¼›2ï¼šå·¥ä½œå®Œæˆï¼›3ï¼šå……/æ”¾ç”µæš‚åœ
         /// </summary>
         private byte _workstate;
 
         /// <summary>
-        /// ³äµç»ú¹¤×÷×´Ì¬-´ÓÒ£ĞÅÊı¾İ°üÖĞµÃµ½¡£0:´ı»ú£»1£º¹¤×÷£»2£º¹¤×÷Íê³É£»3£º³ä/·ÅµçÔİÍ£
+        /// å……ç”µæœºå·¥ä½œçŠ¶æ€-ä»é¥ä¿¡æ•°æ®åŒ…ä¸­å¾—åˆ°ã€‚0:å¾…æœºï¼›1ï¼šå·¥ä½œï¼›2ï¼šå·¥ä½œå®Œæˆï¼›3ï¼šå……/æ”¾ç”µæš‚åœ
         /// </summary>
         public byte F_WorkState
         {
@@ -406,12 +406,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        ///³äµç»ú·¢Éú¹ÊÕÏ
+        ///å……ç”µæœºå‘ç”Ÿæ•…éšœ
         /// </summary>
         private bool _is_fault;
 
         /// <summary>
-        /// ³äµç»ú·¢Éú¹ÊÕÏ-true:¹ÊÕÏ£»false:Õı³£
+        /// å……ç”µæœºå‘ç”Ÿæ•…éšœ-true:æ•…éšœï¼›false:æ­£å¸¸
         /// </summary>
         public bool F_IsFault
         {
@@ -426,12 +426,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        ///³äµç»ú·¢Éú±¨¾¯
+        ///å……ç”µæœºå‘ç”ŸæŠ¥è­¦
         /// </summary>
         private bool _is_alarm;
 
         /// <summary>
-        /// ³äµç»ú·¢Éú±¨¾¯-true:±¨¾¯£»false:Õı³£
+        /// å……ç”µæœºå‘ç”ŸæŠ¥è­¦-true:æŠ¥è­¦ï¼›false:æ­£å¸¸
         /// </summary>
         public bool F_IsAlarm
         {
@@ -446,12 +446,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ¹ÊÕÏÂë
+        /// æ•…éšœç 
         /// </summary>
         private int _fault_number = 0;
 
         /// <summary>
-        /// ¹ÊÕÏÂë
+        /// æ•…éšœç 
         /// </summary>
         public int F_FaultNumber
         {
@@ -466,12 +466,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ¹ÊÕÏ±¨¾¯ÁĞ±í
+        /// æ•…éšœæŠ¥è­¦åˆ—è¡¨
         /// </summary>
         private List<int> _fault_alaram_no_list = new List<int>();
 
         /// <summary>
-        /// ¹ÊÕÏ±¨¾¯ÁĞ±í
+        /// æ•…éšœæŠ¥è­¦åˆ—è¡¨
         /// </summary>
         public List<int> F_FaultAlarmNoList
         {
@@ -486,12 +486,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        ///³äµç»ú³äµçµç³ØSOC
+        ///å……ç”µæœºå……ç”µç”µæ± SOC
         /// </summary>
         private byte _soc = 0;
 
         /// <summary>
-        /// ³äµç»ú³äµçµç³ØSOC
+        /// å……ç”µæœºå……ç”µç”µæ± SOC
         /// </summary>
         public byte F_SOC
         {
@@ -506,12 +506,12 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        ///³äµç»úÊµÊ±³äµç¹¦ÂÊ
+        ///å……ç”µæœºå®æ—¶å……ç”µåŠŸç‡
         /// </summary>
         private float _power = 0;
 
         /// <summary>
-        /// ³äµç»úÊµÊ±³äµç¹¦ÂÊ
+        /// å……ç”µæœºå®æ—¶å……ç”µåŠŸç‡
         /// </summary>
         public float F_Power
         {
@@ -528,7 +528,7 @@ namespace HybirdFrameworkServices
 
         //private int alarmProcessCounter = 0;
         /// <summary>
-        /// ĞÄÌø½ø³Ì
+        /// å¿ƒè·³è¿›ç¨‹
         /// </summary>
         private static ushort HeartBeatProcessCounter = 0;
 
@@ -536,18 +536,18 @@ namespace HybirdFrameworkServices
 
 
 
-        #endregion ³äµç»úĞÅÏ¢
+        #endregion å……ç”µæœºä¿¡æ¯
 
 
-        #region µç³ØĞÅÏ¢
+        #region ç”µæ± ä¿¡æ¯
 
 
 
-        #endregion µç³ØĞÅÏ¢
+        #endregion ç”µæ± ä¿¡æ¯
 
-        #endregion ×Ö¶ÎÊôĞÔ
+        #endregion å­—æ®µå±æ€§
 
-        #region Àà½á¹¹Ìå
+        #region ç±»ç»“æ„ä½“
 
         public ChargerMgrTool()
         {
@@ -555,10 +555,10 @@ namespace HybirdFrameworkServices
 
 
         /// <summary>
-        /// Àà½á¹¹Ìå
+        /// ç±»ç»“æ„ä½“
         /// </summary>
-        /// <param name="ipAddr">IPµØÖ·</param>
-        /// <param name="port">ÍøÂç¶Ë¿ÚºÅ</param>
+        /// <param name="ipAddr">IPåœ°å€</param>
+        /// <param name="port">ç½‘ç»œç«¯å£å·</param>
         public ChargerMgrTool(string ipAddr, int port)
         {
             _ip_addr = ipAddr;
@@ -568,9 +568,9 @@ namespace HybirdFrameworkServices
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="ipAddr">IPµØÖ·</param>
-        /// <param name="port">ÍøÂç¶Ë¿ÚºÅ</param>
-        /// <param name="dest_addr">³äµç»úÄ¿µÄµØÖ·×Ö½ÚÊı×é</param>
+        /// <param name="ipAddr">IPåœ°å€</param>
+        /// <param name="port">ç½‘ç»œç«¯å£å·</param>
+        /// <param name="dest_addr">å……ç”µæœºç›®çš„åœ°å€å­—èŠ‚æ•°ç»„</param>
         public ChargerMgrTool(IChannelId id, string ipAddr, int port, string eqmcode)
         {
             _id = id;
@@ -579,20 +579,20 @@ namespace HybirdFrameworkServices
             _eqmcode = eqmcode;
         }
 
-        #endregion Àà½á¹¹Ìå
+        #endregion ç±»ç»“æ„ä½“
 
-        #region ÊÂ¼ş¶¨Òå
+        #region äº‹ä»¶å®šä¹‰
 
 
-        #endregion ÊÂ¼ş¶¨Òå
+        #endregion äº‹ä»¶å®šä¹‰
 
-        #region ÊÂ¼ş´¦Àí
+        #region äº‹ä»¶å¤„ç†
 
-        #endregion ÊÂ¼ş´¦Àí
+        #endregion äº‹ä»¶å¤„ç†
 
-        #region Í¨Ñ¶Ïß³Ì
+        #region é€šè®¯çº¿ç¨‹
         /// <summary>
-        /// ³äµç»úÏß³ÌÆô¶¯
+        /// å……ç”µæœºçº¿ç¨‹å¯åŠ¨
         /// </summary>
         public void ChargerNetCheckThread()
         {
@@ -603,16 +603,16 @@ namespace HybirdFrameworkServices
 
 
         /// <summary>
-        /// ³äµç»úÅĞ¶ÏÊÇ·ñ¶ÏÏßÏß³Ì.³äµç»úÔÚÁ¬½ÓÇé¿öÏÂ£¬30ÃëÎ´ÊÕµ½ĞÅÏ¢£¬ÔòÈÏÎª¶ÏÏß£¬ĞèÒªÖØĞÂÁ¬½Ó
-        /// ¶ÁÈ¡·¢ËÍµ½´Ë³äµç»úµÄ±¨ÎÄ
+        /// å……ç”µæœºåˆ¤æ–­æ˜¯å¦æ–­çº¿çº¿ç¨‹.å……ç”µæœºåœ¨è¿æ¥æƒ…å†µä¸‹ï¼Œ30ç§’æœªæ”¶åˆ°ä¿¡æ¯ï¼Œåˆ™è®¤ä¸ºæ–­çº¿ï¼Œéœ€è¦é‡æ–°è¿æ¥
+        /// è¯»å–å‘é€åˆ°æ­¤å……ç”µæœºçš„æŠ¥æ–‡
         /// </summary>
         private void ChargerNetCheckFunc()
         {
             while (F_ThreadStart)
             {
-                //if (F_IsAuthed)//ÊÇ·ñ¼øÈ¨
-                //    if (F_NetConnected)//ÊÇ·ñÁ¬½Ó
-                if (F_NetConnected)//ÊÇ·ñÁ¬½Ó
+                //if (F_IsAuthed)//æ˜¯å¦é‰´æƒ
+                //    if (F_NetConnected)//æ˜¯å¦è¿æ¥
+                if (F_NetConnected)//æ˜¯å¦è¿æ¥
                 {
                     Thread.Sleep(2000);
 
@@ -627,9 +627,9 @@ namespace HybirdFrameworkServices
 
             }
         }
-        #endregion Í¨Ñ¶Ïß³Ì
+        #endregion é€šè®¯çº¿ç¨‹
 
-        #region Êı¾İ½ÓÊÕ
+        #region æ•°æ®æ¥æ”¶
 
 
         public void decode(byte[] data)
@@ -639,63 +639,63 @@ namespace HybirdFrameworkServices
             if (func == 106 || F_IsAuthed)
                 switch (func)
                 {
-                    #region ÉèÖÃ/²éÑ¯¹¤×÷²ÎÊıºÍÃüÁî
+                    #region è®¾ç½®/æŸ¥è¯¢å·¥ä½œå‚æ•°å’Œå‘½ä»¤
 
                     case 2:
                         {
                             CMD2 CMD2 = ConCMD2(data);
-                            string result = "(CMD=2)³äµç×®²ÎÊıÕûĞÎÉèÖÃ/²éÑ¯Ó¦´ğ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=2)³äµç×®²ÎÊıÕûĞÎÉèÖÃ/²éÑ¯Ó¦´ğ¶ÔÏó£º" + JsonConvert.SerializeObject(CMD2);
-                            ////Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=2)å……ç”µæ¡©å‚æ•°æ•´å½¢è®¾ç½®/æŸ¥è¯¢åº”ç­” - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=2)å……ç”µæ¡©å‚æ•°æ•´å½¢è®¾ç½®/æŸ¥è¯¢åº”ç­”å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD2);
+                            ////Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
 
                         }
                         break;
                     case 4:
                         {
                             CMD4 CMD4 = ConCMD4(data);
-                            string result = "(CMD=4)³äµç×®²ÎÊı×Ö·ûĞÎÉèÖÃ/²éÑ¯Ó¦´ğ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=4)³äµç×®²ÎÊı×Ö·ûĞÎÉèÖÃ/²éÑ¯Ó¦´ğ¶ÔÏó£º" + JsonConvert.SerializeObject(CMD4);
-                            ////Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=4)å……ç”µæ¡©å‚æ•°å­—ç¬¦å½¢è®¾ç½®/æŸ¥è¯¢åº”ç­” - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=4)å……ç”µæ¡©å‚æ•°å­—ç¬¦å½¢è®¾ç½®/æŸ¥è¯¢åº”ç­”å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD4);
+                            ////Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
 
                         }
                         break;
                     case 6:
                         {
                             CMD6 CMD6 = ConCMD6(data);
-                            string result = "(CMD=6)³äµç×®¶ÔºóÌ¨¿ØÖÆÃüÁîÓ¦´ğ- ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=6)³äµç×®¶ÔºóÌ¨¿ØÖÆÃüÁîÓ¦´ğ¶ÔÏó£º" + JsonConvert.SerializeObject(CMD6);
-                            ////Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=6)å……ç”µæ¡©å¯¹åå°æ§åˆ¶å‘½ä»¤åº”ç­”- æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=6)å……ç”µæ¡©å¯¹åå°æ§åˆ¶å‘½ä»¤åº”ç­”å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD6);
+                            ////Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
 
                         }
                         break;
                     case 8:
                         {
                             CMD8 CMD8 = ConCMD8(data);
-                            string result = "(CMD=8) ³äµç×®¶ÔºóÌ¨ÏÂ·¢µÄ³äµç×®¿ªÆô³äµç¿ØÖÆÓ¦´ğ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=8) ³äµç×®¶ÔºóÌ¨ÏÂ·¢µÄ³äµç×®¿ªÆô³äµç¿ØÖÆÓ¦´ğ¶ÔÏó£º" + JsonConvert.SerializeObject(CMD8);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=8) å……ç”µæ¡©å¯¹åå°ä¸‹å‘çš„å……ç”µæ¡©å¼€å¯å……ç”µæ§åˆ¶åº”ç­” - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=8) å……ç”µæ¡©å¯¹åå°ä¸‹å‘çš„å……ç”µæ¡©å¼€å¯å……ç”µæ§åˆ¶åº”ç­”å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD8);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
 
                         }
                         break;
                     case 10:
                         {
                             CMD10 CMD10 = ConCMD10(data);
-                            string result = "(CMD=10)³äµç×®ÉÏ´«ÃüÁîÇëÇó(Ô¤Áô) - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=10)³äµç×®ÉÏ´«ÃüÁîÇëÇó(Ô¤Áô)¶ÔÏó£º" + JsonConvert.SerializeObject(CMD10);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=10)å……ç”µæ¡©ä¸Šä¼ å‘½ä»¤è¯·æ±‚(é¢„ç•™) - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=10)å……ç”µæ¡©ä¸Šä¼ å‘½ä»¤è¯·æ±‚(é¢„ç•™)å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD10);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
 
                         }
                         break;
                     #endregion
 
-                    #region ³äµç×®Ö÷¶¯ÉÏ´«Êı¾İ
+                    #region å……ç”µæ¡©ä¸»åŠ¨ä¸Šä¼ æ•°æ®
 
                     case 102:
                         {
                             CMD102 CMD102 = ConCMD102(data);
-                            string result = "(CMD=10)³äµç×®ÉÏ´«ĞÄÌø°üĞÅÏ¢ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=10)³äµç×®ÉÏ´«ĞÄÌø°üĞÅÏ¢¶ÔÏó£º" + JsonConvert.SerializeObject(CMD102);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=10)å……ç”µæ¡©ä¸Šä¼ å¿ƒè·³åŒ…ä¿¡æ¯ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=10)å……ç”µæ¡©ä¸Šä¼ å¿ƒè·³åŒ…ä¿¡æ¯å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD102);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                             HeartBeatProcessCounter += 1;
                             byte[] bytes = Send101(HeartBeatProcessCounter);
 
@@ -708,22 +708,22 @@ namespace HybirdFrameworkServices
                     case 104:
                         {
                             CMD104 CMD104 = ConCMD104(data);
-                            string result = "(CMD=10)³äµç×®×´Ì¬ĞÅÏ¢°üÉÏ±¨ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=10)³äµç×®×´Ì¬ĞÅÏ¢°üÉÏ±¨¶ÔÏó£º" + JsonConvert.SerializeObject(CMD104);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=10)å……ç”µæ¡©çŠ¶æ€ä¿¡æ¯åŒ…ä¸ŠæŠ¥ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=10)å……ç”µæ¡©çŠ¶æ€ä¿¡æ¯åŒ…ä¸ŠæŠ¥å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD104);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
 
                         }
                         break;
                     case 106:
-                        //106Ç©µ½¼øÈ¨
+                        //106ç­¾åˆ°é‰´æƒ
                         {
                             CMD106 CMD106 = ConCMD106(data);
-                            string result = "(CMD=10)³äµç×®Ç©µ½ĞÅÏ¢ÉÏ±¨ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=10)³äµç×®Ç©µ½ĞÅÏ¢ÉÏ±¨¶ÔÏó£º" + JsonConvert.SerializeObject(CMD106);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=10)å……ç”µæ¡©ç­¾åˆ°ä¿¡æ¯ä¸ŠæŠ¥ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=10)å……ç”µæ¡©ç­¾åˆ°ä¿¡æ¯ä¸ŠæŠ¥å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD106);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                             if (CMD106 != null)
                             {
-                                //»Ø¸´106Ç©µ½±¨ÎÄ
+                                //å›å¤106ç­¾åˆ°æŠ¥æ–‡
                                 {
                                     F_EqmCode = CMD106.ASCIINum;
                                     F_Sign = CMD106.Sign == 1 ? true : false;
@@ -747,12 +747,12 @@ namespace HybirdFrameworkServices
                                         Server.Send(bytes);
                                     }
                                 }
-                                //CMD3¶ÔÊ±±¨ÎÄ
+                                //CMD3å¯¹æ—¶æŠ¥æ–‡
                                 {
-                                    byte type = 1;//0-²éÑ¯ 1-ÉèÖÃ
-                                    uint startAddress = 2;//ÉèÖÃ/²éÑ¯²ÎÊıÆôÊ¼µØÖ·
+                                    byte type = 1;//0-æŸ¥è¯¢ 1-è®¾ç½®
+                                    uint startAddress = 2;//è®¾ç½®/æŸ¥è¯¢å‚æ•°å¯å§‹åœ°å€
 
-                                    byte[] setData = new byte[8];//ÉèÖÃÊı¾İ
+                                    byte[] setData = new byte[8];//è®¾ç½®æ•°æ®
                                     setData = BcdTimeConverter.ConvertToBcdTimeByte(DateTime.Now);
                                     byte[] bytes = Send3(type, startAddress, setData);
 
@@ -767,273 +767,273 @@ namespace HybirdFrameworkServices
                     case 108:
                         {
                             CMD108 CMD108 = ConCMD108(data);
-                            string result = "(CMD=10)³äµç×®¸æ¾¯ĞÅÏ¢ÉÏ±¨(Ô¤Áô) - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=10)³äµç×®¸æ¾¯ĞÅÏ¢ÉÏ±¨(Ô¤Áô)¶ÔÏó£º" + JsonConvert.SerializeObject(CMD108);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=10)å……ç”µæ¡©å‘Šè­¦ä¿¡æ¯ä¸ŠæŠ¥(é¢„ç•™) - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=10)å……ç”µæ¡©å‘Šè­¦ä¿¡æ¯ä¸ŠæŠ¥(é¢„ç•™)å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD108);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
 
                         }
                         break;
                     case 110:
                         {
                             CMD110 CMD110 = ConCMD110(data);
-                            string result = "(CMD=10)³äµç×®ÉÏ±¨³äµçÆô¶¯Íê³ÉÃüÁî(Ô¤Áô) - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=10)³äµç×®ÉÏ±¨³äµçÆô¶¯Íê³ÉÃüÁî(Ô¤Áô)¶ÔÏó£º" + JsonConvert.SerializeObject(CMD110);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=10)å……ç”µæ¡©ä¸ŠæŠ¥å……ç”µå¯åŠ¨å®Œæˆå‘½ä»¤(é¢„ç•™) - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=10)å……ç”µæ¡©ä¸ŠæŠ¥å……ç”µå¯åŠ¨å®Œæˆå‘½ä»¤(é¢„ç•™)å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD110);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
 
                         }
                         break;
                     case 112:
                         {
                             CMD112 CMD112 = ConCMD112(data);
-                            string result = "(CMD=10)³äµç×®Ä£¿éĞÅÏ¢ÉÏ±¨(Ô¤Áô) - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=10)³äµç×®Ä£¿éĞÅÏ¢ÉÏ±¨¶ÔÏó£º" + JsonConvert.SerializeObject(CMD112);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=10)å……ç”µæ¡©æ¨¡å—ä¿¡æ¯ä¸ŠæŠ¥(é¢„ç•™) - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=10)å……ç”µæ¡©æ¨¡å—ä¿¡æ¯ä¸ŠæŠ¥å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD112);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 114:
                         {
                             CMD114 CMD114 = ConCMD114(data);
-                            string result = "(CMD=10)³äµç×®Ó¦´ğ·şÎñÆ÷²éÑ¯×î½üÒ»´Î³äµç¸÷Ê±¶ÎĞÅÏ¢ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=10)³äµç×®Ó¦´ğ·şÎñÆ÷²éÑ¯×î½üÒ»´Î³äµç¸÷Ê±¶ÎĞÅÏ¢¶ÔÏó£º" + JsonConvert.SerializeObject(CMD114);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=10)å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨æŸ¥è¯¢æœ€è¿‘ä¸€æ¬¡å……ç”µå„æ—¶æ®µä¿¡æ¯ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=10)å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨æŸ¥è¯¢æœ€è¿‘ä¸€æ¬¡å……ç”µå„æ—¶æ®µä¿¡æ¯å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD114);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     #endregion
 
-                    #region ³äµçĞÅÏ¢Êı¾İ
+                    #region å……ç”µä¿¡æ¯æ•°æ®
 
                     case 202:
                     case 222:
                         {
                             CMD202 CMD202 = ConCMD202((UInt16)func, data);
-                            string result = "³äµç×®ÉÏ±¨³äµç¼ÇÂ¼ĞÅÏ¢ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "ÉÏ±¨³äµç¼ÇÂ¼ĞÅÏ¢¶ÔÏó£º" + JsonConvert.SerializeObject(CMD202);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©ä¸ŠæŠ¥å……ç”µè®°å½•ä¿¡æ¯ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "ä¸ŠæŠ¥å……ç”µè®°å½•ä¿¡æ¯å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD202);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 204:
                         {
                             CMD204 CMD204 = ConCMD204(data);
-                            string result = "³äµç×®³äµçÉÏ´«ÓÃ»§ÕË»§²éÑ¯±¨ÎÄ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®³äµçÉÏ´«ÓÃ»§ÕË»§²éÑ¯±¨ÎÄ¶ÔÏó£º" + JsonConvert.SerializeObject(CMD204);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©å……ç”µä¸Šä¼ ç”¨æˆ·è´¦æˆ·æŸ¥è¯¢æŠ¥æ–‡ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©å……ç”µä¸Šä¼ ç”¨æˆ·è´¦æˆ·æŸ¥è¯¢æŠ¥æ–‡å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD204);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
 
                         }
                         break;
                     case 206:
                         {
                             CMD206 CMD206 = ConCMD206(data);
-                            string result = "³äµç×®³äµçÉÏ´«ÓÃ»§ÃÜÂëÑéÖ¤±¨ÎÄ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®³äµçÉÏ´«ÓÃ»§ÃÜÂëÑéÖ¤±¨ÎÄ¶ÔÏó£º" + JsonConvert.SerializeObject(CMD206);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©å……ç”µä¸Šä¼ ç”¨æˆ·å¯†ç éªŒè¯æŠ¥æ–‡ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©å……ç”µä¸Šä¼ ç”¨æˆ·å¯†ç éªŒè¯æŠ¥æ–‡å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD206);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 208:
                         {
                             CMD208 CMD208 = ConCMD208(data);
-                            string result = "³äµç×®ÉÏ±¨¡°¼´²å¼´³ä¡±Æô¶¯³äµçÇëÇó - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®ÉÏ±¨¡°¼´²å¼´³ä¡±Æô¶¯³äµçÇëÇó¶ÔÏó£º" + JsonConvert.SerializeObject(CMD208);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©ä¸ŠæŠ¥â€œå³æ’å³å……â€å¯åŠ¨å……ç”µè¯·æ±‚ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©ä¸ŠæŠ¥â€œå³æ’å³å……â€å¯åŠ¨å……ç”µè¯·æ±‚å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD208);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 210:
                         {
                             CMD210 CMD210 = ConCMD210(data);
-                            string result = "³äµç×®ÉÏ±¨¡°¼´²å¼´³ä¡±Æô¶¯³äµç½á¹û - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®ÉÏ±¨¡°¼´²å¼´³ä¡±Æô¶¯³äµç½á¹û£º" + JsonConvert.SerializeObject(CMD210);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©ä¸ŠæŠ¥â€œå³æ’å³å……â€å¯åŠ¨å……ç”µç»“æœ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©ä¸ŠæŠ¥â€œå³æ’å³å……â€å¯åŠ¨å……ç”µç»“æœï¼š" + JsonConvert.SerializeObject(CMD210);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     #endregion
 
-                    #region Ö±Á÷³äµç×® BMS ĞÅÏ¢Êı¾İ(Ô¤Áô) 
+                    #region ç›´æµå……ç”µæ¡© BMS ä¿¡æ¯æ•°æ®(é¢„ç•™) 
                     case 302:
                         {
                             CMD302 CMD302 = ConCMD302(data);
-                            string result = "³äµç×®ÉÏ±¨BMSĞÅÏ¢ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®ÉÏ±¨BMSĞÅÏ¢¶ÔÏó£º" + JsonConvert.SerializeObject(CMD302);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©ä¸ŠæŠ¥BMSä¿¡æ¯ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©ä¸ŠæŠ¥BMSä¿¡æ¯å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD302);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 304:
                         {
                             CMD304 CMD304 = ConCMD304(data);
-                            string result = "³äµç×®ÉÏ±¨BMSĞÅÏ¢(Ô¤Áô-ÔİÊ±²»ÓÃ) - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®ÉÏ±¨BMSĞÅÏ¢(Ô¤Áô-ÔİÊ±²»ÓÃ)¶ÔÏó£º" + JsonConvert.SerializeObject(CMD304);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©ä¸ŠæŠ¥BMSä¿¡æ¯(é¢„ç•™-æš‚æ—¶ä¸ç”¨) - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©ä¸ŠæŠ¥BMSä¿¡æ¯(é¢„ç•™-æš‚æ—¶ä¸ç”¨)å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD304);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     #endregion
 
-                    #region ÀúÊ·¼ÇÂ¼
+                    #region å†å²è®°å½•
                     case 402:
                     case 422:
                         {
                             CMD402 CMD402 = ConCMD402((UInt16)func, data);
-                            string result = "³äµç×®ÉÏ±¨ÀúÊ·µÄ³äµç¼ÇÂ¼ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®ÉÏ±¨ÀúÊ·µÄ³äµç¼ÇÂ¼£º" + JsonConvert.SerializeObject(CMD402);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©ä¸ŠæŠ¥å†å²çš„å……ç”µè®°å½• - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©ä¸ŠæŠ¥å†å²çš„å……ç”µè®°å½•ï¼š" + JsonConvert.SerializeObject(CMD402);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
 
                         }
                         break;
                     #endregion
 
-                    #region Éı¼¶ÃüÁî
+                    #region å‡çº§å‘½ä»¤
                     case 1002:
                         {
                             CMD1002 CMD1002 = ConCMD1002(data);
-                            string result = "³äµç×®»Ø¸´·şÎñÆ÷ÏÂ·¢²Á³ıÖ¸Áî - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®»Ø¸´·şÎñÆ÷ÏÂ·¢²Á³ıÖ¸Áî¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1002);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©å›å¤æœåŠ¡å™¨ä¸‹å‘æ“¦é™¤æŒ‡ä»¤ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©å›å¤æœåŠ¡å™¨ä¸‹å‘æ“¦é™¤æŒ‡ä»¤å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1002);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 1004:
                         {
                             CMD1004 CMD1004 = ConCMD1004(data);
-                            string result = "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢Éı¼¶ÎÄ¼şÃûÖ¸Áî - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢Éı¼¶ÎÄ¼şÃûÖ¸Áî¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1004);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘å‡çº§æ–‡ä»¶åæŒ‡ä»¤ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘å‡çº§æ–‡ä»¶åæŒ‡ä»¤å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1004);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 1006:
                         {
                             CMD1006 CMD1006 = ConCMD1006(data);
-                            string result = "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢Éı¼¶ÎÄ¼ş´óĞ¡Ö¸Áî - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢Éı¼¶ÎÄ¼ş´óĞ¡Ö¸Áî¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1006);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘å‡çº§æ–‡ä»¶å¤§å°æŒ‡ä»¤ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘å‡çº§æ–‡ä»¶å¤§å°æŒ‡ä»¤å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1006);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 1008:
                         {
                             CMD1008 CMD1008 = ConCMD1008(data);
-                            string result = "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢Éı¼¶ÎÄ¼şÊı¾İÖ¸Áî - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢Éı¼¶ÎÄ¼şÊı¾İÖ¸Áî¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1008);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘å‡çº§æ–‡ä»¶æ•°æ®æŒ‡ä»¤ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘å‡çº§æ–‡ä»¶æ•°æ®æŒ‡ä»¤å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1008);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 1010:
                         {
                             CMD1010 CMD1010 = ConCMD1010(data);
-                            string result = "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢Éı¼¶ÎÄ¼şÊı¾İ½áÊøÖ¸Áî - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢Éı¼¶ÎÄ¼şÊı¾İ½áÊøÖ¸Áî¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1010);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘å‡çº§æ–‡ä»¶æ•°æ®ç»“æŸæŒ‡ä»¤ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘å‡çº§æ–‡ä»¶æ•°æ®ç»“æŸæŒ‡ä»¤å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1010);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 1012:
                         {
                             CMD1012 CMD1012 = ConCMD1012(data);
-                            string result = "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢ÖØÆôÖ¸Áî- ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢ÖØÆôÖ¸Áî¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1012);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘é‡å¯æŒ‡ä»¤- æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘é‡å¯æŒ‡ä»¤å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1012);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 1022:
                         {
                             CMD1022 CMD1022 = ConCMD1022(data);
-                            string result = "³äµç×®Ö÷¶¯ÇëÇóÉı¼¶ÃüÁî - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ö÷¶¯ÇëÇóÉı¼¶ÃüÁî¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1022);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©ä¸»åŠ¨è¯·æ±‚å‡çº§å‘½ä»¤ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©ä¸»åŠ¨è¯·æ±‚å‡çº§å‘½ä»¤å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1022);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     #endregion
 
-                    #region Óë¼Æ·Ñ²ßÂÔÏà¹ØµÄÖ¸Áî
+                    #region ä¸è®¡è´¹ç­–ç•¥ç›¸å…³çš„æŒ‡ä»¤
                     case 1102:
                         {
                             CMD1102 CMD1102 = ConCMD1102(data);
-                            string result = "³äµç×®Ó¦´ğºóÌ¨·şÎñÆ÷²éÑ¯24Ê±µç·Ñ¼Æ¼Û²ßÂÔĞÅÏ¢- ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ó¦´ğºóÌ¨·şÎñÆ÷²éÑ¯24Ê±µç·Ñ¼Æ¼Û²ßÂÔĞÅÏ¢¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1102);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©åº”ç­”åå°æœåŠ¡å™¨æŸ¥è¯¢24æ—¶ç”µè´¹è®¡ä»·ç­–ç•¥ä¿¡æ¯- æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©åº”ç­”åå°æœåŠ¡å™¨æŸ¥è¯¢24æ—¶ç”µè´¹è®¡ä»·ç­–ç•¥ä¿¡æ¯å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1102);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 1104:
                         {
                             CMD1104 CMD1104 = ConCMD1104(data);
-                            string result = "³äµç×®Ó¦´ğºóÌ¨·şÎñÆ÷ÉèÖÃ24Ê±µç·Ñ¼Æ¼Û²ßÂÔĞÅÏ¢ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ó¦´ğºóÌ¨·şÎñÆ÷ÉèÖÃ24Ê±µç·Ñ¼Æ¼Û²ßÂÔĞÅÏ¢¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1104);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©åº”ç­”åå°æœåŠ¡å™¨è®¾ç½®24æ—¶ç”µè´¹è®¡ä»·ç­–ç•¥ä¿¡æ¯ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©åº”ç­”åå°æœåŠ¡å™¨è®¾ç½®24æ—¶ç”µè´¹è®¡ä»·ç­–ç•¥ä¿¡æ¯å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1104);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 1106:
                         {
                             CMD1106 CMD1106 = ConCMD1106(data);
-                            string result = "³äµç×®Ó¦´ğºóÌ¨·şÎñÆ÷ÉèÖÃ·ÖÊ±¶Î¼Æ¼Û²ßÂÔĞÅÏ¢ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ó¦´ğºóÌ¨·şÎñÆ÷ÉèÖÃ·ÖÊ±¶Î¼Æ¼Û²ßÂÔĞÅÏ¢¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1106);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©åº”ç­”åå°æœåŠ¡å™¨è®¾ç½®åˆ†æ—¶æ®µè®¡ä»·ç­–ç•¥ä¿¡æ¯ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©åº”ç­”åå°æœåŠ¡å™¨è®¾ç½®åˆ†æ—¶æ®µè®¡ä»·ç­–ç•¥ä¿¡æ¯å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1106);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 1108:
                         {
                             CMD1108 CMD1108 = ConCMD1108(data);
-                            string result = "³äµç×®»Ø¸´·ÖÊ±µç·Ñ¼Æ¼Û²ßÂÔĞÅÏ¢ - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®»Ø¸´·ÖÊ±µç·Ñ¼Æ¼Û²ßÂÔĞÅÏ¢¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1108);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©å›å¤åˆ†æ—¶ç”µè´¹è®¡ä»·ç­–ç•¥ä¿¡æ¯ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©å›å¤åˆ†æ—¶ç”µè´¹è®¡ä»·ç­–ç•¥ä¿¡æ¯å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1108);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     #endregion
 
-                    #region °×Ãûµ¥±¨ÎÄ
+                    #region ç™½åå•æŠ¥æ–‡
                     case 1302:
                         {
                             CMD1302 CMD1302 = ConCMD1302(data);
-                            string result = "³äµç×®Ó¦´ğ°×Ãûµ¥²Ù×÷ÈÕÖ¾Êı¾İ°ü - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ó¦´ğ°×Ãûµ¥²Ù×÷ÈÕÖ¾Êı¾İ°ü¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1302);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©åº”ç­”ç™½åå•æ“ä½œæ—¥å¿—æ•°æ®åŒ… - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©åº”ç­”ç™½åå•æ“ä½œæ—¥å¿—æ•°æ®åŒ…å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1302);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     #endregion
 
-                    #region FTPÔ¶³ÌÉı¼¶ºÍFTP·½Ê½ÈÕÖ¾ÉÏ´«
+                    #region FTPè¿œç¨‹å‡çº§å’ŒFTPæ–¹å¼æ—¥å¿—ä¸Šä¼ 
                     case 1402:
                         {
                             CMD1402 CMD1402 = ConCMD1402(data);
-                            string result = "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢FTPÔ¶³ÌÉı¼¶ÃüÁî- ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢FTPÔ¶³ÌÉı¼¶ÃüÁî¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1402);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘FTPè¿œç¨‹å‡çº§å‘½ä»¤- æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘FTPè¿œç¨‹å‡çº§å‘½ä»¤å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1402);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 1403:
                         {
                             CMD1403 CMD1403 = ConCMD1403(data);
-                            string result = "³äµç×®Ó¦´ğFTPÉı¼¶°üÏÂÔØ½ø¶È - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ó¦´ğFTPÉı¼¶°üÏÂÔØ½ø¶È¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1403);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©åº”ç­”FTPå‡çº§åŒ…ä¸‹è½½è¿›åº¦ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©åº”ç­”FTPå‡çº§åŒ…ä¸‹è½½è¿›åº¦å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1403);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 1407:
                         {
                             CMD1407 CMD1407 = ConCMD1407(data);
-                            string result = "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢»ñÈ¡³äµç×®ÈÕÖ¾ÃüÁî - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "³äµç×®Ó¦´ğ·şÎñÆ÷ÏÂ·¢»ñÈ¡³äµç×®ÈÕÖ¾ÃüÁî¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1407);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘è·å–å……ç”µæ¡©æ—¥å¿—å‘½ä»¤ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "å……ç”µæ¡©åº”ç­”æœåŠ¡å™¨ä¸‹å‘è·å–å……ç”µæ¡©æ—¥å¿—å‘½ä»¤å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1407);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     #endregion
 
-                    #region Ğ­Òé·½Ê½ÈÕÖ¾ÉÏ´«
+                    #region åè®®æ–¹å¼æ—¥å¿—ä¸Šä¼ 
                     case 1501:
                         {
                             CMD1501 CMD1501 = ConCMD1501(data);
-                            string result = "(CMD=1501£©ÉêÇëÉÏ´«ÎÄ¼ş - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=1501£©ÉêÇëÉÏ´«ÎÄ¼ş¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1501);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=1501ï¼‰ç”³è¯·ä¸Šä¼ æ–‡ä»¶ - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=1501ï¼‰ç”³è¯·ä¸Šä¼ æ–‡ä»¶å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1501);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                     case 1503:
                         {
                             CMD1503 CMD1503 = ConCMD1503(data);
-                            string result = "(CMD=10)³äµç×®ÉÏ´«ÃüÁîÇëÇó(Ô¤Áô) - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=10)³äµç×®ÉÏ´«ÃüÁîÇëÇó(Ô¤Áô)¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1503);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=10)å……ç”µæ¡©ä¸Šä¼ å‘½ä»¤è¯·æ±‚(é¢„ç•™) - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=10)å……ç”µæ¡©ä¸Šä¼ å‘½ä»¤è¯·æ±‚(é¢„ç•™)å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1503);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
 
                         }
                         break;
-                    case 1505://½ÓÊÕÍê³É£¬Òª±£´æ¹Ø±Õ
+                    case 1505://æ¥æ”¶å®Œæˆï¼Œè¦ä¿å­˜å…³é—­
                         {
                             CMD1505 CMD1505 = ConCMD1505(data);
-                            string result = "(CMD=10)³äµç×®ÉÏ´«ÃüÁîÇëÇó(Ô¤Áô) - ½ÓÊÕ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(data) + "£»";
-                            result += "\r\n" + "(CMD=10)³äµç×®ÉÏ´«ÃüÁîÇëÇó(Ô¤Áô)¶ÔÏó£º" + JsonConvert.SerializeObject(CMD1505);
-                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "³äµç»ú±àÂë");
+                            string result = "(CMD=10)å……ç”µæ¡©ä¸Šä¼ å‘½ä»¤è¯·æ±‚(é¢„ç•™) - æ¥æ”¶å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(data) + "ï¼›";
+                            result += "\r\n" + "(CMD=10)å……ç”µæ¡©ä¸Šä¼ å‘½ä»¤è¯·æ±‚(é¢„ç•™)å¯¹è±¡ï¼š" + JsonConvert.SerializeObject(CMD1505);
+                            //Log.LogInstance.WriteLog(result, LogType.Information, "Charger" + "å……ç”µæœºç¼–ç ");
                         }
                         break;
                         #endregion
@@ -1041,17 +1041,17 @@ namespace HybirdFrameworkServices
         }
 
 
-        #endregion Êı¾İ½ÓÊÕ
+        #endregion æ•°æ®æ¥æ”¶
 
-        #region Êı¾İ·¢ËÍ
+        #region æ•°æ®å‘é€
         public void Send(byte[] bytes)
         {
             Server.Send(bytes, ID);
         }
 
-        #region ·şÎñÆ÷Ïò³äµç×®ÉèÖÃ/²éÑ¯¹¤×÷²ÎÊıºÍÃüÁî
+        #region æœåŠ¡å™¨å‘å……ç”µæ¡©è®¾ç½®/æŸ¥è¯¢å·¥ä½œå‚æ•°å’Œå‘½ä»¤
         /// <summary>
-        /// (CMD=1)ºóÌ¨·şÎñÆ÷ÏÂ·¢³äµç×®ÕûĞÎ¹¤×÷²ÎÊı
+        /// (CMD=1)åå°æœåŠ¡å™¨ä¸‹å‘å……ç”µæ¡©æ•´å½¢å·¥ä½œå‚æ•°
         /// </summary>
         /// <param name="tcp_client"></param>
         /// <param name="type"></param>
@@ -1073,7 +1073,7 @@ namespace HybirdFrameworkServices
 
             if (APDUModel != null)
             {
-                string result = "1ºóÌ¨·şÎñÆ÷ÏÂ·¢³äµç×®ÕûĞÎ¹¤×÷²ÎÊı-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+                string result = "1åå°æœåŠ¡å™¨ä¸‹å‘å……ç”µæ¡©æ•´å½¢å·¥ä½œå‚æ•°-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
                 //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             }
             return bytes;
@@ -1102,7 +1102,7 @@ namespace HybirdFrameworkServices
 
             if (APDUModel != null)
             {
-                string result = "3ºóÌ¨·şÎñÆ÷ÏÂ·¢³äµç×®×Ö·ûĞÍ²ÎÊı-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+                string result = "3åå°æœåŠ¡å™¨ä¸‹å‘å……ç”µæ¡©å­—ç¬¦å‹å‚æ•°-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
                 //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             }
             return bytes;
@@ -1110,13 +1110,13 @@ namespace HybirdFrameworkServices
 
 
         /// <summary>
-        /// ºóÌ¨·şÎñÆ÷ÏÂ·¢³äµç×®¿ØÖÆÃüÁî
+        /// åå°æœåŠ¡å™¨ä¸‹å‘å……ç”µæ¡©æ§åˆ¶å‘½ä»¤
         /// </summary>
         /// <param name="tcp_client"></param>
-        /// <param name="chargeMuzzle">³äµçÇ¹¿Ú</param>
-        /// <param name="startAddress">ÆôÊ¼ÃüÁîµØÖ·</param>
-        /// <param name="num">ÃüÁî¸öÊı</param>
-        /// <param name="setData">ÃüÁî²ÎÊı</param>
+        /// <param name="chargeMuzzle">å……ç”µæªå£</param>
+        /// <param name="startAddress">å¯å§‹å‘½ä»¤åœ°å€</param>
+        /// <param name="num">å‘½ä»¤ä¸ªæ•°</param>
+        /// <param name="setData">å‘½ä»¤å‚æ•°</param>
         public byte[] Send5(byte chargeMuzzle, uint startAddress, byte num, byte[] setData)
         {
 
@@ -1134,7 +1134,7 @@ namespace HybirdFrameworkServices
 
             if (APDUModel != null)
             {
-                string result = "5ºóÌ¨·şÎñÆ÷ÏÂ·¢³äµç×®¿ØÖÆÃüÁî-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+                string result = "5åå°æœåŠ¡å™¨ä¸‹å‘å……ç”µæ¡©æ§åˆ¶å‘½ä»¤-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
                 //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             }
@@ -1144,7 +1144,7 @@ namespace HybirdFrameworkServices
 
 
         /// <summary>
-        /// ºóÌ¨·şÎñÆ÷ÏÂ·¢³äµç×®¿ªÆô³äµç¿ØÖÆÃüÁî
+        /// åå°æœåŠ¡å™¨ä¸‹å‘å……ç”µæ¡©å¼€å¯å……ç”µæ§åˆ¶å‘½ä»¤
         /// </summary>
         /// <param name="tcp_client"></param>
         /// <param name="CMD"></param>
@@ -1156,7 +1156,7 @@ namespace HybirdFrameworkServices
             if (APDUModel != null)
             {
 
-                string result = "7ºóÌ¨·şÎñÆ÷ÏÂ·¢³äµç×®¿ªÆô³äµç¿ØÖÆÃüÁî-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+                string result = "7åå°æœåŠ¡å™¨ä¸‹å‘å……ç”µæ¡©å¼€å¯å……ç”µæ§åˆ¶å‘½ä»¤-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
                 //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             }
@@ -1182,7 +1182,7 @@ namespace HybirdFrameworkServices
 
             if (APDUModel != null)
             {
-                string result = "9ºóÌ¨·şÎñÆ÷Ó¦´ğ×®ÉÏ´«ÃüÁîÇëÇó(Ô¤Áô)-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+                string result = "9åå°æœåŠ¡å™¨åº”ç­”æ¡©ä¸Šä¼ å‘½ä»¤è¯·æ±‚(é¢„ç•™)-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
                 //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             }
@@ -1192,12 +1192,12 @@ namespace HybirdFrameworkServices
 
         #endregion
 
-        #region ³äµç×®Ö÷¶¯ÉÏ´«Êı¾İ
+        #region å……ç”µæ¡©ä¸»åŠ¨ä¸Šä¼ æ•°æ®
         /// <summary>
-        /// ·şÎñÆ÷Ó¦´ğĞÄÌø°üĞÅÏ¢
+        /// æœåŠ¡å™¨åº”ç­”å¿ƒè·³åŒ…ä¿¡æ¯
         /// </summary>
         /// <param name="tcp_client"></param>
-        /// <param name="heartbeatNum">ĞÄÌøÓ¦´ğ</param>
+        /// <param name="heartbeatNum">å¿ƒè·³åº”ç­”</param>
         public byte[] Send101(ushort heartbeatNum)
         {
             APDUModel APDUModel;
@@ -1210,7 +1210,7 @@ namespace HybirdFrameworkServices
             if (APDUModel != null)
             {
 
-                string result = "101·şÎñÆ÷Ó¦´ğĞÄÌø°üĞÅÏ¢-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+                string result = "101æœåŠ¡å™¨åº”ç­”å¿ƒè·³åŒ…ä¿¡æ¯-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
                 //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             }
@@ -1218,11 +1218,11 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ·şÎñÆ÷Ó¦´ğ³äµç×®×´Ì¬ĞÅÏ¢°ü
+        /// æœåŠ¡å™¨åº”ç­”å……ç”µæ¡©çŠ¶æ€ä¿¡æ¯åŒ…
         /// </summary>
         /// <param name="tcp_client"></param>
-        /// <param name="chargeNum">³äµç¿ÚºÅ</param>
-        /// <param name="reportMessage">ÊÇ·ñÁ¢¼´ÉÏ±¨Ò»´Î104±¨ÎÄ   0-·ñ ¡¢1-ÊÇ</param>
+        /// <param name="chargeNum">å……ç”µå£å·</param>
+        /// <param name="reportMessage">æ˜¯å¦ç«‹å³ä¸ŠæŠ¥ä¸€æ¬¡104æŠ¥æ–‡   0-å¦ ã€1-æ˜¯</param>
         public byte[] Send103(byte chargeNum, bool reportMessage)
         {
             APDUModel APDUModel;
@@ -1236,7 +1236,7 @@ namespace HybirdFrameworkServices
             byte[] bytes = new ChargerSendCMD().SendRCMD103(out APDUModel, CMD);
             if (APDUModel != null)
             {
-                string result = "103·şÎñÆ÷Ó¦´ğ³äµç×®×´Ì¬ĞÅÏ¢°ü-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+                string result = "103æœåŠ¡å™¨åº”ç­”å……ç”µæ¡©çŠ¶æ€ä¿¡æ¯åŒ…-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
                 //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             }
@@ -1244,7 +1244,7 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ·şÎñÆ÷Ó¦´ğ³äµç×®Ç©µ½ÃüÁî
+        /// æœåŠ¡å™¨åº”ç­”å……ç”µæ¡©ç­¾åˆ°å‘½ä»¤
         /// </summary>
         /// <param name="tcp_client"></param>
         /// <param name="cMD"></param>
@@ -1255,7 +1255,7 @@ namespace HybirdFrameworkServices
             byte[] bytes = new ChargerSendCMD().SendRCMD105(out APDUModel, CMD);
             if (APDUModel != null)
             {
-                string result = "105·şÎñÆ÷Ó¦´ğ³äµç×®Ç©µ½ÃüÁî-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+                string result = "105æœåŠ¡å™¨åº”ç­”å……ç”µæ¡©ç­¾åˆ°å‘½ä»¤-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
                 //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             }
@@ -1263,7 +1263,7 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ·şÎñÆ÷Ó¦´ğ³äµç×®¸æ¾¯ĞÅÏ¢
+        /// æœåŠ¡å™¨åº”ç­”å……ç”µæ¡©å‘Šè­¦ä¿¡æ¯
         /// </summary>
         /// <param name="tcp_client"></param>
         public byte[] Send107()
@@ -1275,7 +1275,7 @@ namespace HybirdFrameworkServices
             byte[] bytes = new ChargerSendCMD().SendRCMD107(out APDUModel, CMD);
             if (APDUModel != null)
             {
-                string result = "107·şÎñÆ÷Ó¦´ğ³äµç×®¸æ¾¯ĞÅÏ¢-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+                string result = "107æœåŠ¡å™¨åº”ç­”å……ç”µæ¡©å‘Šè­¦ä¿¡æ¯-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
                 //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             }
@@ -1283,7 +1283,7 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ·şÎñÆ÷Ó¦´ğ³äµç×®¸æ¾¯ĞÅÏ¢
+        /// æœåŠ¡å™¨åº”ç­”å……ç”µæ¡©å‘Šè­¦ä¿¡æ¯
         /// </summary>
         /// <param name="tcp_client"></param>
         public byte[] Send109()
@@ -1298,7 +1298,7 @@ namespace HybirdFrameworkServices
             byte[] bytes = new ChargerSendCMD().SendRCMD109(out APDUModel, CMD);
             if (APDUModel != null)
             {
-                string result = "109·şÎñÆ÷Ó¦´ğ³äµç×®Æô¶¯Íê³ÉÃüÁî-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+                string result = "109æœåŠ¡å™¨åº”ç­”å……ç”µæ¡©å¯åŠ¨å®Œæˆå‘½ä»¤-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
                 //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             }
@@ -1318,7 +1318,7 @@ namespace HybirdFrameworkServices
             byte[] bytes = new ChargerSendCMD().SendRCMD111(out APDUModel, CMD);
             if (APDUModel != null)
             {
-                string result = "111·şÎñÆ÷Ó¦´ğ³äµç×®ÉÏ±¨Ä£¿éĞÅÏ¢£¨Ô¤Áô£©-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+                string result = "111æœåŠ¡å™¨åº”ç­”å……ç”µæ¡©ä¸ŠæŠ¥æ¨¡å—ä¿¡æ¯ï¼ˆé¢„ç•™ï¼‰-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
                 //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             }
@@ -1326,11 +1326,11 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// ·şÎñÆ÷²éÑ¯×î½üÒ»´Î³äµç¸÷Ê±¶ÎĞÅÏ¢
+        /// æœåŠ¡å™¨æŸ¥è¯¢æœ€è¿‘ä¸€æ¬¡å……ç”µå„æ—¶æ®µä¿¡æ¯
         /// </summary>
         /// <param name="tcp_client"></param>
-        /// <param name="chargeNum">³äµç¿ÚºÅ</param>
-        /// <param name="sign">±êÖ¾</param>
+        /// <param name="chargeNum">å……ç”µå£å·</param>
+        /// <param name="sign">æ ‡å¿—</param>
         public byte[] Send113(byte chargeNum, byte sign)
         {
             APDUModel APDUModel;
@@ -1344,7 +1344,7 @@ namespace HybirdFrameworkServices
             byte[] bytes = new ChargerSendCMD().SendRCMD113(out APDUModel, CMD);
             if (APDUModel != null)
             {
-                string result = "113·şÎñÆ÷²éÑ¯×î½üÒ»´Î³äµç¸÷Ê±¶ÎĞÅÏ¢-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+                string result = "113æœåŠ¡å™¨æŸ¥è¯¢æœ€è¿‘ä¸€æ¬¡å……ç”µå„æ—¶æ®µä¿¡æ¯-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
                 //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             }
@@ -1353,7 +1353,7 @@ namespace HybirdFrameworkServices
 
         #endregion
 
-        #region ³äµçĞÅÏ¢Êı¾İ
+        #region å……ç”µä¿¡æ¯æ•°æ®
 
         /// <summary>
         /// (CMD=5)
@@ -1365,7 +1365,7 @@ namespace HybirdFrameworkServices
         {
 
             byte[] bytes = new ChargerSendCMD().SendRCMD201(out APDUModel APDUModel, CMD, func);
-            string result = "201·şÎñÆ÷Ó¦´ğ³äµç×®ÉÏ±¨³äµçĞÅÏ¢±¨ÎÄ-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "201æœåŠ¡å™¨åº”ç­”å……ç”µæ¡©ä¸ŠæŠ¥å……ç”µä¿¡æ¯æŠ¥æ–‡-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1376,7 +1376,7 @@ namespace HybirdFrameworkServices
         public byte[] Send203(CMD203 CMD)
         {
             byte[] bytes = new ChargerSendCMD().SendRCMD203(out APDUModel APDUModel, CMD);
-            string result = "203·şÎñÆ÷Ó¦´ğÕË»§²éÑ¯ĞÅÏ¢-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "203æœåŠ¡å™¨åº”ç­”è´¦æˆ·æŸ¥è¯¢ä¿¡æ¯-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1400,7 +1400,7 @@ namespace HybirdFrameworkServices
             }
 
             byte[] bytes = new ChargerSendCMD().SendRCMD205(out APDUModel APDUModel, CMD);
-            string result = "205·şÎñÆ÷Ó¦´ğ³äµçÃÜÂëÑéÖ¤±¨ÎÄ£¨Ô¤Áô£©-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "205æœåŠ¡å™¨åº”ç­”å……ç”µå¯†ç éªŒè¯æŠ¥æ–‡ï¼ˆé¢„ç•™ï¼‰-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1423,7 +1423,7 @@ namespace HybirdFrameworkServices
             CMD.RechBalance = value10;
             CMD.StopCode = value11;
             byte[] bytes = new ChargerSendCMD().SendRCMD207(out APDUModel APDUModel, CMD);
-            string result = "207Æ½Ì¨»Ø¸´¡°¼´²å¼´³ä¡±ÇëÇó³äµç½á¹û-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "207å¹³å°å›å¤â€œå³æ’å³å……â€è¯·æ±‚å……ç”µç»“æœ-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1440,7 +1440,7 @@ namespace HybirdFrameworkServices
             CMD.ChargGunNum = CMD210.ChargGunNum;
             CMD.VINNum = value05;
             byte[] bytes = new ChargerSendCMD().SendRCMD209(out APDUModel APDUModel, CMD);
-            string result = "209Æ½Ì¨»Ø¸´¡°¼´²å¼´³ä¡±Æô¶¯³äµç½á¹û-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "209å¹³å°å›å¤â€œå³æ’å³å……â€å¯åŠ¨å……ç”µç»“æœ-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1455,7 +1455,7 @@ namespace HybirdFrameworkServices
             CMD.ChargID = CMD221.ChargID;
             CMD.IndexNum = value05;
             byte[] bytes = new ChargerSendCMD().SendRCMD221(out APDUModel APDUModel, CMD);
-            string result = "Õ¾¿ØÏìÓ¦³ä·Åµç»úÉÏ±¨Ä£¿é×´Ì¬-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "ç«™æ§å“åº”å……æ”¾ç”µæœºä¸ŠæŠ¥æ¨¡å—çŠ¶æ€-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1464,7 +1464,7 @@ namespace HybirdFrameworkServices
 
         #endregion
 
-        #region Ö±Á÷³äµç×® BMS ĞÅÏ¢Êı¾İ(Ô¤Áô) 
+        #region ç›´æµå……ç”µæ¡© BMS ä¿¡æ¯æ•°æ®(é¢„ç•™) 
 
         public byte[] Send301()
         {
@@ -1472,7 +1472,7 @@ namespace HybirdFrameworkServices
             CMD.Reserved1 = 0;
             CMD.Reserved2 = 0;
             byte[] bytes = new ChargerSendCMD().SendRCMD301(out APDUModel APDUModel, CMD);
-            string result = "301·şÎñÆ÷Ó¦´ğ³äµç×®ÉÏ±¨BMSĞÅÏ¢-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "301æœåŠ¡å™¨åº”ç­”å……ç”µæ¡©ä¸ŠæŠ¥BMSä¿¡æ¯-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1485,14 +1485,14 @@ namespace HybirdFrameworkServices
             CMD.Reserved1 = 0;
             CMD.Reserved2 = 0;
             byte[] bytes = new ChargerSendCMD().SendRCMD303(out APDUModel APDUModel, CMD);
-            string result = "303·şÎñÆ÷Ó¦´ğ³äµç×®ÉÏ±¨BMSĞÅÏ¢-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "303æœåŠ¡å™¨åº”ç­”å……ç”µæ¡©ä¸ŠæŠ¥BMSä¿¡æ¯-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
         }
         #endregion
 
-        #region ÀúÊ·¼ÇÂ¼
+        #region å†å²è®°å½•
 
         public byte[] Send401(string chargingSerialNum, uint startIndex)
         {
@@ -1502,21 +1502,21 @@ namespace HybirdFrameworkServices
             CMD.SelectIndex = startIndex;
             CMD.ChargSerialNum = chargingSerialNum;
             byte[] bytes = new ChargerSendCMD().SendRCMD401(out APDUModel APDUModel, CMD);
-            string result = "401/421·şÎñÆ÷²éÑ¯³äµç×®ÀúÊ·³äµç¼ÇÂ¼-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "401/421æœåŠ¡å™¨æŸ¥è¯¢å……ç”µæ¡©å†å²å……ç”µè®°å½•-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
         }
         #endregion
 
-        #region Éı¼¶ÃüÁî
+        #region å‡çº§å‘½ä»¤
 
         public byte[] Send1001(uint instruct)
         {
             CMD1001 CMD = new CMD1001();
             CMD.CInstruction = instruct;
             byte[] bytes = new ChargerSendCMD().SendRCMD1001(out APDUModel APDUModel, CMD);
-            string result = "1001·şÎñÆ÷ÏÂ·¢²Á³ıÖ¸Áî-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1001æœåŠ¡å™¨ä¸‹å‘æ“¦é™¤æŒ‡ä»¤-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1527,7 +1527,7 @@ namespace HybirdFrameworkServices
             CMD1003 CMD = new CMD1003();
             CMD.Filename = fileName;
             byte[] bytes = new ChargerSendCMD().SendRCMD1003(out APDUModel APDUModel, CMD);
-            string result = "1003·şÎñÆ÷ÏÂ·¢Éı¼¶ÎÄ¼şÃûÖ¸Áî-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1003æœåŠ¡å™¨ä¸‹å‘å‡çº§æ–‡ä»¶åæŒ‡ä»¤-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1538,7 +1538,7 @@ namespace HybirdFrameworkServices
             CMD1005 CMD = new CMD1005();
             CMD.FileLength = fileLength;
             byte[] bytes = new ChargerSendCMD().SendRCMD1005(out APDUModel APDUModel, CMD);
-            string result = "1005·şÎñÆ÷ÏÂ·¢Éı¼¶ÎÄ¼ş´óĞ¡-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1005æœåŠ¡å™¨ä¸‹å‘å‡çº§æ–‡ä»¶å¤§å°-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1549,7 +1549,7 @@ namespace HybirdFrameworkServices
             CMD1007 CMD = new CMD1007();
             CMD.UpFileData = updata;
             byte[] bytes = new ChargerSendCMD().SendRCMD1007(out APDUModel APDUModel, CMD);
-            string result = "1007·şÎñÆ÷ÏÂ·¢Éı¼¶ÎÄ¼şÊı¾İ-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1007æœåŠ¡å™¨ä¸‹å‘å‡çº§æ–‡ä»¶æ•°æ®-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1560,7 +1560,7 @@ namespace HybirdFrameworkServices
             CMD1009 CMD = new CMD1009();
             CMD.Reserved1 = Reserved1;
             byte[] bytes = new ChargerSendCMD().SendRCMD1009(out APDUModel APDUModel, CMD);
-            string result = "1009·şÎñÆ÷ÏÂ·¢Éı¼¶ÎÄ¼şÊı¾İ½áÊøÖ¸Áî-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1009æœåŠ¡å™¨ä¸‹å‘å‡çº§æ–‡ä»¶æ•°æ®ç»“æŸæŒ‡ä»¤-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1571,7 +1571,7 @@ namespace HybirdFrameworkServices
             CMD1011 CMD = new CMD1011();
             CMD.Reserved1 = 0;
             byte[] bytes = new ChargerSendCMD().SendRCMD1011(out APDUModel APDUModel, CMD);
-            string result = "1011·şÎñÆ÷ÏÂ·¢ÖØÆôÖ¸Áî-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1011æœåŠ¡å™¨ä¸‹å‘é‡å¯æŒ‡ä»¤-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1583,20 +1583,20 @@ namespace HybirdFrameworkServices
             CMD.ResponseResult = results;
             CMD.ResponsExplain = description;
             byte[] bytes = new ChargerSendCMD().SendRCMD1021(out APDUModel APDUModel, CMD);
-            string result = "1021·şÎñÆ÷»Ø¸´³äµç×®Ö÷¶¯ÇëÇóÉı¼¶ÃüÁî-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1021æœåŠ¡å™¨å›å¤å……ç”µæ¡©ä¸»åŠ¨è¯·æ±‚å‡çº§å‘½ä»¤-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
         }
         #endregion
 
-        #region Óë¼Æ·Ñ²ßÂÔÏà¹ØµÄÖ¸Áî
+        #region ä¸è®¡è´¹ç­–ç•¥ç›¸å…³çš„æŒ‡ä»¤
 
 
         public byte[] Send1101()
         {
             byte[] bytes = new ChargerSendCMD().SendRCMD1101(out APDUModel APDUModel);
-            string result = "1101ºóÌ¨·şÎñÆ÷²éÑ¯24Ê±µç·Ñ¼Æ¼Û²ßÂÔĞÅÏ¢-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1101åå°æœåŠ¡å™¨æŸ¥è¯¢24æ—¶ç”µè´¹è®¡ä»·ç­–ç•¥ä¿¡æ¯-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1605,7 +1605,7 @@ namespace HybirdFrameworkServices
         public byte[] Send1103(CMD1103 CMD)
         {
             byte[] bytes = new ChargerSendCMD().SendRCMD1103(out APDUModel APDUModel, CMD);
-            string result = "1103ºóÌ¨·şÎñÆ÷ÉèÖÃ24Ê±¶Îµç·Ñ¼Æ¼Û²ßÂÔĞÅÏ¢-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1103åå°æœåŠ¡å™¨è®¾ç½®24æ—¶æ®µç”µè´¹è®¡ä»·ç­–ç•¥ä¿¡æ¯-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1614,7 +1614,7 @@ namespace HybirdFrameworkServices
         public byte[] Send1105(CMD1105 CMD)
         {
             byte[] bytes = new ChargerSendCMD().SendRCMD1105(out APDUModel APDUModel, CMD);
-            string result = "1105ºóÌ¨·şÎñÆ÷ÉèÖÃ·ÖÊ±¶Î¼Æ¼Û²ßÂÔĞÅÏ¢-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1105åå°æœåŠ¡å™¨è®¾ç½®åˆ†æ—¶æ®µè®¡ä»·ç­–ç•¥ä¿¡æ¯-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1623,20 +1623,20 @@ namespace HybirdFrameworkServices
         public byte[] Send1107()
         {
             byte[] bytes = new ChargerSendCMD().SendRCMD1107(out APDUModel APDUModel);
-            string result = "1107ºóÌ¨·şÎñÆ÷²éÑ¯·ÖÊ±µç·Ñ¼Æ¼Û²ßÂÔĞÅÏ¢-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1107åå°æœåŠ¡å™¨æŸ¥è¯¢åˆ†æ—¶ç”µè´¹è®¡ä»·ç­–ç•¥ä¿¡æ¯-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
         }
         #endregion
 
-        #region °×Ãûµ¥±¨ÎÄ
+        #region ç™½åå•æŠ¥æ–‡
 
 
         public byte[] Send1301(CMD1301 CMD)
         {
             byte[] bytes = new ChargerSendCMD().SendRCMD1301(out APDUModel APDUModel, CMD);
-            string result = "1301·şÎñÆ÷ÏÂ·¢°×Ãûµ¥²Ù×÷ÈÕÖ¾Êı¾İ°ü-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1301æœåŠ¡å™¨ä¸‹å‘ç™½åå•æ“ä½œæ—¥å¿—æ•°æ®åŒ…-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1644,12 +1644,12 @@ namespace HybirdFrameworkServices
 
         #endregion
 
-        #region FTP Ô¶³ÌÉı¼¶ºÍ FTP ·½Ê½ÈÕÖ¾ÉÏ´«
+        #region FTP è¿œç¨‹å‡çº§å’Œ FTP æ–¹å¼æ—¥å¿—ä¸Šä¼ 
 
         public byte[] Send1401(CMD1401 CMD)
         {
             byte[] bytes = new ChargerSendCMD().SendRCMD1401(out APDUModel APDUModel, CMD);
-            string result = "1401·şÎñÆ÷ÏÂ·¢FTPÔ¶³ÌÉı¼¶ÃüÁî-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1401æœåŠ¡å™¨ä¸‹å‘FTPè¿œç¨‹å‡çº§å‘½ä»¤-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1658,14 +1658,14 @@ namespace HybirdFrameworkServices
         public byte[] Send1406(CMD1406 CMD)
         {
             byte[] bytes = new ChargerSendCMD().SendRCMD1406(out APDUModel APDUModel, CMD);
-            string result = "1406·şÎñÆ÷ÏÂ·¢»ñÈ¡³äµç×®ÈÕÖ¾ĞÅÏ¢ÃüÁî-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1406æœåŠ¡å™¨ä¸‹å‘è·å–å……ç”µæ¡©æ—¥å¿—ä¿¡æ¯å‘½ä»¤-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
         }
         #endregion
 
-        #region Ğ­Òé·½Ê½ÈÕÖ¾ÉÏ´«
+        #region åè®®æ–¹å¼æ—¥å¿—ä¸Šä¼ 
 
         public byte[] Send1502(uint responseCode)
         {
@@ -1673,7 +1673,7 @@ namespace HybirdFrameworkServices
 
             CMD.AnswerCode = responseCode;
             byte[] bytes = new ChargerSendCMD().SendRCMD1502(out APDUModel APDUModel, CMD);
-            string result = "cmd1502 ·şÎñÆ÷ÔÊĞíÉÏ´«-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "cmd1502 æœåŠ¡å™¨å…è®¸ä¸Šä¼ -å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1687,7 +1687,7 @@ namespace HybirdFrameworkServices
             CMD.Sign = logo;
             CMD.ReceiveMessageNum = successReservedMessageNum;
             byte[] bytes = new ChargerSendCMD().SendRCMD1504(out APDUModel APDUModel, CMD);
-            string result = "1504·şÎñÆ÷Ó¦´ğÉÏ´«ÈÕÖ¾-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1504æœåŠ¡å™¨åº”ç­”ä¸Šä¼ æ—¥å¿—-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1699,7 +1699,7 @@ namespace HybirdFrameworkServices
             CMD.Reserved1 = 0;
             CMD.Reserved1 = 0;
             byte[] bytes = new ChargerSendCMD().SendRCMD1506(out APDUModel APDUModel, CMD);
-            string result = "1506µ±Ç°ÎÄ¼ş½ÓÊÕÍê³É-·¢ËÍ×Ö½ÚÄÚÈİ£º" + ByteUtils.BytesToHexStr(bytes) + "£»";
+            string result = "1506å½“å‰æ–‡ä»¶æ¥æ”¶å®Œæˆ-å‘é€å­—èŠ‚å†…å®¹ï¼š" + ByteUtils.BytesToHexStr(bytes) + "ï¼›";
 
             //Log.LogInstance.WriteLog(result, LogType.Information, "SendLog");
             return bytes;
@@ -1735,7 +1735,7 @@ namespace HybirdFrameworkServices
 
         #endregion
 
-        #region Êı¾İ½âÂë
+        #region æ•°æ®è§£ç 
 
         public CMD2 ConCMD2(byte[] data)
         {
@@ -2008,7 +2008,7 @@ namespace HybirdFrameworkServices
                 ushort year = ByteUtils.DToUInt16(data, 108);
 
 
-                CMD110.BRMBMSSoftVerNum = VersionSerialNum.ToString() + year.ToString() + "Äê" + month.ToString() + "ÔÂ" + day.ToString() + "ÈÕ";
+                CMD110.BRMBMSSoftVerNum = VersionSerialNum.ToString() + year.ToString() + "å¹´" + month.ToString() + "æœˆ" + day.ToString() + "æ—¥";
                 CMD110.MaxChargVoltage = (float)(ByteUtils.DToUInt32(data, 113) * 0.1);
                 CMD110.MaxChargCurrent = (float)(ByteUtils.DToUInt32(data, 117) * 0.1);
                 CMD110.TotalEnergy = (float)(ByteUtils.DToUInt32(data, 121) * 0.1);
@@ -3120,11 +3120,11 @@ namespace HybirdFrameworkServices
 
 
 
-        #endregion Êı¾İ·¢ËÍ
+        #endregion æ•°æ®å‘é€
     }
     public class ChargerSendCMD
     {
-        #region ÉèÖÃ/²éÑ¯¹¤×÷²ÎÊıºÍÃüÁî
+        #region è®¾ç½®/æŸ¥è¯¢å·¥ä½œå‚æ•°å’Œå‘½ä»¤
         public byte[] SendRCMD1(out APDUModel APDUModel, CMD1 CMD)
         {
 
@@ -3139,8 +3139,8 @@ namespace HybirdFrameworkServices
             model.checksumDomain = 0x01;
 
 
-            model.dataDomain = GetRCMD1DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3151,10 +3151,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1DataInfo(CMD1 CMD1)
         {
             byte[] results = null;
@@ -3165,9 +3165,9 @@ namespace HybirdFrameworkServices
                 lstContent.AddRange(BitConverter.GetBytes(CMD1.WorkingData_Reserved1));
                 lstContent.AddRange(BitConverter.GetBytes(CMD1.WorkingData_Reserved2));
                 lstContent.Add(CMD1.Type);
-                lstContent.AddRange(BitConverter.GetBytes(CMD1.SetAddress));//ÆğÊ¼µØÖ·
-                lstContent.Add(CMD1.SelectNum);//²éÑ¯¸öÊı
-                lstContent.AddRange(BitConverter.GetBytes(CMD1.SetByteNum));//²ÎÊı×Ö½ÚÊı
+                lstContent.AddRange(BitConverter.GetBytes(CMD1.SetAddress));//èµ·å§‹åœ°å€
+                lstContent.Add(CMD1.SelectNum);//æŸ¥è¯¢ä¸ªæ•°
+                lstContent.AddRange(BitConverter.GetBytes(CMD1.SetByteNum));//å‚æ•°å­—èŠ‚æ•°
                 if (CMD1.Type == 1)
                 {
                     lstContent.AddRange(CMD1.SetData);
@@ -3191,8 +3191,8 @@ namespace HybirdFrameworkServices
             model.checksumDomain = 0x01;
 
 
-            model.dataDomain = GetRCMD3DataInfo(CMD3);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD3DataInfo(CMD3);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3203,10 +3203,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD3DataInfo(CMD3 CMD)
         {
             byte[] results = null;
@@ -3239,8 +3239,8 @@ namespace HybirdFrameworkServices
             model.CMD = 5;
             model.checksumDomain = 0x01;
 
-            model.dataDomain = GetRCMD5DataInfo(cMD5);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD5DataInfo(cMD5);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3251,10 +3251,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD5DataInfo(CMD5 CMD)
         {
             byte[] results = null;
@@ -3289,8 +3289,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD7DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD7DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3301,10 +3301,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD7DataInfo(CMD7 CMD)
         {
             byte[] results = null;
@@ -3348,8 +3348,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD9DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD9DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3360,10 +3360,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD9DataInfo(CMD9 CMD)
         {
             byte[] results = null;
@@ -3385,7 +3385,7 @@ namespace HybirdFrameworkServices
         }
         #endregion
 
-        #region ³äµç×®Ö÷¶¯ÉÏ´«Êı¾İ
+        #region å……ç”µæ¡©ä¸»åŠ¨ä¸Šä¼ æ•°æ®
 
         public byte[] SendRCMD101(out APDUModel APDUModel, CMD101 CMD)
         {
@@ -3401,8 +3401,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD101DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD101DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3413,10 +3413,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD101DataInfo(CMD101 CMD)
         {
             byte[] results = null;
@@ -3447,8 +3447,8 @@ namespace HybirdFrameworkServices
             model.checksumDomain = 0x01;
 
 
-            model.dataDomain = GetRCMD103DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD103DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3459,10 +3459,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD103DataInfo(CMD103 CMD)
         {
             byte[] results = null;
@@ -3494,8 +3494,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD105DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD105DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3506,10 +3506,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD105DataInfo(CMD105 CMD105)
         {
             byte[] results = null;
@@ -3552,8 +3552,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD107DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD107DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3564,10 +3564,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD107DataInfo(CMD107 CMD)
         {
             byte[] results = null;
@@ -3598,8 +3598,8 @@ namespace HybirdFrameworkServices
             model.checksumDomain = 0x01;
 
 
-            model.dataDomain = GetRCMD109DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD109DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3610,10 +3610,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD109DataInfo(CMD109 CMD)
         {
             byte[] results = null;
@@ -3643,8 +3643,8 @@ namespace HybirdFrameworkServices
             model.checksumDomain = 0x01;
 
 
-            model.dataDomain = GetRCMD111DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD111DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3655,10 +3655,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD111DataInfo(CMD111 CMD)
         {
             byte[] results = null;
@@ -3687,8 +3687,8 @@ namespace HybirdFrameworkServices
             model.CMD = 113;
             model.checksumDomain = 0x01;
 
-            model.dataDomain = GetRCMD113DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD113DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3699,10 +3699,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD113DataInfo(CMD113 CMD)
         {
             byte[] results = null;
@@ -3721,7 +3721,7 @@ namespace HybirdFrameworkServices
         }
         #endregion
 
-        #region ³äµçĞÅÏ¢Êı¾İ
+        #region å……ç”µä¿¡æ¯æ•°æ®
 
         public byte[] SendRCMD201(out APDUModel APDUModel, CMD201 CMD, uint func)
         {
@@ -3742,8 +3742,8 @@ namespace HybirdFrameworkServices
             }
 
             model.checksumDomain = 0x01;
-            model.dataDomain = GetRCMD201DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD201DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3754,10 +3754,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD201DataInfo(CMD201 CMD)
         {
             byte[] results = null;
@@ -3798,8 +3798,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD203DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD203DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3810,10 +3810,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD203DataInfo(CMD203 CMD)
         {
             byte[] results = null;
@@ -3856,8 +3856,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD205DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD205DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3868,10 +3868,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD205DataInfo(CMD205 CMD)
         {
             byte[] results = null;
@@ -3905,8 +3905,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD207DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD207DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3917,10 +3917,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD207DataInfo(CMD207 CMD)
         {
             byte[] results = null;
@@ -3959,8 +3959,8 @@ namespace HybirdFrameworkServices
             model.checksumDomain = 0x01;
 
 
-            model.dataDomain = GetRCMD209DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD209DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -3970,10 +3970,10 @@ namespace HybirdFrameworkServices
             return result;
         }
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD209DataInfo(CMD209 CMD)
         {
             byte[] results = null;
@@ -4005,8 +4005,8 @@ namespace HybirdFrameworkServices
             model.checksumDomain = 0x01;
 
 
-            model.dataDomain = GetRCMD221DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD221DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4016,10 +4016,10 @@ namespace HybirdFrameworkServices
             return result;
         }
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD221DataInfo(CMD221 CMD)
         {
             byte[] results = null;
@@ -4047,7 +4047,7 @@ namespace HybirdFrameworkServices
 
         #endregion
 
-        #region Ö±Á÷³äµç×® BMS ĞÅÏ¢Êı¾İ(Ô¤Áô) 
+        #region ç›´æµå……ç”µæ¡© BMS ä¿¡æ¯æ•°æ®(é¢„ç•™) 
 
         public byte[] SendRCMD301(out APDUModel APDUModel, CMD301 CMD)
         {
@@ -4063,8 +4063,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD301DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD301DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4075,10 +4075,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD301DataInfo(CMD301 CMD)
         {
             byte[] results = null;
@@ -4109,8 +4109,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD303DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD303DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4121,10 +4121,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD303DataInfo(CMD303 CMD)
         {
             byte[] results = null;
@@ -4141,7 +4141,7 @@ namespace HybirdFrameworkServices
         }
         #endregion
 
-        #region ÀúÊ·¼ÇÂ¼
+        #region å†å²è®°å½•
         public byte[] SendRCMD401(out APDUModel APDUModel, CMD401 CMD)
         {
             byte[] result = null;
@@ -4156,8 +4156,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD401DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD401DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4168,10 +4168,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD401DataInfo(CMD401 CMD)
         {
             byte[] results = null;
@@ -4190,7 +4190,7 @@ namespace HybirdFrameworkServices
         }
         #endregion
 
-        #region Éı¼¶ÃüÁî
+        #region å‡çº§å‘½ä»¤
         public byte[] SendRCMD1001(out APDUModel APDUModel, CMD1001 CMD)
         {
             byte[] result = null;
@@ -4205,8 +4205,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD1001DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1001DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4217,10 +4217,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1001DataInfo(CMD1001 CMD)
         {
             byte[] results = null;
@@ -4249,8 +4249,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD1003DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1003DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4261,10 +4261,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1003DataInfo(CMD1003 CMD)
         {
             byte[] results = null;
@@ -4293,8 +4293,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD1005DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1005DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4305,10 +4305,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1005DataInfo(CMD1005 CMD)
         {
             byte[] results = null;
@@ -4337,8 +4337,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD1007DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1007DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4349,10 +4349,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1007DataInfo(CMD1007 CMD)
         {
             byte[] results = null;
@@ -4381,8 +4381,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD1009DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1009DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4393,10 +4393,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1009DataInfo(CMD1009 CMD)
         {
             byte[] results = null;
@@ -4426,8 +4426,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD1011DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1011DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4438,10 +4438,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1011DataInfo(CMD1011 CMD)
         {
             byte[] results = null;
@@ -4470,8 +4470,8 @@ namespace HybirdFrameworkServices
 
 
 
-            model.dataDomain = GetRCMD1021DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1021DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4482,10 +4482,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1021DataInfo(CMD1021 CMD)
         {
             byte[] results = null;
@@ -4503,7 +4503,7 @@ namespace HybirdFrameworkServices
 
         #endregion
 
-        #region Óë¼Æ·Ñ²ßÂÔÏà¹ØµÄÖ¸Áî
+        #region ä¸è®¡è´¹ç­–ç•¥ç›¸å…³çš„æŒ‡ä»¤
 
         public byte[] SendRCMD1101(out APDUModel APDUModel)
         {
@@ -4519,8 +4519,8 @@ namespace HybirdFrameworkServices
 
             CMD1101 CMD = new CMD1101();
 
-            model.dataDomain = GetRCMD1101DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1101DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4531,10 +4531,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1101DataInfo(CMD1101 CMD)
         {
             byte[] results = null;
@@ -4560,8 +4560,8 @@ namespace HybirdFrameworkServices
             model.CMD = 1103;
             model.checksumDomain = 0x01;
 
-            model.dataDomain = GetRCMD1103DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1103DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4572,10 +4572,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1103DataInfo(CMD1103 CMD)
         {
             byte[] results = null;
@@ -4672,8 +4672,8 @@ namespace HybirdFrameworkServices
             model.CMD = 1105;
             model.checksumDomain = 0x01;
 
-            model.dataDomain = GetRCMD1105DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1105DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4684,10 +4684,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1105DataInfo(CMD1105 CMD)
         {
             byte[] results = null;
@@ -4798,8 +4798,8 @@ namespace HybirdFrameworkServices
 
             CMD1107 CMD = new CMD1107();
 
-            model.dataDomain = GetRCMD1107DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1107DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4810,10 +4810,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1107DataInfo(CMD1107 CMD)
         {
             byte[] results = null;
@@ -4828,7 +4828,7 @@ namespace HybirdFrameworkServices
 
         #endregion
 
-        #region °×Ãûµ¥±¨ÎÄ
+        #region ç™½åå•æŠ¥æ–‡
 
         public byte[] SendRCMD1301(out APDUModel APDUModel, CMD1301 CMD)
         {
@@ -4842,8 +4842,8 @@ namespace HybirdFrameworkServices
             model.CMD = 1301;
             model.checksumDomain = 0x01;
 
-            model.dataDomain = GetRCMD1301DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1301DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4854,7 +4854,7 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// Õë¶ÔCMD1301 ³äµç¿¨ºÅ ²»×ã30byte²¹\0
+        /// é’ˆå¯¹CMD1301 å……ç”µå¡å· ä¸è¶³30byteè¡¥\0
         /// </summary>
         /// <param name="byteArray"></param>
         /// <returns></returns>
@@ -4873,11 +4873,11 @@ namespace HybirdFrameworkServices
 
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
-        /// °×Ãûµ¥1-³äµç¿¨ºÅ 32byte\2-VINÂë 17byte
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
+        /// ç™½åå•1-å……ç”µå¡å· 32byte\2-VINç  17byte
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1301DataInfo(CMD1301 CMD)
         {
             byte[] results = null;
@@ -4890,7 +4890,7 @@ namespace HybirdFrameworkServices
                 lstContent.Add(CMD.WhitelistType);
                 lstContent.Add(CMD.Operate);
                 lstContent.AddRange(BitConverter.GetBytes(CMD.WhitelistVersioNum));
-                //²Ù×÷Îª²éÑ¯ ¼´=4£¬ºóÃæ×Ö¶Î²»ĞèÒª
+                //æ“ä½œä¸ºæŸ¥è¯¢ å³=4ï¼Œåé¢å­—æ®µä¸éœ€è¦
                 if (CMD.Operate != 4)
                 {
                     lstContent.AddRange(BitConverter.GetBytes(CMD.WhitelistNum));
@@ -4927,7 +4927,7 @@ namespace HybirdFrameworkServices
         }
         #endregion
 
-        #region FTP Ô¶³ÌÉı¼¶ºÍ FTP ·½Ê½ÈÕÖ¾ÉÏ´«
+        #region FTP è¿œç¨‹å‡çº§å’Œ FTP æ–¹å¼æ—¥å¿—ä¸Šä¼ 
 
         public byte[] SendRCMD1401(out APDUModel APDUModel, CMD1401 CMD)
         {
@@ -4941,8 +4941,8 @@ namespace HybirdFrameworkServices
             model.CMD = 1401;
             model.checksumDomain = 0x01;
 
-            model.dataDomain = GetRCMD1401DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1401DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -4953,10 +4953,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1401DataInfo(CMD1401 CMD)
         {
             byte[] results = null;
@@ -4993,8 +4993,8 @@ namespace HybirdFrameworkServices
             model.CMD = 1406;
             model.checksumDomain = 0x01;
 
-            model.dataDomain = GetRCMD1406DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1406DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -5005,10 +5005,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1406DataInfo(CMD1406 CMD)
         {
             byte[] results = null;
@@ -5031,7 +5031,7 @@ namespace HybirdFrameworkServices
         }
         #endregion
 
-        #region Ğ­Òé·½Ê½ÈÕÖ¾ÉÏ´«
+        #region åè®®æ–¹å¼æ—¥å¿—ä¸Šä¼ 
 
         public byte[] SendRCMD1502(out APDUModel APDUModel, CMD1502 CMD)
         {
@@ -5046,8 +5046,8 @@ namespace HybirdFrameworkServices
             model.checksumDomain = 0x01;
 
 
-            model.dataDomain = GetRCMD1502DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1502DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -5058,10 +5058,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1502DataInfo(CMD1502 CMD)
         {
             byte[] results = null;
@@ -5090,8 +5090,8 @@ namespace HybirdFrameworkServices
             model.CMD = 1504;
             model.checksumDomain = 0x01;
 
-            model.dataDomain = GetRCMD1504DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1504DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -5102,10 +5102,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1504DataInfo(CMD1504 CMD)
         {
             byte[] results = null;
@@ -5136,8 +5136,8 @@ namespace HybirdFrameworkServices
             model.checksumDomain = 0x01;
 
 
-            model.dataDomain = GetRCMD1506DataInfo(CMD);          //Êı¾İÓò
-            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //±¨ÎÄ³¤¶È
+            model.dataDomain = GetRCMD1506DataInfo(CMD);          //æ•°æ®åŸŸ
+            model.LengthDomain = Convert.ToUInt16(9 + model.dataDomain.Length);  //æŠ¥æ–‡é•¿åº¦
 
             List<byte> lstResult = new List<byte>();
             lstResult.AddRange(APCI(model).ToArray());
@@ -5148,10 +5148,10 @@ namespace HybirdFrameworkServices
         }
 
         /// <summary>
-        /// »ñÈ¡¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é
+        /// è·å–é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="auth"></param>
-        /// <returns>¼øÈ¨ÏûÏ¢Ìå×Ö½ÚÊı×é</returns>
+        /// <returns>é‰´æƒæ¶ˆæ¯ä½“å­—èŠ‚æ•°ç»„</returns>
         private byte[] GetRCMD1506DataInfo(CMD1506 CMD)
         {
             byte[] results = null;
@@ -5173,30 +5173,30 @@ namespace HybirdFrameworkServices
             if (baseApci != null)
             {
                 lstResult = new List<byte>();
-                //ÆğÊ¼Óò
+                //èµ·å§‹åŸŸ
                 lstResult.Add(baseApci.OriginDomain1);
                 lstResult.Add(baseApci.OriginDomain2);
-                //³¤¶ÈÓò
+                //é•¿åº¦åŸŸ
                 byte[] packLens = BitConverter.GetBytes(baseApci.LengthDomain);
                 lstResult.AddRange(packLens);
-                //ĞÅÏ¢Óò                
+                //ä¿¡æ¯åŸŸ                
                 lstResult.Add(baseApci.infoDomain);
-                //ĞòÁĞºÅÓò
+                //åºåˆ—å·åŸŸ
                 lstResult.Add(baseApci.SerialNumberDomain);
-                //Ô´µØÖ·
+                //æºåœ°å€
                 byte[] packSrcs = BitConverter.GetBytes(baseApci.CMD);
                 lstResult.AddRange(packSrcs);
-                //Êı¾İÓò
+                //æ•°æ®åŸŸ
                 lstResult.AddRange(baseApci.dataDomain);
 
                 baseApci.checksumDomain = checksumDomain(lstResult.ToArray());
-                //Ğ£ÑéºÍÓò
+                //æ ¡éªŒå’ŒåŸŸ
                 lstResult.Add(baseApci.checksumDomain);
             }
             return lstResult;
         }
         /// <summary>
-        /// Êı¾İ°ü·¢ËÍ-¼ÆËãĞ£ÑéºÍ
+        /// æ•°æ®åŒ…å‘é€-è®¡ç®—æ ¡éªŒå’Œ
         /// </summary>
         /// <param name="data"></param>
         /// <returns></returns>
@@ -5204,7 +5204,7 @@ namespace HybirdFrameworkServices
         {
             int checksum = 0;
 
-            for (int i = 6; i < data.Count(); i++)//ÕâÀïÃ»Ğ£ÑéÓòËùÒÔ²»¼õÒ»
+            for (int i = 6; i < data.Count(); i++)//è¿™é‡Œæ²¡æ ¡éªŒåŸŸæ‰€ä»¥ä¸å‡ä¸€
             {
                 checksum += data[i];
             }
@@ -5213,7 +5213,7 @@ namespace HybirdFrameworkServices
             //{
             //    checksum += b;
             //}
-            // È¡Ğ£ÑéºÍµÄµÍ8Î»  
+            // å–æ ¡éªŒå’Œçš„ä½8ä½  
             return (byte)(checksum & 0xFF);
         }
     }
