@@ -1,9 +1,12 @@
-﻿using HybirdFrameworkEntity.DbModel;
+﻿using HybirdFrameworkCore.Autofac.Attribute;
+using HybirdFrameworkEntity.DbModel;
 using HybirdFrameworkRepository.System;
 using HybirdFrameworkRepository.UnitOfWork;
 
+
 namespace HybirdFrameworkServices.System
 {
+    [Scope("SingleInstance")]
     public class SysBatteryReplaceLogServices : BaseServices<sysBatteryReplaceLog>
     {
         SysBatteryReplaceLogRepository _dal;

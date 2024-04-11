@@ -1,18 +1,21 @@
-﻿using DotNetty.Buffers;
+﻿using System.Reflection;
+using Autofac;
+using DotNetty.Codecs;
 using DotNetty.Handlers.Logging;
 using DotNetty.Handlers.Timeout;
 using DotNetty.Transport.Bootstrapping;
 using DotNetty.Transport.Channels;
 using DotNetty.Transport.Channels.Sockets;
+using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Autofac.Attribute;
 using log4net;
 
-namespace HybirdFrameworkServices.Netty
+namespace HybirdFrameworkDriver.ChargerServer
 {
     /// <summary>
     /// netty server
     /// </summary>
-    [Scope("SingleInstance")]
+    [Scope("InstancePerDependency")]
     public class Server : IDisposable
     {
         private readonly ILog Log = LogManager.GetLogger(typeof(Server));
@@ -23,11 +26,8 @@ namespace HybirdFrameworkServices.Netty
 
         private int _port = 9000;
 
-        public void connect(int port)
+        public Server()
         {
-            _port = port;
-            IByteBuffer delimiter = Unpooled.CopiedBuffer(new byte[] { 0xAA, 0xF5 });
-
             bossGroup = new MultithreadEventLoopGroup();
             workerGroup = new MultithreadEventLoopGroup();
             bootstrap = new ServerBootstrap();
@@ -42,21 +42,48 @@ namespace HybirdFrameworkServices.Netty
                     IChannelPipeline pipeline = channel.Pipeline;
                     pipeline.AddLast(new LoggingHandler(""));
                     pipeline.AddLast(serverListenerHandler);
-                    //pipeline.AddLast(new FixedLengthFrameDecoder(12)); //定长数据，12byte
-                    pipeline.AddLast(new IdleStateHandler(0, 0, 180));//检测空闲连接
-                                                                      //pipeline.AddLast(msgHandler);
-                                                                      //业务handler ，这里是实际处理业务的Handler
+                    pipeline.AddLast(new IdleStateHandler(0, 0, 180)); //检测空闲连接
+                    //业务handler ，这里是实际处理业务的Handler
 
-                    pipeline.AddLast(new Decoder());
-                    pipeline.AddLast(new Encoder());
-                    pipeline.AddLast(new MsgHandler());
-             
+                    ResolveEncode(pipeline);
+                    ResolveDecode(pipeline);
+                    ResolveHandler(pipeline);
                 }));
-            Begin(_port);
+        }
+
+        private void ResolveEncode(IChannelPipeline pipeline)
+        {
+            IEncoder resolve = AppInfo.Container.Resolve<IEncoder>();
+            pipeline.AddLast((MessageToByteEncoder<byte[]>)resolve);
+        }
+        
+        private void ResolveDecode(IChannelPipeline pipeline)
+        {
+            IDecoder resolve = AppInfo.Container.Resolve<IDecoder>();
+            pipeline.AddLast((ByteToMessageDecoder)resolve);
+        }
+
+        private void ResolveHandler(IChannelPipeline pipeline)
+        {
+            IEnumerable<IMsgHandler> handlers = AppInfo.Container.Resolve<IEnumerable<IMsgHandler>>();
+            IMsgHandler[] msgHandlers = handlers.ToArray();
+            Array.Sort(msgHandlers, (handler, msgHandler) =>
+            {
+                OrderAttribute? orderAttribute1 = handler.GetType().GetCustomAttribute<OrderAttribute>();
+                OrderAttribute? orderAttribute2 = msgHandler.GetType().GetCustomAttribute<OrderAttribute>();
+                int h1Order = orderAttribute1?.Order ?? 0;
+                int h2Order = orderAttribute2?.Order ?? 0;
+                return h1Order.CompareTo(h2Order);
+            });
+            foreach (var msgHandler in msgHandlers)
+            {
+                pipeline.AddLast((ChannelHandlerAdapter)msgHandler);
+            }
         }
 
 
-        public void Begin(int port)
+
+        public void Start(int port)
         {
             _port = port;
             Log.Info(" Start Listen");
@@ -75,4 +102,3 @@ namespace HybirdFrameworkServices.Netty
         }
     }
 }
-

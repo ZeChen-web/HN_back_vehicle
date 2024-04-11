@@ -1,7 +1,6 @@
 using Autofac;
 using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Configuration;
-using HybirdFrameworkServices.System;
 using log4net.Config;
 using SqlSugar;
 using SqlSugar.IOC;
@@ -50,8 +49,8 @@ static class Program
         builder.RegisterModule(new AutofacModuleRegister());
         // 构建容器
         Container = builder.Build();
-        AppInfo.Container = Container;
-        Application.Run(Container.ResolveNamed<Form>("Form2"));
+        AppInfo.Container = Container.BeginLifetimeScope("root");
+        Application.Run(AppInfo.Container.ResolveNamed<Form>("Form2"));
     }
 
     private static void Application_ThreadException(object sender, ThreadExceptionEventArgs ex)

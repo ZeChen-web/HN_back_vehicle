@@ -3,7 +3,7 @@ using DotNetty.Buffers;
 using DotNetty.Transport.Channels;
 using log4net;
 
-namespace HybirdFrameworkServices.Netty;
+namespace HybirdFrameworkDriver.ChargerServer;
 
 public class SessionMgr
 {
@@ -15,7 +15,9 @@ public class SessionMgr
     public static void RegisterSession(string key, IoSession ioSession)
     {
         ioSession.Key = key;
-        Dictionary.GetOrAdd(key, ioSession);
+        IoSession? session;
+        Dictionary.Remove(ioSession.Key, out session);
+        Dictionary.AddOrUpdate(key, ioSession, (k, oldSession) => ioSession);
     }
 
     public static void UnregisterSession(IChannel channel)

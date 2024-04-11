@@ -1,9 +1,11 @@
-﻿using HybirdFrameworkEntity.DbModel;
+﻿using HybirdFrameworkCore.Autofac.Attribute;
+using HybirdFrameworkEntity.DbModel;
 using HybirdFrameworkRepository.System;
 using HybirdFrameworkRepository.UnitOfWork;
 
 namespace HybirdFrameworkServices.System
 {
+    [Scope("SingleInstance")]
     public class SysDataSourceServices : BaseServices<sysDataSource>
     {
         private readonly SysDataSourceRepository _dal;

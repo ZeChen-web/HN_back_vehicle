@@ -2,7 +2,8 @@
 using HybirdFrameworkCore.Autofac.Attribute;
 using log4net;
 
-namespace HybirdFrameworkServices.Netty
+namespace HybirdFrameworkDriver.ChargerServer
+
 {
     [Scope("InstancePerDependency")]
     public class ServerListenerHandler : ChannelHandlerAdapter

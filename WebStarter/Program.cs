@@ -1,8 +1,8 @@
-using System.Text.Json;
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Configuration;
+using HybirdFrameworkDriver.ChargerServer;
 using SqlSugar;
 using SqlSugar.IOC;
 
@@ -13,7 +13,6 @@ builder.Host.ConfigureContainer<ContainerBuilder>(cb =>
 {
     cb.Register(c =>
     {
-        
         var db = new SqlSugarClient(new ConnectionConfig
         {
             ConfigId = AppSettingsConstVars.ConfigId,
@@ -24,12 +23,10 @@ builder.Host.ConfigureContainer<ContainerBuilder>(cb =>
         });
         return db;
     }).As<ISqlSugarClient>().InstancePerLifetimeScope();
-    
+
     cb.RegisterModule(new AutofacModuleRegister());
 });
 
-
-// Add services to the container.
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -38,6 +35,7 @@ builder.Services.AddSwaggerGen();
 builder.Logging.AddLog4Net("log4net.config");
 
 var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -49,5 +47,10 @@ if (app.Environment.IsDevelopment())
 app.UseAuthorization();
 
 app.MapControllers();
+
+AppInfo.Container = app.Services.GetAutofacRoot();
+
+Server server = AppInfo.Container.Resolve<Server>();
+server.Start(9000);
 
 app.Run();
