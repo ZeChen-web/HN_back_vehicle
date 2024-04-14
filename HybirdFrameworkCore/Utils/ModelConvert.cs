@@ -1,4 +1,6 @@
-﻿using System.Reflection;
+﻿using System.Collections;
+using System.Reflection;
+using System.Text;
 using HybirdFrameworkCore.Autofac.Attribute;
 
 namespace HybirdFrameworkCore.Utils;
@@ -18,7 +20,7 @@ public static class ModelConvert
     private static readonly Type DOUBLE = typeof(double);
     private static readonly Type STRING = typeof(string);
 
-    public static T Decode<T>(byte[] bytes) where T : class, new()
+    public static T Declode<T>(byte[] bytes) where T : class, new()
     {
         T t = new T();
 
@@ -94,27 +96,105 @@ public static class ModelConvert
 
     public static byte[] Encode<T>(T t) where T : class, new()
     {
-        List<byte> list = new List<byte>();
         Type type = t.GetType();
         PropertyInfo[] fields = type.GetProperties();
         Dictionary<PropertyAttribute, PropertyInfo> dictionary = new Dictionary<PropertyAttribute, PropertyInfo>();
+
+        int start = 0;
+        int length = 0;
         foreach (var field in fields)
         {
             PropertyAttribute? attribute = field.GetCustomAttribute<PropertyAttribute>();
             if (attribute != null)
             {
+                if (start <= attribute.Start)
+                {
+                    start = attribute.Start;
+                    length = attribute.Length;
+                }
                 dictionary.Add(attribute, field);
             }
         }
 
-        PropertyAttribute[] attributes = dictionary.Keys.ToArray();
-        Array.Sort(attributes, (a, b) => a.Start.CompareTo(b.Start));
+        int maxLength = start + length;
+        BitArray bitArray = new BitArray(maxLength);
+        byte[] result = new Byte[maxLength % 8 == 0 ? maxLength / 8 : maxLength / 8 + 1];
 
-        return list.ToArray();
+        PropertyAttribute[] attributes = dictionary.Keys.ToArray();
+
+        foreach (PropertyAttribute attribute in attributes)
+        {
+            PropertyInfo field = dictionary[attribute];
+            byte[] value = GetPropertyValue(t, field, attribute);
+            start = attribute.Start;
+            length = attribute.Length;
+
+            for (int i = 0; i < length; i++)
+            {
+                bitArray[start + i] = (value[i % 8] & (1 << i % 8)) > 0;
+            }
+        }
+
+        bitArray.CopyTo(result, 0);
+        return result;
     }
 
-    private static byte[] GetPropertyValue()
+    private static byte[] GetPropertyValue<T>(T t, PropertyInfo field, PropertyAttribute attribute)
     {
-        return new byte[]{0};
+        double offset = attribute.Offset;
+        double scale = attribute.Scale;
+        Type propertyType = field.PropertyType;
+        object? value = field.GetValue(t);
+        if (value == null)
+        {
+            return Array.Empty<byte>();
+        }
+
+        if (propertyType == BOOLEAN)
+        {
+            return BitConverter.GetBytes((bool)value);
+        }
+
+        if (propertyType == BYTE || propertyType == SBYTE)
+        {
+            return new[] { (byte)(((byte)value + offset) / scale) };
+        }
+
+        if (propertyType == USHORT)
+        {
+            return BitConverter.GetBytes((ushort)(((short)value + offset) / scale));
+        }
+
+        if (propertyType == SHORT)
+        {
+            return BitConverter.GetBytes((short)(((short)value + offset) / scale));
+        }
+
+        if (propertyType == INT)
+        {
+            return BitConverter.GetBytes((int)(((int)value + offset) / scale));
+        }
+
+        if (propertyType == UINT)
+        {
+            return BitConverter.GetBytes((uint)(((uint)value + offset) / scale));
+        }
+
+        if (propertyType == FLOAT)
+        {
+            return BitConverter.GetBytes((uint)(((float)value + offset) / scale));
+        }
+
+        if (propertyType == DOUBLE)
+        {
+            return BitConverter.GetBytes((UInt64)(((double)value + offset) / scale));
+        }
+
+        if (propertyType == STRING)
+        {
+            return Encoding.ASCII.GetBytes((string)value);
+        }
+
+        throw new ArgumentException($"参数类型{propertyType}不支持encode！");
     }
 }
