@@ -75,6 +75,15 @@ internal class Program
             Console.WriteLine(b);
         }
 
+        BitArray array = new BitArray(16);
+        array[0] = true;
+        byte[] ab = new byte[2];
+        array.CopyTo(ab, 0);
+        foreach (var b in ab)
+        {
+            Console.WriteLine(b);
+        }
+
     }
 
     private static void Test1()

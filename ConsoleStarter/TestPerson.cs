@@ -1,4 +1,6 @@
-﻿namespace ConsoleStarter;
+﻿using HybirdFrameworkCore.Autofac.Attribute;
+
+namespace ConsoleStarter;
 
 public class TestPerson
 {
@@ -29,6 +31,7 @@ public class TestPerson
     public long lg { get; set; }
     public ulong ulg { get; set; }
 
+    [Property(start:2, length:4)]
     public float ft { get; set; }
     public double de { get; set; }
     

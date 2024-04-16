@@ -132,8 +132,16 @@ public static class BitUtls
 
     public static float Byte2Float(byte[] bytes, int startBit, int length, double factor)
     {
-        uint d = Byte2UInt16(bytes, startBit, length);
-        return (float)(d * factor);
+        if (length < 17)
+        {
+            Int32 d = Byte2Int16(bytes, startBit, length);
+            return (float)(d * factor);
+        }
+        else
+        {
+            Int32 d = Byte2Int32(bytes, startBit, length);
+            return (float)(d * factor);
+        }
     }
 
     public static double Byte2Double(byte[] bytes, int startBit, int length, double factor)
