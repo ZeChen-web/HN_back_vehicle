@@ -80,6 +80,20 @@ public class TestPerson
 
     [PropertyAttribute(384, 4, PropertyReadConstant.Byte, 0.1, 2)]
     public float ft2 { get; set; }
+    
+    
+    [PropertyAttribute(416, 4, PropertyReadConstant.Byte, 1,0,300)]
+    public float ft3 { get; set; }
+    
+    [PropertyAttribute(448, 4, PropertyReadConstant.Byte,0.01,2)]
+    public double d3 { get; set; }
+    
+    
+    
+    
+    
+    
+    
 
 
     //[PropertyAttribute(416, 8, PropertyReadConstant.Byte, 0.01, 2)]
