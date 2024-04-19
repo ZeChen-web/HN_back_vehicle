@@ -23,6 +23,8 @@ builder.Host.ConfigureContainer<ContainerBuilder>(cb =>
         });
         return db;
     }).As<ISqlSugarClient>().InstancePerLifetimeScope();
+    
+    
 
     cb.RegisterModule(new AutofacModuleRegister());
 });

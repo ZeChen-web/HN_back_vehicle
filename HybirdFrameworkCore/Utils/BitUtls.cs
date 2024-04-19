@@ -4,6 +4,25 @@ namespace HybirdFrameworkCore.Utils;
 
 public static class BitUtls
 {
+    #region Type Def
+
+    private static readonly Type BOOLEAN = typeof(bool);
+    private static readonly Type BYTE = typeof(byte);
+    private static readonly Type SBYTE = typeof(sbyte);
+    private static readonly Type SHORT = typeof(short);
+    private static readonly Type USHORT = typeof(ushort);
+    private static readonly Type INT = typeof(int);
+    private static readonly Type UINT = typeof(uint);
+    private static readonly Type LONG = typeof(long);
+    private static readonly Type ULONG = typeof(ulong);
+    private static readonly Type FLOAT = typeof(float);
+    private static readonly Type DOUBLE = typeof(double);
+    private static readonly Type STRING = typeof(string);
+
+    #endregion
+
+    #region Func
+
     public static string Bytes2BinaryString(byte[] bytes)
     {
         return string.Join(" ", bytes.Select(b => Convert.ToString(b, 2).PadLeft(8, '0')));
@@ -39,6 +58,10 @@ public static class BitUtls
         return returnBytes;
     }
 
+    #endregion
+
+    #region Base Func
+
     public static byte Byte2Bit(byte[] bytes, int startBit, int length)
     {
         if (length > 8)
@@ -46,40 +69,6 @@ public static class BitUtls
             throw new ArgumentException("length can not be greater then 8!");
         }
 
-        /*
-        byte result = 0;
-        int index = startBit / 8;
-        byte b = bytes[index];
-
-        int suffix = startBit % 8;
-        if (suffix == 0)
-        {
-            byte mask = (byte)(255 >> (8 - length));
-            result = (byte)(b & mask);
-        }
-        else
-        {
-            if ((8 - suffix) >= length)
-            {
-                byte mask = (byte)(255 >> (8 - length));
-                result = (byte)(b & mask);
-            }
-            else
-            {
-                byte pre = (byte)(b >> suffix);
-
-                int remain = length - (8 - suffix);
-                byte nextByte = bytes[index + 1];
-
-                nextByte = (byte)(nextByte << (8 - remain));
-                nextByte = (byte)(nextByte >> (8 - remain));
-                nextByte = (byte)(nextByte << (8 - suffix));
-
-                result = (byte)(pre | nextByte);
-            }
-        }
-
-        return result;*/
         byte[] sub = Sub(bytes, startBit, length);
         return sub[0];
     }
@@ -203,4 +192,126 @@ public static class BitUtls
 
         return BitConverter.ToInt32(sub, 0);
     }
+
+    #endregion
+
+    #region Decode Value
+
+    public static object Bytes2Value(byte[] bytes, Type propertyType, int start, int length, double scale, int round,
+        double offset)
+    {
+        if (propertyType == BOOLEAN)
+        {
+            return Convert.ChangeType(Byte2Bit(bytes, start, length) == 1, propertyType);
+        }
+        else if (propertyType == BYTE || propertyType == SBYTE)
+        {
+            return
+                Convert.ChangeType(Byte2Bit(bytes, start, length) * scale - offset, propertyType);
+        }
+        else if (propertyType == USHORT)
+        {
+            return
+                Convert.ChangeType(Byte2UInt16(bytes, start, length) * scale - offset, propertyType);
+        }
+        else if (propertyType == SHORT)
+        {
+            return
+                Convert.ChangeType(Byte2Int16(bytes, start, length) * scale - offset, propertyType);
+        }
+        else if (propertyType == INT)
+        {
+            return
+                Convert.ChangeType(Byte2Int32(bytes, start, length) * scale - offset, propertyType);
+        }
+        else if (propertyType == UINT)
+        {
+            return
+                Convert.ChangeType(Byte2UInt32(bytes, start, length) * scale - offset, propertyType);
+        }
+        else if (propertyType == FLOAT)
+        {
+            return
+                Convert.ChangeType(Math.Round(Byte2Float(bytes, start, length, scale) - offset, round), propertyType);
+        }
+        else if (propertyType == DOUBLE)
+        {
+            return
+                Convert.ChangeType(Math.Round(Byte2Double(bytes, start, length, scale) - offset, round),
+                    propertyType);
+        }
+        else if (propertyType == STRING)
+        {
+            return Convert.ChangeType(BytesToHexStr(bytes, start, length), propertyType);
+        }
+
+        throw new ArgumentException($"参数类型{propertyType}不支持encode！");
+    }
+
+    #endregion
+
+    #region encode value
+
+    public static byte[] Value2Bytes<T>(T value, double scale, double offset)
+    {
+        if (value == null)
+        {
+            return Array.Empty<byte>();
+        }
+
+        Type propertyType = value.GetType();
+        
+        if (propertyType == BOOLEAN)
+        {
+            return BitConverter.GetBytes(Convert.ToBoolean(value));
+        }
+
+        if (propertyType == BYTE || propertyType == SBYTE)
+        {
+            return new[] { (byte)((Convert.ToByte(value) + offset) / scale) };
+        }
+
+        if (propertyType == USHORT)
+        {
+            return BitConverter.GetBytes((ushort)((Convert.ToUInt16(value) + offset) / scale));
+        }
+
+        if (propertyType == SHORT)
+        {
+            return BitConverter.GetBytes((short)((Convert.ToInt16(value) + offset) / scale));
+        }
+
+        if (propertyType == INT)
+        {
+            return BitConverter.GetBytes((int)((Convert.ToInt32(value) + offset) / scale));
+        }
+
+        if (propertyType == UINT)
+        {
+            return BitConverter.GetBytes((uint)((Convert.ToUInt32(value) + offset) / scale));
+        }
+
+        if (propertyType == FLOAT)
+        {
+            return BitConverter.GetBytes((uint)((Convert.ToSingle(value) + offset) / scale));
+        }
+
+        if (propertyType == DOUBLE)
+        {
+            return BitConverter.GetBytes((UInt64)((Convert.ToDouble(value) + offset) / scale));
+        }
+
+        if (propertyType == STRING)
+        {
+            string? s = Convert.ToString(value);
+            if (s != null)
+            {
+                return Encoding.ASCII.GetBytes(s);
+            }
+        }
+        
+        throw new ArgumentException($"参数类型{propertyType}不支持encode！");
+    }
+
+    #endregion
 }

@@ -9,7 +9,26 @@
 
     <ItemGroup>
       <ProjectReference Include="..\HybirdFrameworkCore\HybirdFrameworkCore.csproj" />
+      <ProjectReference Include="..\HybirdFrameworkDriver\HybirdFrameworkDriver.csproj" />
       <ProjectReference Include="..\HybirdFrameworkEntity\HybirdFrameworkEntity.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="log4net" Version="2.0.15" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Update="log4net.xml">
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="log4net.xml">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
     </ItemGroup>
 
 </Project>
