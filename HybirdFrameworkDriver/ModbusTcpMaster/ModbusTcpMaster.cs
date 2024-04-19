@@ -6,7 +6,7 @@ using log4net;
 
 namespace HybirdFrameworkDriver.ModbusTcpMaster;
 
-public abstract class ModbusTcpMaster
+public class ModbusTcpMaster
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(ModbusTcpMaster));
 
@@ -17,9 +17,11 @@ public abstract class ModbusTcpMaster
     public int Duration { get; set; } = 1000;
     public bool Connected { get; set; } = false;
 
-    private bool StopFlag { get; set; } = false;
+    public delegate void MyReadAction(ModbusTcpMaster str);
 
-    public Action? Action { get; set; }
+    public MyReadAction ReadAction { get; set; }
+
+    private bool StopFlag { get; set; } = false;
 
     private ModbusTcpNet ModbusTcpNet;
 
@@ -83,7 +85,7 @@ public abstract class ModbusTcpMaster
         {
             try
             {
-                Action?.Invoke();
+                ReadAction(this);
                 Thread.Sleep(Duration);
             }
             catch (Exception e)
@@ -101,6 +103,17 @@ public abstract class ModbusTcpMaster
         length = length % 8 == 0 ? length / 8 : length / 8 + 1;
         OperateResult<byte[]> result = ModbusTcpNet.Read("x=3;" + (registerNo + start), (ushort)length);
 
+        if (result.IsSuccess)
+        {
+            return result.Content;
+        }
+
+        return null;
+    }
+
+    public byte[]? BatchRead(int registerNo, int length)
+    {
+        OperateResult<byte[]> result = ModbusTcpNet.Read("x=3;" + registerNo, (ushort)length);
         if (result.IsSuccess)
         {
             return result.Content;
