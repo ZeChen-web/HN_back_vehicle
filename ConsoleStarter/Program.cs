@@ -11,18 +11,29 @@ internal class Program
     {
         ModbusTcpMaster master = new ModbusTcpMaster()
         {
-            Ip = "",
+            Ip = "192.168.1.5",
             ReadAction = ReadFunc
         };
 
         bool connected = master.Connect();
         Debug.Assert(connected, "连接modbus server 失败");
 
+        #region 测试写
         WaterCoolData coolData = new WaterCoolData();
 
+        //写入ushort
+        coolData.ushortType.Value = 17;
+        bool writeResult4 = master.WriteValue(coolData.ushortType);
+        Debug.Assert(writeResult4, "写入失败");
+        //写入byte 0-8 byte[1]
+        coolData.Status.Value = 12;
+        bool writeResult1 = master.WriteValue(coolData.Status);
+        Debug.Assert(writeResult1, "写入失败");
+        //写入bit
         coolData.DraughtFan2.Value = true;
-        bool writeResult = master.WriteValue(coolData.DraughtFan2);
-        Debug.Assert(writeResult, "写入失败");
+        bool writeResult3 = master.WriteValue(coolData.DraughtFan2);
+        Debug.Assert(writeResult3, "写入失败");
+        #endregion 测试写
     }
 
     private static void ReadFunc(ModbusTcpMaster master)

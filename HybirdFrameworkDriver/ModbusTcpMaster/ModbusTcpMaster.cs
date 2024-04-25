@@ -10,8 +10,8 @@ public class ModbusTcpMaster
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(ModbusTcpMaster));
 
-    public string Ip { get; set; } = "127.0.0.1";
-
+    //    public string Ip { get; set; } = "127.0.0.1";
+    public string Ip { get; set; } = "192.168.1.5";
     public int Port { get; set; } = 502;
 
     public int Duration { get; set; } = 1000;
@@ -81,18 +81,19 @@ public class ModbusTcpMaster
 
     private void ReadFunc()
     {
-        while (!StopFlag)
-        {
-            try
-            {
-                ReadAction(this);
-                Thread.Sleep(Duration);
-            }
-            catch (Exception e)
-            {
-                Log.Error(e);
-            }
-        }
+       // ReadAction(this);
+        //while (!StopFlag)
+        //{
+        //    try
+        //    {
+        //        ReadAction(this);
+        //        Thread.Sleep(Duration);
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        Log.Error(e);
+        //    }
+        //}
 
         GetLog().Info("stop listen");
     }
@@ -141,17 +142,16 @@ public class ModbusTcpMaster
             case ModbusDataType.Byte:
 
                 start = start % 2 == 0 ? start / 2 : start / 2 + 1;
-                ModbusTcpNet.Write("x=6;" + start, setValue);
+                OperateResult operateResult1 = ModbusTcpNet.Write("x=6;" + start, setValue);
                 break;
             case ModbusDataType.Register:
-                ModbusTcpNet.Write("x=10;" + start, setValue);
+                OperateResult operateResult2 = ModbusTcpNet.Write("x=16;" + start, setValue);
                 break;
             case ModbusDataType.Bit:
 
                 start = start % 16 == 0 ? start / 16 : start / 16 + 1;
                 length = length % 8 == 0 ? length / 8 : length / 8 + 1;
-                OperateResult<byte[]> readResult =
-                    ModbusTcpNet.Read("x=3;" + (property.RegisterNo + start), (ushort)length);
+                OperateResult<byte[]> readResult = ModbusTcpNet.Read("x=3;" + (property.RegisterNo + start), (ushort)length);
 
                 if (readResult.IsSuccess)
                 {
