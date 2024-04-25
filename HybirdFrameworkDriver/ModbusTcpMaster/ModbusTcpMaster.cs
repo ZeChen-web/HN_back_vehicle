@@ -19,7 +19,7 @@ public class ModbusTcpMaster
 
     public delegate void MyReadAction(ModbusTcpMaster str);
 
-    public MyReadAction ReadAction { get; set; }
+    public MyReadAction? ReadAction { get; set; }
 
     private bool StopFlag { get; set; } = false;
 
@@ -81,20 +81,24 @@ public class ModbusTcpMaster
 
     private void ReadFunc()
     {
-       // ReadAction(this);
-        //while (!StopFlag)
-        //{
-        //    try
-        //    {
-        //        ReadAction(this);
-        //        Thread.Sleep(Duration);
-        //    }
-        //    catch (Exception e)
-        //    {
-        //        Log.Error(e);
-        //    }
-        //}
+        if (ReadAction != null)
+        {
+            // ReadAction(this);
+            while (!StopFlag)
+            {
+                try
+                {
 
+                    ReadAction(this);
+
+                    Thread.Sleep(Duration);
+                }
+                catch (Exception e)
+                {
+                    Log.Error(e);
+                }
+            }
+        }
         GetLog().Info("stop listen");
     }
 
@@ -137,21 +141,24 @@ public class ModbusTcpMaster
         int start = property.Start;
         int length = property.Length;
         byte[] setValue = BitUtls.Value2Bytes(value, property.Scale, property.Offset);
+        OperateResult operateResult;
         switch (dataType)
         {
             case ModbusDataType.Byte:
 
                 start = start % 2 == 0 ? start / 2 : start / 2 + 1;
-                OperateResult operateResult1 = ModbusTcpNet.Write("x=6;" + start, setValue);
+                operateResult = ModbusTcpNet.Write("x=6;" + (property.RegisterNo - 40000 + start), setValue);
+                result = operateResult.IsSuccess;
                 break;
             case ModbusDataType.Register:
-                OperateResult operateResult2 = ModbusTcpNet.Write("x=16;" + start, setValue);
+                operateResult = ModbusTcpNet.Write("x=16;" + (property.RegisterNo - 40000 + start), setValue);
+                result = operateResult.IsSuccess;
                 break;
             case ModbusDataType.Bit:
 
                 start = start % 16 == 0 ? start / 16 : start / 16 + 1;
                 length = length % 8 == 0 ? length / 8 : length / 8 + 1;
-                OperateResult<byte[]> readResult = ModbusTcpNet.Read("x=3;" + (property.RegisterNo + start), (ushort)length);
+                OperateResult<byte[]> readResult = ModbusTcpNet.Read("x=3;" + (property.RegisterNo - 40000 + start), (ushort)length);
 
                 if (readResult.IsSuccess)
                 {
@@ -166,8 +173,8 @@ public class ModbusTcpMaster
 
                     bitArray.CopyTo(bytes, 0);
 
-                    OperateResult write = ModbusTcpNet.Write("x=6;" + (property.RegisterNo + start), bytes);
-                    result = write.IsSuccess;
+                    operateResult = ModbusTcpNet.Write("x=6;" + (property.RegisterNo - 40000 + start), bytes);
+                    result = operateResult.IsSuccess;
                 }
 
                 break;

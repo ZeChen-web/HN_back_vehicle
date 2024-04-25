@@ -22,7 +22,7 @@ internal class Program
         WaterCoolData coolData = new WaterCoolData();
 
         //写入ushort
-        coolData.ushortType.Value = 17;
+        coolData.ushortType.Value = 18;
         bool writeResult4 = master.WriteValue(coolData.ushortType);
         Debug.Assert(writeResult4, "写入失败");
         //写入byte 0-8 byte[1]
