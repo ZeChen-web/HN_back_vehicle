@@ -15,7 +15,7 @@ public static class ModbusDecoder
             .Select(p => p.GetValue(t)).ToList();
 
         int startRegisterNo = Int32.MaxValue;
-        foreach (object field in fields)
+        foreach (object? field in fields)
         {
             if (field != null)
             {
@@ -27,7 +27,7 @@ public static class ModbusDecoder
             }
         }
 
-        foreach (object field in fields)
+        foreach (object? field in fields)
         {
             switch (field)
             {

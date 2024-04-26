@@ -6,20 +6,7 @@ namespace HybirdFrameworkCore.Utils;
 
 public static class ModelConvert
 {
-    public static readonly Type BOOLEAN = typeof(bool);
-    public static readonly Type BYTE = typeof(byte);
-    public static readonly Type SBYTE = typeof(sbyte);
-    public static readonly Type SHORT = typeof(short);
-    public static readonly Type USHORT = typeof(ushort);
-    public static readonly Type INT = typeof(int);
-    public static readonly Type UINT = typeof(uint);
-    public static readonly Type LONG = typeof(long);
-    public static readonly Type ULONG = typeof(ulong);
-    public static readonly Type FLOAT = typeof(float);
-    public static readonly Type DOUBLE = typeof(double);
-    public static readonly Type STRING = typeof(string);
-
-    public static T Declode<T>(byte[] bytes) where T : class, new()
+    public static T Decode<T>(byte[] bytes) where T : class, new()
     {
         T t = new T();
 
@@ -102,7 +89,6 @@ public static class ModelConvert
     {
         double offset = attribute.Offset;
         double scale = attribute.Scale;
-        Type propertyType = field.PropertyType;
 
         object? value = field.GetValue(t);
         return BitUtls.Value2Bytes(value, scale, offset);
