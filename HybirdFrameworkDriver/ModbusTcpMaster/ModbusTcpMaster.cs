@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using HslCommunication;
 using HslCommunication.Core;
 using HslCommunication.ModBus;
@@ -15,7 +16,7 @@ public class ModbusTcpMaster
     public string Ip { get; set; } = "192.168.1.5";
     public int Port { get; set; } = 502;
 
-    public DataFormat DataFormat { get; set; } = DataFormat.ABCD;
+    public static DataFormat DataFormat { get; set; } = DataFormat.ABCD;
 
     public int Duration { get; set; } = 1000;
     public bool Connected { get; set; } = false;
@@ -91,7 +92,7 @@ public class ModbusTcpMaster
             {
                 try
                 {
-                    ReadAction(this);
+        ReadAction(this);
                     Thread.Sleep(Duration);
                 }
                 catch (Exception e)
@@ -137,7 +138,6 @@ public class ModbusTcpMaster
             GetLog().Warn($"write property{property.RegisterNo} null value");
             return false;
         }
-
         bool result = false;
         ModbusDataType dataType = property.Type;
         int start = property.Start;
@@ -145,45 +145,122 @@ public class ModbusTcpMaster
         int registerNo = property.RegisterNo - 40000;
         byte[] setValue = BitUtls.Value2Bytes(value, property.Scale, property.Offset);
         OperateResult operateResult;
-        
+
         switch (dataType)
         {
-            case ModbusDataType.Byte:
-
-                start = start % 2 == 0 ? start / 2 : start / 2 + 1;
-                operateResult = ModbusTcpNet.Write("x=6;" + (registerNo + start), setValue);
-                result = operateResult.IsSuccess;
-                break;
             case ModbusDataType.Register:
-                operateResult = ModbusTcpNet.Write("x=16;" + (registerNo + start), setValue);
-                result = operateResult.IsSuccess;
-                break;
-            case ModbusDataType.Bit:
-                start = start % 16 == 0 ? start / 16 : start / 16 + 1;
-                length = length % 8 == 0 ? length / 8 : length / 8 + 1;
-                OperateResult<byte[]> readResult =
-                    ModbusTcpNet.Read("x=3;" + (registerNo + start), (ushort)length);
-
-                if (readResult.IsSuccess)
+                if (setValue.Length < length * 2)
                 {
-                    byte[] bytes = readResult.Content;
-                    BitArray bitArray = new BitArray(bytes);
-                    int index = 0;
-                    for (int i = property.Start % 16; i < property.Length; i++)
+                    //byte 需要读取寄存器中的内容 
+                    if (typeof(T) == typeof(byte))
                     {
-                        bitArray[i] = (setValue[index / 8] & (1 << (index % 8))) > 0;
-                        index++;
+                        OperateResult<byte[]> readResultRegister = ModbusTcpNet.Read("x=3;" + (registerNo), 1);
+                        if (readResultRegister.IsSuccess)
+                        {
+                            switch (DataFormat)
+                            {
+                                case DataFormat.ABCD:
+                                    readResultRegister.Content[1] = setValue[0];
+                                    break;
+                                case DataFormat.BADC:
+                                    readResultRegister.Content[0] = setValue[0];
+                                    break;
+                            }
+                            operateResult = ModbusTcpNet.Write("x=16;" + (registerNo), readResultRegister.Content);
+                            result = operateResult.IsSuccess;
+                        }
+                    }
+                    //其他类型 String 占用几个寄存器 直接补0
+                    else
+                    {
+                        byte[] preWriteCont = new byte[length * 2];
+
+                        switch (DataFormat)
+                        {
+                            case DataFormat.ABCD:
+                                for (int i = 0; i < setValue.Length; i++)
+                                {
+                                    if (i % 2 == 0)
+                                        preWriteCont[i + 1] = setValue[i];
+                                    else
+                                        preWriteCont[i - 1] = setValue[i];
+                                }
+                                break;
+                            case DataFormat.BADC:
+                                Array.Copy(setValue, preWriteCont, setValue.Length);
+                                break;
+                        }
+                        operateResult = ModbusTcpNet.Write("x=16;" + (registerNo), preWriteCont);
+                        result = operateResult.IsSuccess;
                     }
 
-                    bitArray.CopyTo(bytes, 0);
+                }
+                else if (setValue.Length == length * 2)
+                {
+                    byte[] preWriteCont = new byte[setValue.Length];
 
-                    operateResult = ModbusTcpNet.Write("x=6;" + (registerNo + start), bytes);
+                    switch (DataFormat)
+                    {
+                        case DataFormat.ABCD:
+                            for (int i = 0; i < setValue.Length; i++)
+                            {
+                                if (i % 2 == 0)
+                                    preWriteCont[i + 1] = setValue[i];
+                                else
+                                    preWriteCont[i - 1] = setValue[i];
+                            }
+                            break;
+                        case DataFormat.BADC:
+                            //Array.Copy(setValue, preWriteCont, setValue.Length);
+                            break;
+                    }
+                    operateResult = ModbusTcpNet.Write("x=16;" + (registerNo), preWriteCont);
                     result = operateResult.IsSuccess;
                 }
-
+                break;
+            case ModbusDataType.Bit:
+                result = WriteRegisterOneBit(registerNo, start, Convert.ToBoolean(value));
                 break;
         }
-
         return result;
     }
+    /// <summary>
+    /// 写寄存器中的一个bit
+    /// </summary>
+    /// <param name="addr"></param>
+    /// <param name="location"></param>
+    /// <param name="boolResult"></param>
+    /// <returns></returns>
+    public bool WriteRegisterOneBit(int addr, int location, bool boolResult)
+    {
+        if (!Connected) return false;
+        bool result = false;
+        ushort registerValue1 = 0x1234;
+        ushort mask = 0x1234;
+        OperateResult<byte[]> readResult = ModbusTcpNet.Read("x=3;" + addr.ToString(), 1);
+        if (readResult.IsSuccess)
+        {
+            if (location >= 0 && location <= 15)
+            {
+                registerValue1 = ModbusTcpNet.ByteTransform.TransUInt16(readResult.Content, 0);
+                if (boolResult)
+                {
+                    mask = (ushort)(1 << location);
+                    registerValue1 |= mask;
+                }
+                else
+                {
+                    mask = (ushort)(~(1 << location));
+                    registerValue1 &= mask;
+                }
+                OperateResult writeResult = ModbusTcpNet.Write("x=6;" + addr, registerValue1);
+                if (writeResult.IsSuccess)
+                {
+                    result = true;
+                }
+            }
+        }
+        return result;
+    }
+
 }

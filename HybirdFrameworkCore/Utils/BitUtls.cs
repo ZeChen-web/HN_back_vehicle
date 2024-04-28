@@ -196,9 +196,20 @@ public static class BitUtls
     #endregion
 
     #region Decode Value
-
-    public static object Bytes2Value(byte[] bytes, Type propertyType, int start, int length, double scale, int round,
-        double offset)
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="bytes">原始字节数组</param>
+    /// <param name="propertyType">字段类型：bool byte等</param>
+    /// <param name="start">当前字段第一个bit所处开始位置</param>
+    /// <param name="length">bit的数量</param>
+    /// <param name="scale">精度</param>
+    /// <param name="round">保留几位小数</param>
+    /// <param name="offset">位偏移</param>
+    /// <returns></returns>
+    /// <exception cref="ArgumentException"></exception>
+    public static object Bytes2Value(byte[] bytes, Type propertyType, int start, int length, 
+        double scale, int round,double offset)
     {
         if (propertyType == BOOLEAN)
         {

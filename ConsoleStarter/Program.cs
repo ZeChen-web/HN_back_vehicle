@@ -1,6 +1,8 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
 using System.Diagnostics;
+using System.IO.Pipes;
+using HslCommunication.Core;
 using HybirdFrameworkCore.Autofac.Attribute;
 using HybirdFrameworkCore.Utils;
 using HybirdFrameworkDriver.ModbusTcpMaster;
@@ -12,6 +14,8 @@ internal class Program
         ModbusTcpMaster master = new ModbusTcpMaster()
         {
             Ip = "192.168.1.5",
+            //默认DataFormat.ABCD
+            //DataFormat = DataFormat.ABCD,
             ReadAction = ReadFunc
         };
 
@@ -30,19 +34,27 @@ internal class Program
         bool writeResult1 = master.WriteValue(coolData.Status);
         Debug.Assert(writeResult1, "写入失败");
         //写入bit
-        coolData.DraughtFan2.Value = true;
-        bool writeResult3 = master.WriteValue(coolData.DraughtFan2);
+        coolData.DraughtFan1.Value = true;
+        bool writeResult3 = master.WriteValue(coolData.DraughtFan1);
         Debug.Assert(writeResult3, "写入失败");
+
+        coolData.Temperature1.Value = 12.7f;
+        bool writeResult5 = master.WriteValue(coolData.Temperature1);
+        Debug.Assert(writeResult5, "写入失败");
+
         #endregion 测试写
     }
-
+    private static WaterCoolData coolData = new WaterCoolData();
     private static void ReadFunc(ModbusTcpMaster master)
     {
-        byte[]? bytes = master.BatchRead(0, 46);
+        byte[]? bytes = master.BatchRead(1, 46);
         if (bytes != null)
         {
-            WaterCoolData coolData = ModbusDecoder.Decode<WaterCoolData>(bytes);
-            float temperature1Value = coolData.Temperature1.Value;
+            ModbusDecoder.Decode<WaterCoolData>(bytes, coolData);
+            Debug.WriteLine("12.7f" + coolData.Temperature1.Value);
+            Debug.WriteLine("12" + coolData.Status.Value);
+            Debug.WriteLine("fasle" + coolData.CompressorState1.Value);
+            Debug.WriteLine("18" + coolData.ushortType.Value);
         }
     }
 
