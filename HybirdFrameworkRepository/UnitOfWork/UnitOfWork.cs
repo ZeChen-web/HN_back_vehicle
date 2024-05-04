@@ -1,7 +1,9 @@
-﻿using SqlSugar;
+﻿using HybirdFrameworkCore.Autofac.Attribute;
+using SqlSugar;
 
 namespace HybirdFrameworkRepository.UnitOfWork
 {
+    [Scope("SingleInstance")]
     public class UnitOfWork
     {
         private readonly ISqlSugarClient _sqlSugarClient;
