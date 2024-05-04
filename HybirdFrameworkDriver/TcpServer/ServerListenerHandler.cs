@@ -2,7 +2,7 @@
 using HybirdFrameworkCore.Autofac.Attribute;
 using log4net;
 
-namespace HybirdFrameworkDriver.ChargerServer
+namespace HybirdFrameworkDriver.TcpServer
 
 {
     [Scope("InstancePerDependency")]

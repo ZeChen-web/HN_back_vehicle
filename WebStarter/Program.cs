@@ -2,7 +2,7 @@ using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Configuration;
-using HybirdFrameworkDriver.ChargerServer;
+using HybirdFrameworkDriver.TcpServer;
 using SqlSugar;
 using SqlSugar.IOC;
 

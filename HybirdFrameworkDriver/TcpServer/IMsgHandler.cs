@@ -1,6 +1,6 @@
 ﻿using DotNetty.Transport.Channels;
 
-namespace HybirdFrameworkDriver.ChargerServer;
+namespace HybirdFrameworkDriver.TcpServer;
 
 public interface IMsgHandler
 {

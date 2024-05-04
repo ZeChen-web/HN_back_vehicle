@@ -2,7 +2,7 @@
 using DotNetty.Transport.Channels;
 using log4net;
 
-namespace HybirdFrameworkDriver.ChargerServer;
+namespace HybirdFrameworkDriver.TcpServer;
 
 
 public class IoSession

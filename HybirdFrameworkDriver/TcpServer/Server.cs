@@ -10,7 +10,7 @@ using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Autofac.Attribute;
 using log4net;
 
-namespace HybirdFrameworkDriver.ChargerServer
+namespace HybirdFrameworkDriver.TcpServer
 {
     /// <summary>
     /// netty server

@@ -1,7 +1,7 @@
 ﻿using DotNetty.Common.Utilities;
 using DotNetty.Transport.Channels;
 
-namespace HybirdFrameworkDriver.ChargerServer;
+namespace HybirdFrameworkDriver.TcpServer;
 
 public static class ChannelUtils
 {
