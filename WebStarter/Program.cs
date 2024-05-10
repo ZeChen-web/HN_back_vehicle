@@ -2,6 +2,7 @@ using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Configuration;
+using HybirdFrameworkCore.Redis;
 using HybirdFrameworkDriver.TcpServer;
 using SqlSugar;
 using SqlSugar.IOC;
@@ -16,10 +17,10 @@ builder.Host.ConfigureContainer<ContainerBuilder>(cb =>
         var db = new SqlSugarClient(new ConnectionConfig
         {
             ConfigId = AppSettingsConstVars.ConfigId,
-            ConnectionString = AppSettingsConstVars.DbSqlConnection, // ÉèÖÃÊı¾İ¿âÁ¬½Ó×Ö·û´®
+            ConnectionString = AppSettingsConstVars.DbSqlConnection, // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½İ¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½
             DbType = AppSettingsConstVars.DbDbType == IocDbType.MySql.ToString() ? DbType.MySql : DbType.SqlServer,
             IsAutoCloseConnection = true,
-            InitKeyType = InitKeyType.Attribute // Èç¹ûÊ¹ÓÃÊµÌåÀàµÄÊôĞÔ½øĞĞÖ÷¼ü±êÊ¶£¬ÇëÉèÖÃÎª InitKeyType.Attribute
+            InitKeyType = InitKeyType.Attribute // ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½Êµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îª InitKeyType.Attribute
         });
         return db;
     }).As<ISqlSugarClient>().InstancePerLifetimeScope();
@@ -28,6 +29,18 @@ builder.Host.ConfigureContainer<ContainerBuilder>(cb =>
 
     cb.RegisterModule(new AutofacModuleRegister());
 });
+
+//redis
+var section = builder.Configuration.GetSection("Redis");
+//è¿æ¥å­—ç¬¦ä¸²
+string? redisConnectionString = section.GetSection("Connection").Value;
+//å®ä¾‹åç§°
+string? instanceName = section.GetSection("InstanceName").Value;
+//é»˜è®¤æ•°æ®åº“ 
+int _defaultDB = int.Parse(section.GetSection("DefaultDB").Value ?? "0");
+if (redisConnectionString != null && instanceName != null)
+    builder.Services.AddSingleton(new RedisHelper(redisConnectionString, instanceName, _defaultDB));
+
 
 
 builder.Services.AddControllers();
