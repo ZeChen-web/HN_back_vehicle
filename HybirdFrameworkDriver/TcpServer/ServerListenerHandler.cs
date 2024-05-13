@@ -25,7 +25,7 @@ namespace HybirdFrameworkDriver.TcpServer
         public override void ChannelActive(IChannelHandlerContext context)
         {
             base.ChannelActive(context);
-            SessionMgr.RegisterSession(context.Channel.Id.ToString(), new IoSession(context.Channel));
+            SessionMgr.RegisterSession(context.Channel, new IoSession(context.Channel));
             Log.Info("active " + context.Channel);
         }
 
