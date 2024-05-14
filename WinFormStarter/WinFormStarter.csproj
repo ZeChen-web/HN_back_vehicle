@@ -17,9 +17,9 @@
     <ItemGroup>
       <ProjectReference Include="..\HybirdFrameworkCore\HybirdFrameworkCore.csproj" />
       <ProjectReference Include="..\HybirdFrameworkDriver\HybirdFrameworkDriver.csproj" />
-      <ProjectReference Include="..\HybirdFrameworkEntity\HybirdFrameworkEntity.csproj" />
-      <ProjectReference Include="..\HybirdFrameworkRepository\HybirdFrameworkRepository.csproj" />
-      <ProjectReference Include="..\HybirdFrameworkServices\HybirdFrameworkServices.csproj" />
+      <ProjectReference Include="..\Entity\Entity.csproj" />
+      <ProjectReference Include="..\Repository\Repository.csproj" />
+      <ProjectReference Include="..\Service\Service.csproj" />
     </ItemGroup>
 
     <ItemGroup>

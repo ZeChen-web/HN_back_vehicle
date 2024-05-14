@@ -1,6 +1,6 @@
-using HybirdFrameworkServices.System;
+using Entity.DbModel;
 using Microsoft.AspNetCore.Mvc;
-using HybirdFrameworkEntity.DbModel;
+using Service.System;
 
 namespace WebStarter.Controllers
 {

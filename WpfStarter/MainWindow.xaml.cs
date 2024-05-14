@@ -2,8 +2,8 @@
 using System.Windows;
 using Autofac;
 using HybirdFrameworkCore.Autofac;
-using HybirdFrameworkEntity.DbModel;
-using HybirdFrameworkServices.System;
+using Entity.DbModel;
+using Service.System;
 using log4net;
 
 namespace WpfStarter

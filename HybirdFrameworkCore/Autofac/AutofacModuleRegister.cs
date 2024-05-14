@@ -16,9 +16,9 @@ namespace HybirdFrameworkCore.Autofac
 
             #region 带有接口层的服务注入
 
-            var repositoryDllFile = Path.Combine(basePath, "HybirdFrameworkRepository.dll");
+            var repositoryDllFile = Path.Combine(basePath, "Repository.dll");
             var driverDllFile = Path.Combine(basePath, "HybirdFrameworkDriver.dll");
-            var servicesDllFile = Path.Combine(basePath, "HybirdFrameworkServices.dll");
+            var servicesDllFile = Path.Combine(basePath, "Service.dll");
 
             if (!(File.Exists(servicesDllFile) && File.Exists(repositoryDllFile)))
             {
