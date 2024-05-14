@@ -1,16 +1,14 @@
 ﻿using DotNetty.Buffers;
 using DotNetty.Codecs;
 using DotNetty.Transport.Channels;
-using HybirdFrameworkCore.Autofac.Attribute;
-using HybirdFrameworkDriver.TcpServer;
+using HybirdFrameworkDriver.Common;
 
 namespace HybirdFrameworkServices.Charger.Codec;
 
-[Scope("InstancePerDependency")]
-public class Encoder : MessageToByteEncoder<byte[]>, IEncoder
+public class Encoder : MessageToByteEncoder<IToBytes>
 {
-    protected override void Encode(IChannelHandlerContext context, byte[] message, IByteBuffer output)
+    protected override void Encode(IChannelHandlerContext context, IToBytes obj, IByteBuffer output)
     {
-        output.WriteBytes(message);
+        output.WriteBytes(obj.ToBytes());
     }
 }

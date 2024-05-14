@@ -1,5 +1,6 @@
 ﻿using System.Reflection;
 using Autofac;
+using Autofac.Core;
 using DotNetty.Codecs;
 using DotNetty.Handlers.Logging;
 using DotNetty.Handlers.Timeout;
@@ -15,10 +16,9 @@ namespace HybirdFrameworkDriver.TcpServer
     /// <summary>
     /// netty server
     /// </summary>
-    [Scope("InstancePerDependency")]
-    public class Server : IDisposable
+    public class TcpServer <TH, TD, TE> : IDisposable where TH : IChannelHandler where TD: ByteToMessageDecoder,new() where TE: ChannelHandlerAdapter, new()
     {
-        private readonly ILog Log = LogManager.GetLogger(typeof(Server));
+       private static readonly ILog Log = LogManager.GetLogger(typeof(TcpServer<TH, TD, TE>));
 
         static MultithreadEventLoopGroup? bossGroup;
         static MultithreadEventLoopGroup? workerGroup;
@@ -26,7 +26,7 @@ namespace HybirdFrameworkDriver.TcpServer
 
         private int _port = 9000;
 
-        public Server()
+        public TcpServer()
         {
             bossGroup = new MultithreadEventLoopGroup();
             workerGroup = new MultithreadEventLoopGroup();
@@ -38,7 +38,7 @@ namespace HybirdFrameworkDriver.TcpServer
                 .Handler(new LoggingHandler())
                 .ChildHandler(new ActionChannelInitializer<ISocketChannel>(channel =>
                 {
-                    var serverListenerHandler = new ServerListenerHandler();
+                    var serverListenerHandler = new ServerListenerHandler<TH, TD, TE>();
                     IChannelPipeline pipeline = channel.Pipeline;
                     pipeline.AddLast(new LoggingHandler(""));
                     pipeline.AddLast(serverListenerHandler);
@@ -53,21 +53,40 @@ namespace HybirdFrameworkDriver.TcpServer
 
         private void ResolveEncode(IChannelPipeline pipeline)
         {
-            IEncoder resolve = AppInfo.Container.Resolve<IEncoder>();
-            pipeline.AddLast((MessageToByteEncoder<byte[]>)resolve);
+            pipeline.AddLast(new TE());
         }
         
         private void ResolveDecode(IChannelPipeline pipeline)
         {
-            IDecoder resolve = AppInfo.Container.Resolve<IDecoder>();
-            pipeline.AddLast((ByteToMessageDecoder)resolve);
+            pipeline.AddLast(new TD());
         }
 
         private void ResolveHandler(IChannelPipeline pipeline)
         {
-            IEnumerable<IMsgHandler> handlers = AppInfo.Container.Resolve<IEnumerable<IMsgHandler>>();
-            IMsgHandler[] msgHandlers = handlers.ToArray();
-            Array.Sort(msgHandlers, (handler, msgHandler) =>
+            List<Type> list = new List<Type>();
+        
+            foreach (IComponentRegistration reg in AppInfo.Container.ComponentRegistry.Registrations)
+            {
+                foreach (Service service in reg.Services)
+                {
+                    if (service is TypedService ts)
+                    {
+                        if (MatchHandlers(ts))
+                        {
+                            list.Add(ts.ServiceType);
+                        }
+                    }
+                }
+            }
+
+            List<TH> handlers = new List<TH>();
+            foreach (var type in list)
+            {
+                object resolve = AppInfo.Container.Resolve(type);
+                handlers.Add((TH) resolve);
+            }
+        
+            handlers.Sort((handler, msgHandler) =>
             {
                 OrderAttribute? orderAttribute1 = handler.GetType().GetCustomAttribute<OrderAttribute>();
                 OrderAttribute? orderAttribute2 = msgHandler.GetType().GetCustomAttribute<OrderAttribute>();
@@ -75,13 +94,28 @@ namespace HybirdFrameworkDriver.TcpServer
                 int h2Order = orderAttribute2?.Order ?? 0;
                 return h1Order.CompareTo(h2Order);
             });
-            foreach (var msgHandler in msgHandlers)
+            foreach (var msgHandler in handlers)
             {
-                pipeline.AddLast((ChannelHandlerAdapter)msgHandler);
+                pipeline.AddLast((IChannelHandler)msgHandler);
             }
         }
+        
+        private bool MatchHandlers(TypedService ts)
+        {
+            Type[] interfaces = ts.ServiceType.GetInterfaces();
+            if (interfaces.Length > 0)
+            {
+                foreach (Type type in interfaces)
+                {
+                    if (type == typeof(TH))
+                    {
+                        return true;
+                    }
+                }
+            }
 
-
+            return false;
+        }
 
         public void Start(int port)
         {

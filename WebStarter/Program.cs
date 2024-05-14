@@ -65,7 +65,4 @@ app.MapControllers();
 
 AppInfo.Container = app.Services.GetAutofacRoot();
 
-Server server = AppInfo.Container.Resolve<Server>();
-server.Start(9000);
-
 app.Run();

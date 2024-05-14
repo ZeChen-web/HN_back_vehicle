@@ -8,7 +8,7 @@ namespace HybirdFrameworkCore.Autofac
 {
     public class AutofacModuleRegister : Module
     {
-        private readonly ILog Log = LogManager.GetLogger(typeof(AutofacModuleRegister));
+        private static readonly ILog Log = LogManager.GetLogger(typeof(AutofacModuleRegister));
 
         protected override void Load(ContainerBuilder builder)
         {
@@ -68,7 +68,7 @@ namespace HybirdFrameworkCore.Autofac
 
             if (defaultList.Count > 0)
             {
-                builder.RegisterTypes(defaultList.ToArray()).SingleInstance()
+                builder.RegisterTypes(defaultList.ToArray()).AsSelf().SingleInstance()
                     .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies); //支持属性注入依赖重复
             }
 
@@ -83,39 +83,27 @@ namespace HybirdFrameworkCore.Autofac
                     }
                     else
                     {
-                        Type? iInterface = type.GetInterface("HybirdFrameworkDriver.TcpServer.IMsgHandler");
-                        if (iInterface != null)
-                        {
-                            builder.RegisterType(type).As(iInterface).InstancePerDependency()
-                                .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies);
-                        }
-
-                        iInterface = type.GetInterface("HybirdFrameworkDriver.TcpServer.IDecoder");
-                        if (iInterface != null)
-                        {
-                            builder.RegisterType(type).As(iInterface).InstancePerDependency()
-                                .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies);
-                        }
-
-                        iInterface = type.GetInterface("HybirdFrameworkDriver.TcpServer.IEncoder");
-                        if (iInterface != null)
-                        {
-                            builder.RegisterType(type).As(iInterface).InstancePerDependency()
-                                .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies);
-                        }
-
-
                         builder.RegisterType(type).InstancePerDependency()
-                            .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies);
-                    }
+                                .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies);
+                        }
                 }
             }
 
             if (instancePerLifetimeScopeList.Count > 0)
-            {
+                        {
                 builder.RegisterTypes(instancePerLifetimeScopeList.ToArray()).InstancePerMatchingLifetimeScope()
                     .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies); //支持属性注入依赖重复
             }
+                        }
+
+        private void RegisterToInterface(String interfaceName, Type type, ContainerBuilder builder)
+        {
+            Type? iInterface = type.GetInterface(interfaceName);
+                        if (iInterface != null)
+                        {
+                            builder.RegisterType(type).As(iInterface).InstancePerDependency()
+                                .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies);
+                        }
         }
     }
 }

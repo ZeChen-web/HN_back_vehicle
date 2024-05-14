@@ -1,49 +1,23 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
 using System.Diagnostics;
-using System.IO.Pipes;
-using HslCommunication.Core;
+using ConsoleStarter;
 using HybirdFrameworkCore.Autofac.Attribute;
 using HybirdFrameworkCore.Utils;
 using HybirdFrameworkDriver.ModbusTcpMaster;
+using log4net.Config;
 
 internal class Program
 {
     public static void Main(string[] args)
     {
-        ModbusTcpMaster master = new ModbusTcpMaster()
-        {
-            Ip = "192.168.1.5",
-            //默认DataFormat.ABCD
-            //DataFormat = DataFormat.ABCD,
-            ReadAction = ReadFunc
-        };
-
-        bool connected = master.Connect();
-        Debug.Assert(connected, "连接modbus server 失败");
-
-        #region 测试写
-        WaterCoolData coolData = new WaterCoolData();
-
-        //写入ushort
-        coolData.ushortType.Value = 18;
-        bool writeResult4 = master.WriteValue(coolData.ushortType);
-        Debug.Assert(writeResult4, "写入失败");
-        //写入byte 0-8 byte[1]
-        coolData.Status.Value = 12;
-        bool writeResult1 = master.WriteValue(coolData.Status);
-        Debug.Assert(writeResult1, "写入失败");
-        //写入bit
-        coolData.DraughtFan1.Value = true;
-        bool writeResult3 = master.WriteValue(coolData.DraughtFan1);
-        Debug.Assert(writeResult3, "写入失败");
-
-        coolData.Temperature1.Value = 12.7f;
-        bool writeResult5 = master.WriteValue(coolData.Temperature1);
-        Debug.Assert(writeResult5, "写入失败");
-
-        #endregion 测试写
+        XmlConfigurator.ConfigureAndWatch(new FileInfo(AppDomain.CurrentDomain.BaseDirectory + @"\log4net.xml"));
+        ExportDb exportDb = new ExportDb();
+        exportDb.Export();
     }
+
+    #region test
+
     private static WaterCoolData coolData = new WaterCoolData();
     private static void ReadFunc(ModbusTcpMaster master)
     {
@@ -156,6 +130,8 @@ internal class Program
 
         Console.WriteLine(BitUtls.BytesToHexStr(bytes));
     }
+    
+    #endregion
 }
 
 public struct EncodeData

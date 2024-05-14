@@ -1,14 +1,18 @@
-﻿using DotNetty.Transport.Channels;
+﻿using DotNetty.Codecs;
+using DotNetty.Transport.Channels;
 using HybirdFrameworkCore.Autofac.Attribute;
+using HybirdFrameworkDriver.Session;
 using log4net;
 
 namespace HybirdFrameworkDriver.TcpServer
 
 {
     [Scope("InstancePerDependency")]
-    public class ServerListenerHandler : ChannelHandlerAdapter
+    public class ServerListenerHandler<TH, TD, TE> : ChannelHandlerAdapter where TH : IChannelHandler
+        where TD : ByteToMessageDecoder, new()
+        where TE : ChannelHandlerAdapter, new()
     {
-        private readonly ILog Log = LogManager.GetLogger(typeof(ServerListenerHandler));
+        private static readonly ILog Log = LogManager.GetLogger(typeof(ServerListenerHandler<TH, TD, TE>));
 
         public override void ChannelRegistered(IChannelHandlerContext context)
         {

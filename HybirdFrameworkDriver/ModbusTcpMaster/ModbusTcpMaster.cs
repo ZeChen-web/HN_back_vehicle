@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections;
-using HslCommunication;
+﻿using HslCommunication;
 using HslCommunication.Core;
 using HslCommunication.ModBus;
 using HybirdFrameworkCore.Utils;
@@ -12,14 +10,16 @@ public class ModbusTcpMaster
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(ModbusTcpMaster));
 
-    //    public string Ip { get; set; } = "127.0.0.1";
-    public string Ip { get; set; } = "192.168.1.5";
+    public string Ip { get; set; } = "127.0.0.1";
+
     public int Port { get; set; } = 502;
 
     public static DataFormat DataFormat { get; set; } = DataFormat.ABCD;
 
     public int Duration { get; set; } = 1000;
     public bool Connected { get; set; } = false;
+
+    public string connectId { get; set; }
 
     public delegate void MyReadAction(ModbusTcpMaster str);
 
@@ -28,7 +28,6 @@ public class ModbusTcpMaster
     private bool StopFlag { get; set; } = false;
 
     private ModbusTcpNet ModbusTcpNet;
-
 
     ILog GetLog()
     {
@@ -46,6 +45,7 @@ public class ModbusTcpMaster
                 ModbusTcpNet = new ModbusTcpNet(Ip, Port);
                 ModbusTcpNet.DataFormat = DataFormat;
                 OperateResult result = ModbusTcpNet.ConnectServer();
+                connectId = ModbusTcpNet.ConnectionId;
                 if (result.IsSuccess)
                 {
                     Connected = true;
@@ -185,15 +185,16 @@ public class ModbusTcpMaster
                                     else
                                         preWriteCont[i - 1] = setValue[i];
                                 }
+
                                 break;
                             case DataFormat.BADC:
                                 Array.Copy(setValue, preWriteCont, setValue.Length);
                                 break;
                         }
+
                         operateResult = ModbusTcpNet.Write("x=16;" + (registerNo), preWriteCont);
                         result = operateResult.IsSuccess;
                     }
-
                 }
                 else if (setValue.Length == length * 2)
                 {
@@ -209,21 +210,26 @@ public class ModbusTcpMaster
                                 else
                                     preWriteCont[i - 1] = setValue[i];
                             }
+
                             break;
                         case DataFormat.BADC:
                             //Array.Copy(setValue, preWriteCont, setValue.Length);
                             break;
                     }
+
                     operateResult = ModbusTcpNet.Write("x=16;" + (registerNo), preWriteCont);
                     result = operateResult.IsSuccess;
                 }
+
                 break;
             case ModbusDataType.Bit:
                 result = WriteRegisterOneBit(registerNo, start, Convert.ToBoolean(value));
                 break;
         }
+
         return result;
     }
+
     /// <summary>
     /// 写寄存器中的一个bit
     /// </summary>
@@ -253,6 +259,7 @@ public class ModbusTcpMaster
                     mask = (ushort)(~(1 << location));
                     registerValue1 &= mask;
                 }
+
                 OperateResult writeResult = ModbusTcpNet.Write("x=6;" + addr, registerValue1);
                 if (writeResult.IsSuccess)
                 {
@@ -260,7 +267,7 @@ public class ModbusTcpMaster
                 }
             }
         }
+
         return result;
     }
-
 }
