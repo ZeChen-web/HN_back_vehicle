@@ -1,34 +1,23 @@
-﻿using System;
-using System.Linq;
-using System.Text;
-using SqlSugar;
+﻿using SqlSugar;
 
-namespace Entity.DbModel
+namespace Entity.DbModel;
+
+/// <summary>
+/// </summary>
+[SugarTable("sysRoleMenu")]
+public class sysRoleMenu
 {
-    ///<summary>
-    ///
-    ///</summary>
-    [SugarTable("sysRoleMenu")]
-    public partial class sysRoleMenu
-    {
-        public sysRoleMenu()
-        {
+    /// <summary>
+    ///     Desc:角色ID
+    ///     Default:
+    ///     Nullable:True
+    /// </summary>
+    public int? RoleID { get; set; }
 
-
-        }
-        /// <summary>
-        /// Desc:角色ID
-        /// Default:
-        /// Nullable:True
-        /// </summary>           
-        public int? RoleID { get; set; }
-
-        /// <summary>
-        /// Desc:菜单ID
-        /// Default:
-        /// Nullable:True
-        /// </summary>           
-        public int? MenuID { get; set; }
-
-    }
+    /// <summary>
+    ///     Desc:菜单ID
+    ///     Default:
+    ///     Nullable:True
+    /// </summary>
+    public int? MenuID { get; set; }
 }

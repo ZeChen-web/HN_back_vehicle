@@ -12,12 +12,12 @@ public class ClientListenerHandler<TH, TD, TE> : ChannelHandlerAdapter where TH 
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(ClientListenerHandler<TH, TD, TE>));
 
-    public TcpClient<TH, TD, TE> Client { get; set; }
-
     public ClientListenerHandler(TcpClient<TH, TD, TE> client)
     {
         Client = client;
     }
+
+    public TcpClient<TH, TD, TE> Client { get; set; }
 
     public override void ChannelRegistered(IChannelHandlerContext context)
     {
@@ -47,20 +47,18 @@ public class ClientListenerHandler<TH, TD, TE> : ChannelHandlerAdapter where TH 
         context.Channel.CloseAsync().Wait();
         context.Channel.CloseCompletion.Wait();
 
-        new Thread(new ThreadStart(Client.Connect)).Start();
+        new Thread(Client.Connect).Start();
     }
 
     public override void UserEventTriggered(IChannelHandlerContext context, object evt)
     {
         if (evt is IdleStateEvent)
-        {
             if (context.Channel.Open)
             {
                 context.Channel.CloseAsync();
                 context.Channel.CloseCompletion.Wait();
                 Log.Info($"channel {context.Channel.Id} timeout close");
             }
-        }
 
         base.UserEventTriggered(context, evt);
         Log.Info("UserEventTriggered " + context.Channel);

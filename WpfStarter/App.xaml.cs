@@ -5,50 +5,49 @@ using HybirdFrameworkCore.Configuration;
 using SqlSugar;
 using SqlSugar.IOC;
 
-namespace WpfStarter
+namespace WpfStarter;
+
+/// <summary>
+///     Interaction logic for App.xaml
+/// </summary>
+public partial class App : Application
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
-    public partial class App : Application
+    public App()
     {
-        public App()
+        var cb = new ContainerBuilder();
+        cb.Register(c =>
         {
-            ContainerBuilder cb = new ContainerBuilder();
-            cb.Register(c =>
+            var db = new SqlSugarClient(new ConnectionConfig
             {
-                var db = new SqlSugarClient(new ConnectionConfig
-                {
-                    ConfigId = AppSettingsConstVars.ConfigId,
-                    ConnectionString = AppSettingsConstVars.DbSqlConnection, // 设置数据库连接字符串
-                    DbType = AppSettingsConstVars.DbDbType == IocDbType.MySql.ToString()
-                        ? DbType.MySql
-                        : DbType.SqlServer,
-                    IsAutoCloseConnection = true,
-                    InitKeyType = InitKeyType.Attribute // 如果使用实体类的属性进行主键标识，请设置为 InitKeyType.Attribute
-                });
-                return db;
-            }).As<ISqlSugarClient>().InstancePerLifetimeScope();
+                ConfigId = AppSettingsConstVars.ConfigId,
+                ConnectionString = AppSettingsConstVars.DbSqlConnection, // 设置数据库连接字符串
+                DbType = AppSettingsConstVars.DbDbType == IocDbType.MySql.ToString()
+                    ? DbType.MySql
+                    : DbType.SqlServer,
+                IsAutoCloseConnection = true,
+                InitKeyType = InitKeyType.Attribute // 如果使用实体类的属性进行主键标识，请设置为 InitKeyType.Attribute
+            });
+            return db;
+        }).As<ISqlSugarClient>().InstancePerLifetimeScope();
 
-            cb.RegisterModule(new AutofacModuleRegister());
-            
-            var baseType = typeof(Window);
-            cb.RegisterAssemblyTypes(typeof(App).Assembly)
-                .Where(t => baseType.IsAssignableFrom(t) && t != baseType)
-                .InstancePerDependency();
+        cb.RegisterModule(new AutofacModuleRegister());
 
-           // cb.RegisterType(typeof(MainWindow)).SingleInstance();
+        var baseType = typeof(Window);
+        cb.RegisterAssemblyTypes(typeof(App).Assembly)
+            .Where(t => baseType.IsAssignableFrom(t) && t != baseType)
+            .InstancePerDependency();
 
-            // 构建容器
-            var Container = cb.Build();
-            AppInfo.Container = Container.BeginLifetimeScope("root");
-        }
+        // cb.RegisterType(typeof(MainWindow)).SingleInstance();
 
-        protected override void OnStartup(StartupEventArgs e)
-        {
-            base.OnStartup(e);
-            MainWindow mainWindow = AppInfo.Container.Resolve<MainWindow>();
-            mainWindow.Show();
-        }
+        // 构建容器
+        var Container = cb.Build();
+        AppInfo.Container = Container.BeginLifetimeScope("root");
+    }
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+        var mainWindow = AppInfo.Container.Resolve<MainWindow>();
+        mainWindow.Show();
     }
 }

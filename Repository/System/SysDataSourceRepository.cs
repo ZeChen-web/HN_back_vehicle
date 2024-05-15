@@ -1,12 +1,11 @@
 ﻿using Entity.DbModel;
 using SqlSugar;
 
-namespace Repository.System
+namespace Repository.System;
+
+public class SysDataSourceRepository : BaseRepository<sysDataSource>
 {
-    public class SysDataSourceRepository : BaseRepository<sysDataSource>
+    public SysDataSourceRepository(ISqlSugarClient sqlSugar) : base(sqlSugar)
     {
-        public SysDataSourceRepository(ISqlSugarClient sqlSugar) : base(sqlSugar)
-        {
-        }
     }
 }

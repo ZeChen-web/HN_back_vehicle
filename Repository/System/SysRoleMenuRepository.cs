@@ -1,13 +1,11 @@
 using Entity.DbModel;
 using SqlSugar;
 
+namespace Repository.System;
 
-namespace Repository.System
+public class sysRoleMenuRepository : BaseRepository<sysRoleMenu>
 {
-    public class sysRoleMenuRepository : BaseRepository<sysRoleMenu>
+    public sysRoleMenuRepository(ISqlSugarClient sqlSugar) : base(sqlSugar)
     {
-        public sysRoleMenuRepository(ISqlSugarClient sqlSugar) : base(sqlSugar)
-        {
-        }
     }
 }

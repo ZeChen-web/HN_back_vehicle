@@ -7,16 +7,7 @@ public class ExportDb
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(ExportDb));
 
-    private SqlSugarClient Db = new(new ConnectionConfig
-    {
-        ConnectionString =
-            "server=106.12.36.89;Database=chassis_track_swap0;Uid=remote_user;Pwd=Rszn123;Charset=utf8;",
-        DbType = DbType.MySql,
-        IsAutoCloseConnection = true,
-        InitKeyType = InitKeyType.Attribute
-    });
-
-    private static readonly string[] UsedTable = new[]
+    private static readonly string[] UsedTable =
     {
         "t_bs_charging_bin_info",
         "t_bs_cloud_charge_model_recv_record",
@@ -42,21 +33,26 @@ public class ExportDb
         "t_ss_user_to_role"
     };
 
+    private readonly SqlSugarClient Db = new(new ConnectionConfig
+    {
+        ConnectionString =
+            "server=106.12.36.89;Database=chassis_track_swap0;Uid=remote_user;Pwd=Rszn123;Charset=utf8;",
+        DbType = DbType.MySql,
+        IsAutoCloseConnection = true,
+        InitKeyType = InitKeyType.Attribute
+    });
+
     public void Export()
     {
         List<DbTableInfo> tableInfoList = Db.DbMaintenance.GetTableInfoList(false);
-        foreach (DbTableInfo tableInfo in tableInfoList)
-        {
+        foreach (var tableInfo in tableInfoList)
             if (UsedTable.Contains(tableInfo.Name))
             {
                 Log.Info($"{tableInfo.Name}:{tableInfo.Description}");
 
                 List<DbColumnInfo> columnInfos = Db.DbMaintenance.GetColumnInfosByTableName(tableInfo.Name, false);
-                foreach (DbColumnInfo columnInfo in columnInfos)
-                {
+                foreach (var columnInfo in columnInfos)
                     Log.Info($"            {columnInfo.DbColumnName}:{columnInfo.ColumnDescription}");
-                }
             }
-        }
     }
 }

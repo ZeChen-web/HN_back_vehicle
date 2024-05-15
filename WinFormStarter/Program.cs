@@ -10,21 +10,21 @@ namespace WinFormStarter
 }
 
 
-static class Program
+internal static class Program
 {
     public static IContainer Container { get; private set; }
 
     /// <summary>
-    ///  The main entry point for the application.
+    ///     The main entry point for the application.
     /// </summary>
     [STAThread]
-    static void Main()
+    private static void Main()
     {
         // To customize application configuration such as set high DPI settings or default font,
         // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
         XmlConfigurator.ConfigureAndWatch(new FileInfo(AppDomain.CurrentDomain.BaseDirectory + @"\log4net.xml"));
-        Application.ThreadException += new ThreadExceptionEventHandler(Application_ThreadException);
+        Application.ThreadException += Application_ThreadException;
         // 创建容器
         var builder = new ContainerBuilder();
         // 注册 SqlSugar 配置
@@ -56,9 +56,6 @@ static class Program
     private static void Application_ThreadException(object sender, ThreadExceptionEventArgs ex)
     {
         var result = MessageBox.Show("系统发生错误，您需要退出系统吗？", "异常", MessageBoxButtons.YesNo);
-        if (result == DialogResult.Yes)
-        {
-            Application.Exit();
-        }
+        if (result == DialogResult.Yes) Application.Exit();
     }
 }

@@ -8,29 +8,29 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\HybirdFrameworkCore\HybirdFrameworkCore.csproj" />
-      <ProjectReference Include="..\HybirdFrameworkDriver\HybirdFrameworkDriver.csproj" />
-      <ProjectReference Include="..\Entity\Entity.csproj" />
+        <ProjectReference Include="..\HybirdFrameworkCore\HybirdFrameworkCore.csproj"/>
+        <ProjectReference Include="..\HybirdFrameworkDriver\HybirdFrameworkDriver.csproj"/>
+        <ProjectReference Include="..\Entity\Entity.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="log4net" Version="2.0.15" />
-      <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-      <PackageReference Include="SqlSugarCore" Version="5.1.4.95" />
+        <PackageReference Include="log4net" Version="2.0.15"/>
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.3"/>
+        <PackageReference Include="SqlSugarCore" Version="5.1.4.95"/>
     </ItemGroup>
 
     <ItemGroup>
-      <Content Update="log4net.xml">
-        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      </Content>
+        <Content Update="log4net.xml">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
     </ItemGroup>
 
     <ItemGroup>
-      <None Update="log4net.xml">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </None>
+        <None Update="log4net.xml">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
     </ItemGroup>
 
 </Project>

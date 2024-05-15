@@ -17,17 +17,15 @@ public class TcpClient<TH, TD, TE> where TH : IChannelHandler
     where TD : ByteToMessageDecoder, new()
     where TE : ChannelHandlerAdapter, new()
 {
+    private static readonly ILog Log = LogManager.GetLogger(typeof(TcpClient<TH, TD, TE>));
     private Bootstrap? _bootstrap;
 
     public IChannel Channel { get; set; }
 
-    public bool Connected { get; set; } = false;
+    public bool Connected { get; set; }
 
     public string Host { get; set; }
     public int Port { get; set; }
-
-
-    private static readonly ILog Log = LogManager.GetLogger(typeof(TcpClient<TH, TD, TE>));
 
     public void InitBootstrap(string host, int port, Action? channelInactiveHandler = null)
     {
@@ -42,7 +40,7 @@ public class TcpClient<TH, TD, TE> where TH : IChannelHandler
             {
                 var clientListenerHandler = new ClientListenerHandler<TH, TD, TE>(this);
 
-                IChannelPipeline pipeline = channel.Pipeline;
+                var pipeline = channel.Pipeline;
                 // 监听器
                 pipeline.AddLast(clientListenerHandler);
                 pipeline.AddLast("idleStateHandler", new IdleStateHandler(30, 0, 0)); // 触发读取超时
@@ -69,56 +67,39 @@ public class TcpClient<TH, TD, TE> where TH : IChannelHandler
 
     private void ResolveHandler(IChannelPipeline pipeline)
     {
-        List<Type> list = new List<Type>();
+        var list = new List<Type>();
 
-        foreach (IComponentRegistration reg in AppInfo.Container.ComponentRegistry.Registrations)
-        {
-            foreach (Service service in reg.Services)
-            {
-                if (service is TypedService ts)
-                {
-                    if (MatchHandlers(ts))
-                    {
-                        list.Add(ts.ServiceType);
-                    }
-                }
-            }
-        }
+        foreach (var reg in AppInfo.Container.ComponentRegistry.Registrations)
+        foreach (var service in reg.Services)
+            if (service is TypedService ts)
+                if (MatchHandlers(ts))
+                    list.Add(ts.ServiceType);
 
-        List<TH> handlers = new List<TH>();
+        var handlers = new List<TH>();
         foreach (var type in list)
         {
-            object resolve = AppInfo.Container.Resolve(type);
+            var resolve = AppInfo.Container.Resolve(type);
             handlers.Add((TH)resolve);
         }
 
         handlers.Sort((handler, msgHandler) =>
         {
-            OrderAttribute? orderAttribute1 = handler.GetType().GetCustomAttribute<OrderAttribute>();
-            OrderAttribute? orderAttribute2 = msgHandler.GetType().GetCustomAttribute<OrderAttribute>();
-            int h1Order = orderAttribute1?.Order ?? 0;
-            int h2Order = orderAttribute2?.Order ?? 0;
+            var orderAttribute1 = handler.GetType().GetCustomAttribute<OrderAttribute>();
+            var orderAttribute2 = msgHandler.GetType().GetCustomAttribute<OrderAttribute>();
+            var h1Order = orderAttribute1?.Order ?? 0;
+            var h2Order = orderAttribute2?.Order ?? 0;
             return h1Order.CompareTo(h2Order);
         });
-        foreach (var msgHandler in handlers)
-        {
-            pipeline.AddLast((IChannelHandler)msgHandler);
-        }
+        foreach (var msgHandler in handlers) pipeline.AddLast(msgHandler);
     }
 
     private bool MatchHandlers(TypedService ts)
     {
-        Type[] interfaces = ts.ServiceType.GetInterfaces();
+        var interfaces = ts.ServiceType.GetInterfaces();
         if (interfaces.Length > 0)
-        {
-            foreach (Type type in interfaces)
-            {
+            foreach (var type in interfaces)
                 if (type == typeof(TH))
-                {
                     return true;
-                }
-            }
-        }
 
         return false;
     }
@@ -145,6 +126,5 @@ public class TcpClient<TH, TD, TE> where TH : IChannelHandler
             Log.Info($"connect {Host}:{Port} {Connected}");
             Thread.Sleep(1000);
         }
-       
     }
 }

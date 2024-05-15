@@ -7,18 +7,18 @@ using Service.Charger.Handler;
 namespace Service.Charger.Client;
 
 /// <summary>
-/// 示例程序
+///     示例程序
 /// </summary>
 [Scope("InstancePerDependency")]
 public class ChargerClient : TcpClient<IBaseHandler, Decoder, Encoder>
 {
     public void SessionAttr(int sn, int fEqmTypeNo, string eqmCode, string destAddr)
     {
-        IoSession? ioSession = SessionMgr.GetSession(this.Channel.Id.ToString());
+        var ioSession = SessionMgr.GetSession(Channel.Id.ToString());
         if (ioSession == null)
         {
-            ioSession = new IoSession(this.Channel);
-            SessionMgr.RegisterSession(this.Channel, ioSession);
+            ioSession = new IoSession(Channel);
+            SessionMgr.RegisterSession(Channel, ioSession);
         }
 
         SessionMgr.SetAttr(ioSession, "charger_sn", sn);

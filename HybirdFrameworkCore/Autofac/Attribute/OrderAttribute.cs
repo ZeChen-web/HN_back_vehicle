@@ -6,6 +6,6 @@ public class OrderAttribute : System.Attribute
 
     public OrderAttribute(int order = 0)
     {
-        this.Order = order;
+        Order = order;
     }
 }

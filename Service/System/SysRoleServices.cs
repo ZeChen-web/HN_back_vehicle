@@ -2,18 +2,17 @@ using Entity.DbModel;
 using Repository.System;
 using Repository.UnitOfWork;
 
-namespace Service.System
-{
-    public class sysRoleServices : BaseServices<sysRole>
-    {
-        private readonly sysRoleRepository _dal;
-        private readonly UnitOfWork _unitOfWork;
+namespace Service.System;
 
-        public sysRoleServices(UnitOfWork unitOfWork, sysRoleRepository dal)
-        {
-            this._dal = dal;
-            base.BaseDal = dal;
-            _unitOfWork = unitOfWork;
-        }
+public class sysRoleServices : BaseServices<sysRole>
+{
+    private readonly sysRoleRepository _dal;
+    private readonly UnitOfWork _unitOfWork;
+
+    public sysRoleServices(UnitOfWork unitOfWork, sysRoleRepository dal)
+    {
+        _dal = dal;
+        BaseDal = dal;
+        _unitOfWork = unitOfWork;
     }
 }

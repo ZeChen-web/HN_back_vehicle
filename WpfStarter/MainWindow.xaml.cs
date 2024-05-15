@@ -1,33 +1,30 @@
-﻿using System.Collections.Generic;
-using System.Windows;
+﻿using System.Windows;
 using Autofac;
 using HybirdFrameworkCore.Autofac;
-using Entity.DbModel;
-using Service.System;
 using log4net;
+using Service.System;
 
-namespace WpfStarter
+namespace WpfStarter;
+
+/// <summary>
+///     Interaction logic for MainWindow.xaml
+/// </summary>
+public partial class MainWindow : Window
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    private static readonly ILog Log = LogManager.GetLogger(typeof(MainWindow));
+
+    private readonly SysUserServices _sysUserServices;
+
+    public MainWindow()
     {
-        private static readonly ILog Log = LogManager.GetLogger(typeof(MainWindow));
+        InitializeComponent();
+        _sysUserServices = AppInfo.Container.Resolve<SysUserServices>();
+    }
 
-        private SysUserServices _sysUserServices;
-
-        public MainWindow()
-        {
-            InitializeComponent();
-            _sysUserServices = AppInfo.Container.Resolve<SysUserServices>();
-        }
-
-        private void TestClick(object sender, RoutedEventArgs e)
-        {
-            List<sysUser> sysUsers = _sysUserServices.Query();
-            MessageBox.Show($"count={sysUsers.Count}");
-            Log.Info($"count={sysUsers.Count}");
-        }
+    private void TestClick(object sender, RoutedEventArgs e)
+    {
+        var sysUsers = _sysUserServices.Query();
+        MessageBox.Show($"count={sysUsers.Count}");
+        Log.Info($"count={sysUsers.Count}");
     }
 }

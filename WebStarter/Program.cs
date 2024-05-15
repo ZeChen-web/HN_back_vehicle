@@ -3,7 +3,6 @@ using Autofac.Extensions.DependencyInjection;
 using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Configuration;
 using HybirdFrameworkCore.Redis;
-using HybirdFrameworkDriver.TcpServer;
 using SqlSugar;
 using SqlSugar.IOC;
 
@@ -24,8 +23,7 @@ builder.Host.ConfigureContainer<ContainerBuilder>(cb =>
         });
         return db;
     }).As<ISqlSugarClient>().InstancePerLifetimeScope();
-    
-    
+
 
     cb.RegisterModule(new AutofacModuleRegister());
 });
@@ -33,14 +31,13 @@ builder.Host.ConfigureContainer<ContainerBuilder>(cb =>
 //redis
 var section = builder.Configuration.GetSection("Redis");
 //连接字符串
-string? redisConnectionString = section.GetSection("Connection").Value;
+var redisConnectionString = section.GetSection("Connection").Value;
 //实例名称
-string? instanceName = section.GetSection("InstanceName").Value;
+var instanceName = section.GetSection("InstanceName").Value;
 //默认数据库 
-int _defaultDB = int.Parse(section.GetSection("DefaultDB").Value ?? "0");
+var _defaultDB = int.Parse(section.GetSection("DefaultDB").Value ?? "0");
 if (redisConnectionString != null && instanceName != null)
     builder.Services.AddSingleton(new RedisHelper(redisConnectionString, instanceName, _defaultDB));
-
 
 
 builder.Services.AddControllers();

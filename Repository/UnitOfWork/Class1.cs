@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Repository.UnitOfWork;
 
-namespace Repository.UnitOfWork
+internal class Class1
 {
-    internal class Class1
-    {
-    }
 }

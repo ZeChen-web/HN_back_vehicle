@@ -1,22 +1,13 @@
 ﻿using SqlSugar;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Repository
+namespace Repository;
+
+internal static class SqlSugarExtensions
 {
-    internal static class SqlSugarExtensions
+    internal static ISugarQueryable<T> WithNoLockOrNot<T>(this ISugarQueryable<T> query, bool @lock = false)
     {
-        internal static ISugarQueryable<T> WithNoLockOrNot<T>(this ISugarQueryable<T> query, bool @lock = false)
-        {
-            if (@lock)
-            {
-                query = query.With(SqlWith.NoLock);
-            }
+        if (@lock) query = query.With(SqlWith.NoLock);
 
-            return query;
-        }
+        return query;
     }
 }

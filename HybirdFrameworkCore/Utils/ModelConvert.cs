@@ -8,47 +8,44 @@ public static class ModelConvert
 {
     public static T Decode<T>(byte[] bytes) where T : class, new()
     {
-        T t = new T();
+        var t = new T();
 
-        Type type = t.GetType();
-        PropertyInfo[] fields = type.GetProperties();
-        foreach (var field in fields)
-        {
-            SetPropertyValue(t, field, bytes);
-        }
+        var type = t.GetType();
+        var fields = type.GetProperties();
+        foreach (var field in fields) SetPropertyValue(t, field, bytes);
 
         return t;
     }
 
     private static void SetPropertyValue<T>(T t, PropertyInfo field, byte[] bytes)
     {
-        PropertyAttribute? attribute = field.GetCustomAttribute<PropertyAttribute>();
+        var attribute = field.GetCustomAttribute<PropertyAttribute>();
         if (attribute != null)
         {
-            int start = attribute.Start;
-            int length = PropertyReadConstant.Byte == attribute.Type ? attribute.Length * 8 : attribute.Length;
-            double scale = attribute.Scale;
-            int round = attribute.Round;
-            double offset = attribute.Offset;
+            var start = attribute.Start;
+            var length = PropertyReadConstant.Byte == attribute.Type ? attribute.Length * 8 : attribute.Length;
+            var scale = attribute.Scale;
+            var round = attribute.Round;
+            var offset = attribute.Offset;
 
-            Type propertyType = field.PropertyType;
+            var propertyType = field.PropertyType;
 
-            object value = BitUtls.Bytes2Value(bytes, propertyType, start, length, scale, round, offset);
+            var value = BitUtls.Bytes2Value(bytes, propertyType, start, length, scale, round, offset);
             field.SetValue(t, value, null);
         }
     }
 
     public static byte[] Encode<T>(T t) where T : class, new()
     {
-        Type type = t.GetType();
-        PropertyInfo[] fields = type.GetProperties();
-        Dictionary<PropertyAttribute, PropertyInfo> dictionary = new Dictionary<PropertyAttribute, PropertyInfo>();
+        var type = t.GetType();
+        var fields = type.GetProperties();
+        var dictionary = new Dictionary<PropertyAttribute, PropertyInfo>();
 
-        int start = 0;
-        int length = 0;
+        var start = 0;
+        var length = 0;
         foreach (var field in fields)
         {
-            PropertyAttribute? attribute = field.GetCustomAttribute<PropertyAttribute>();
+            var attribute = field.GetCustomAttribute<PropertyAttribute>();
             if (attribute != null)
             {
                 if (start <= attribute.Start)
@@ -61,24 +58,21 @@ public static class ModelConvert
             }
         }
 
-        int maxLength = start + length;
-        BitArray bitArray = new BitArray(maxLength);
-        byte[] result = new Byte[maxLength % 8 == 0 ? maxLength / 8 : maxLength / 8 + 1];
+        var maxLength = start + length;
+        var bitArray = new BitArray(maxLength);
+        var result = new byte[maxLength % 8 == 0 ? maxLength / 8 : maxLength / 8 + 1];
 
-        PropertyAttribute[] attributes = dictionary.Keys.ToArray();
+        var attributes = dictionary.Keys.ToArray();
 
-        foreach (PropertyAttribute attribute in attributes)
+        foreach (var attribute in attributes)
         {
-            PropertyInfo field = dictionary[attribute];
-            byte[] value = GetPropertyValue(t, field, attribute);
+            var field = dictionary[attribute];
+            var value = GetPropertyValue(t, field, attribute);
             start = attribute.Start;
             length = PropertyReadConstant.Byte == attribute.Type ? attribute.Length * 8 : attribute.Length;
             length = length > value.Length * 8 ? value.Length * 8 : length;
 
-            for (int i = 0; i < length; i++)
-            {
-                bitArray[start + i] = (value[i / 8] & (1 << i % 8)) > 0;
-            }
+            for (var i = 0; i < length; i++) bitArray[start + i] = (value[i / 8] & (1 << (i % 8))) > 0;
         }
 
         bitArray.CopyTo(result, 0);
@@ -87,10 +81,10 @@ public static class ModelConvert
 
     private static byte[] GetPropertyValue<T>(T t, PropertyInfo field, PropertyAttribute attribute)
     {
-        double offset = attribute.Offset;
-        double scale = attribute.Scale;
+        var offset = attribute.Offset;
+        var scale = attribute.Scale;
 
-        object? value = field.GetValue(t);
+        var value = field.GetValue(t);
         return BitUtls.Value2Bytes(value, scale, offset);
     }
 }

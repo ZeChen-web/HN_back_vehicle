@@ -1,50 +1,49 @@
 ﻿using HybirdFrameworkCore.Autofac.Attribute;
 using SqlSugar;
 
-namespace Repository.UnitOfWork
+namespace Repository.UnitOfWork;
+
+[Scope("SingleInstance")]
+public class UnitOfWork
 {
-    [Scope("SingleInstance")]
-    public class UnitOfWork
+    private readonly ISqlSugarClient _sqlSugarClient;
+
+    public UnitOfWork(ISqlSugarClient sqlSugarClient)
     {
-        private readonly ISqlSugarClient _sqlSugarClient;
+        _sqlSugarClient = sqlSugarClient;
+    }
 
-        public UnitOfWork(ISqlSugarClient sqlSugarClient)
+
+    /// <summary>
+    ///     获取DB，保证唯一性
+    /// </summary>
+    /// <returns></returns>
+    public SqlSugarScope GetDbClient()
+    {
+        // 必须要as，后边会用到切换数据库操作
+        return _sqlSugarClient as SqlSugarScope;
+    }
+
+    public void BeginTran()
+    {
+        GetDbClient().BeginTran();
+    }
+
+    public void CommitTran()
+    {
+        try
         {
-            _sqlSugarClient = sqlSugarClient;
+            GetDbClient().CommitTran(); //
         }
-
-
-        /// <summary>
-        ///     获取DB，保证唯一性
-        /// </summary>
-        /// <returns></returns>
-        public SqlSugarScope GetDbClient()
-        {
-            // 必须要as，后边会用到切换数据库操作
-            return _sqlSugarClient as SqlSugarScope;
-        }
-
-        public void BeginTran()
-        {
-            GetDbClient().BeginTran();
-        }
-
-        public void CommitTran()
-        {
-            try
-            {
-                GetDbClient().CommitTran(); //
-            }
-            catch (Exception ex)
-            {
-                GetDbClient().RollbackTran();
-                throw;
-            }
-        }
-
-        public void RollbackTran()
+        catch (Exception ex)
         {
             GetDbClient().RollbackTran();
+            throw;
         }
+    }
+
+    public void RollbackTran()
+    {
+        GetDbClient().RollbackTran();
     }
 }

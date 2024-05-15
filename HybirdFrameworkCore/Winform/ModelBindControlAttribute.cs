@@ -1,37 +1,33 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace HybirdFrameworkCore.Winform;
 
-namespace HybirdFrameworkCore.Winform
+[AttributeUsage(AttributeTargets.Property)]
+public class ModelBindControlAttribute : Attribute
 {
-    [AttributeUsage(AttributeTargets.Property)]
-    public class ModelBindControlAttribute : System.Attribute
-    {
-        private string ModelName = null;
-        public ModelBindControlAttribute(string name)
-        {
-            ModelName = name;
-        }
+    private readonly string ModelName;
 
-        public string GetModelName()
-        {
-            return ModelName;
-        }
+    public ModelBindControlAttribute(string name)
+    {
+        ModelName = name;
     }
-    [AttributeUsage(AttributeTargets.Property)]
-    public class NoEditAttribute : System.Attribute
-    {
-        private string ModelName = null;
-        public NoEditAttribute(string name)
-        {
-            ModelName = name;
-        }
 
-        public string GetModelName()
-        {
-            return ModelName;
-        }
+    public string GetModelName()
+    {
+        return ModelName;
+    }
+}
+
+[AttributeUsage(AttributeTargets.Property)]
+public class NoEditAttribute : Attribute
+{
+    private readonly string ModelName;
+
+    public NoEditAttribute(string name)
+    {
+        ModelName = name;
+    }
+
+    public string GetModelName()
+    {
+        return ModelName;
     }
 }

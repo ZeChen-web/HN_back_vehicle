@@ -6,7 +6,7 @@ public class ScopeAttribute : System.Attribute
 
     public ScopeAttribute(string scope)
     {
-        this.Scope = scope;
+        Scope = scope;
     }
 }
 

@@ -1,32 +1,29 @@
-﻿using HybirdFrameworkCore.Autofac.Attribute;
-using Entity.DbModel;
+﻿using Entity.DbModel;
+using HybirdFrameworkCore.Autofac.Attribute;
 using Repository.System;
-using Repository.UnitOfWork;
 
+namespace Service.System;
 
-namespace Service.System
+[Scope("SingleInstance")]
+public class SysBatteryReplaceLogServices : BaseServices<sysBatteryReplaceLog>
 {
-    [Scope("SingleInstance")]
-    public class SysBatteryReplaceLogServices : BaseServices<sysBatteryReplaceLog>
+    private readonly SysBatteryReplaceLogRepository _dal;
+
+    public SysBatteryReplaceLogServices(SysBatteryReplaceLogRepository dal)
     {
-        SysBatteryReplaceLogRepository _dal;
-        public SysBatteryReplaceLogServices(SysBatteryReplaceLogRepository dal)
+        _dal = dal;
+        BaseDal = dal;
+    }
+
+    public bool AddReplaceOrser(sysBatteryReplaceLog _sysBatteryReplaceLog)
+    {
+        var result = false;
+        if (_sysBatteryReplaceLog != null)
         {
-            this._dal = dal;
-            base.BaseDal = dal;
+            var resuklt = _dal.Insert(_sysBatteryReplaceLog);
+            if (resuklt > 0) result = true;
         }
-        public bool AddReplaceOrser(sysBatteryReplaceLog _sysBatteryReplaceLog)
-        {
-            bool result = false;
-            if (_sysBatteryReplaceLog != null)
-            {
-                int resuklt = _dal.Insert(_sysBatteryReplaceLog);
-                if (resuklt > 0)
-                {
-                    result = true;
-                }
-            }
-            return result;
-        }
+
+        return result;
     }
 }

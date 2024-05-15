@@ -2,18 +2,17 @@
 using Repository.System;
 using Repository.UnitOfWork;
 
-namespace Service.System
-{
-    public class SysMenuServices : BaseServices<sysMenu>
-    {
-        private readonly SysMenuRepository _dal;
-        private readonly UnitOfWork _unitOfWork;
+namespace Service.System;
 
-        public SysMenuServices(UnitOfWork unitOfWork, SysMenuRepository dal)
-        {
-            this._dal = dal;
-            base.BaseDal = dal;
-            _unitOfWork = unitOfWork;
-        }
+public class SysMenuServices : BaseServices<sysMenu>
+{
+    private readonly SysMenuRepository _dal;
+    private readonly UnitOfWork _unitOfWork;
+
+    public SysMenuServices(UnitOfWork unitOfWork, SysMenuRepository dal)
+    {
+        _dal = dal;
+        BaseDal = dal;
+        _unitOfWork = unitOfWork;
     }
 }

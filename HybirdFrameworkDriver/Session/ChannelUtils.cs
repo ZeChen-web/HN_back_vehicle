@@ -15,17 +15,17 @@ public static class ChannelUtils
      */
     public static void AddChannelSession(IChannel channel, IoSession session)
     {
-        IAttribute<IoSession> attribute = channel.GetAttribute(SessionKey);
+        var attribute = channel.GetAttribute(SessionKey);
         attribute.Set(session);
     }
 
     public static IoSession GetSessionBy(IChannel channel)
     {
-        IAttribute<IoSession> sessionAttr = channel.GetAttribute(SessionKey);
+        var sessionAttr = channel.GetAttribute(SessionKey);
         return sessionAttr.Get();
     }
 
-    public static String GetIp(IChannel channel)
+    public static string GetIp(IChannel channel)
     {
         return channel.RemoteAddress.Serialize().ToString();
     }

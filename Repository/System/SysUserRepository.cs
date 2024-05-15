@@ -1,15 +1,13 @@
-﻿using HybirdFrameworkCore.Autofac.Attribute;
-using Entity.DbModel;
+﻿using Entity.DbModel;
+using HybirdFrameworkCore.Autofac.Attribute;
 using SqlSugar;
 
+namespace Repository.System;
 
-namespace Repository.System
+[Scope("SingleInstance")]
+public class SysUserRepository : BaseRepository<sysUser>
 {
-    [Scope("SingleInstance")]
-    public class SysUserRepository : BaseRepository<sysUser>
+    public SysUserRepository(ISqlSugarClient sqlSugar) : base(sqlSugar)
     {
-        public SysUserRepository(ISqlSugarClient sqlSugar) : base(sqlSugar)
-        {
-        }
     }
 }
