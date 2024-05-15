@@ -1,9 +1,6 @@
-using System.Net;
-using Autofac;
 using DotNetty.Codecs;
 using DotNetty.Handlers.Timeout;
 using DotNetty.Transport.Channels;
-using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkDriver.Session;
 using log4net;
 
@@ -14,6 +11,13 @@ public class ClientListenerHandler<TH, TD, TE> : ChannelHandlerAdapter where TH 
     where TE : ChannelHandlerAdapter, new()
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(ClientListenerHandler<TH, TD, TE>));
+
+    public TcpClient<TH, TD, TE> Client { get; set; }
+
+    public ClientListenerHandler(TcpClient<TH, TD, TE> client)
+    {
+        Client = client;
+    }
 
     public override void ChannelRegistered(IChannelHandlerContext context)
     {
@@ -37,15 +41,13 @@ public class ClientListenerHandler<TH, TD, TE> : ChannelHandlerAdapter where TH 
     public override void ChannelInactive(IChannelHandlerContext context)
     {
         base.ChannelInactive(context);
-        var ioSession = SessionMgr.GetSession(context.Channel.Id.ToString());
         SessionMgr.UnregisterSession(context.Channel);
         Log.Info("inactive " + context.Channel);
-        //处理重连
 
-        TcpClient<TH, TD, TE> tcpClient = AppInfo.Container.Resolve<TcpClient<TH, TD, TE>>();
-        IPEndPoint channelRemoteAddress = (IPEndPoint)ioSession.Channel.RemoteAddress;
-        tcpClient.InitBootstrap(channelRemoteAddress.Address.ToString(), channelRemoteAddress.Port);
-        tcpClient.Connect();
+        context.Channel.CloseAsync().Wait();
+        context.Channel.CloseCompletion.Wait();
+
+        new Thread(new ThreadStart(Client.Connect)).Start();
     }
 
     public override void UserEventTriggered(IChannelHandlerContext context, object evt)

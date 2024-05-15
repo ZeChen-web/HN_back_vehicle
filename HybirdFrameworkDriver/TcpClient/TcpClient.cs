@@ -13,20 +13,23 @@ using log4net;
 
 namespace HybirdFrameworkDriver.TcpClient;
 
-public class TcpClient<TH, TD, TE> where TH : IChannelHandler where TD: ByteToMessageDecoder,new() where TE: ChannelHandlerAdapter, new()
+public class TcpClient<TH, TD, TE> where TH : IChannelHandler
+    where TD : ByteToMessageDecoder, new()
+    where TE : ChannelHandlerAdapter, new()
 {
     private Bootstrap? _bootstrap;
-    
+
     public IChannel Channel { get; set; }
 
     public bool Connected { get; set; } = false;
-    
+
     public string Host { get; set; }
     public int Port { get; set; }
 
-   private static readonly ILog Log = LogManager.GetLogger(typeof(TcpClient<TH, TD, TE>));
 
-    public void InitBootstrap(string host, int port)
+    private static readonly ILog Log = LogManager.GetLogger(typeof(TcpClient<TH, TD, TE>));
+
+    public void InitBootstrap(string host, int port, Action? channelInactiveHandler = null)
     {
         Host = host;
         Port = port;
@@ -37,7 +40,7 @@ public class TcpClient<TH, TD, TE> where TH : IChannelHandler where TD: ByteToMe
             .Option(ChannelOption.TcpNodelay, true)
             .Handler(new ActionChannelInitializer<ISocketChannel>(channel =>
             {
-                var clientListenerHandler = new ClientListenerHandler<TH, TD, TE>();
+                var clientListenerHandler = new ClientListenerHandler<TH, TD, TE>(this);
 
                 IChannelPipeline pipeline = channel.Pipeline;
                 // 监听器
@@ -66,9 +69,8 @@ public class TcpClient<TH, TD, TE> where TH : IChannelHandler where TD: ByteToMe
 
     private void ResolveHandler(IChannelPipeline pipeline)
     {
-
         List<Type> list = new List<Type>();
-        
+
         foreach (IComponentRegistration reg in AppInfo.Container.ComponentRegistry.Registrations)
         {
             foreach (Service service in reg.Services)
@@ -87,9 +89,9 @@ public class TcpClient<TH, TD, TE> where TH : IChannelHandler where TD: ByteToMe
         foreach (var type in list)
         {
             object resolve = AppInfo.Container.Resolve(type);
-            handlers.Add((TH) resolve);
+            handlers.Add((TH)resolve);
         }
-        
+
         handlers.Sort((handler, msgHandler) =>
         {
             OrderAttribute? orderAttribute1 = handler.GetType().GetCustomAttribute<OrderAttribute>();
@@ -125,24 +127,24 @@ public class TcpClient<TH, TD, TE> where TH : IChannelHandler where TD: ByteToMe
     public void Connect()
     {
         Connected = false;
-        int num = 1;
-        while (!Connected)
+        Log.Info($"begin to connect {Host}:{Port}");
+
+        while (Connected)
         {
-            Task<IChannel> task = _bootstrap!.ConnectAsync(new IPEndPoint(IPAddress.Parse(Host), Port));
-
-            Channel = task.Result;
-            Connected = Channel.Open;
-
-            if (Connected)
+            try
             {
-                break;
+                Task<IChannel> task = _bootstrap!.ConnectAsync(new IPEndPoint(IPAddress.Parse(Host), Port));
+                Channel = task.Result;
+                Connected = Channel.Open;
+            }
+            catch (Exception e)
+            {
+                Log.Info($"connect {Host}:{Port} {e}");
             }
 
-            Thread.Sleep(5000);
-            num++;
+            Log.Info($"connect {Host}:{Port} {Connected}");
+            Thread.Sleep(1000);
         }
-
+       
     }
-
-   
 }
