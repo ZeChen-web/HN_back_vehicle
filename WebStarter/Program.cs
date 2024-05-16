@@ -2,6 +2,7 @@ using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Configuration;
+using HybirdFrameworkCore.Entity;
 using HybirdFrameworkCore.Redis;
 using SqlSugar;
 using SqlSugar.IOC;
@@ -27,7 +28,25 @@ builder.Host.ConfigureContainer<ContainerBuilder>(cb =>
 
     cb.RegisterModule(new AutofacModuleRegister());
 });
+//跨域
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy
+    (name: "myCors",
+        builde =>
+        {
+            builde.WithOrigins("*", "*", "*")
+                .AllowAnyOrigin()
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        }
+    );
+});
 
+builder.Services.AddControllers().AddJsonOptions(configure =>
+{
+    configure.JsonSerializerOptions.Converters.Add(new DatetimeJsonConverter());
+});
 //redis
 var section = builder.Configuration.GetSection("Redis");
 //连接字符串
@@ -54,10 +73,11 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+    app.UseStaticFiles();
 }
 
 app.UseAuthorization();
-
+app.UseCors("myCors");
 app.MapControllers();
 
 AppInfo.Container = app.Services.GetAutofacRoot();
