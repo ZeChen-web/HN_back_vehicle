@@ -110,7 +110,7 @@ public class TcpClient<TH, TD, TE> where TH : IChannelHandler
         Connected = false;
         Log.Info($"begin to connect {Host}:{Port}");
 
-        while (Connected)
+        while (!Connected)
         {
             try
             {
