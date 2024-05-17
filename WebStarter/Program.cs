@@ -45,12 +45,13 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddSwaggerGen(c =>
 {
-    string? basePath = Path.GetDirectoryName(typeof(Program).Assembly.Location); //获取应用程序所在目录
-    if (basePath != null)
-    {
-        string xmlPath = Path.Combine(basePath, "WebStarter.xml");
-        c.IncludeXmlComments(xmlPath);
-    }
+    var basePath = Path.GetDirectoryName(AppContext.BaseDirectory);
+    //c.IncludeXmlComments(Path.Combine(basePath, Assembly.GetExecutingAssembly().GetName().Name+".xml"), true);
+    c.IncludeXmlComments(Path.Combine(basePath, "WebStarter.xml"), true);
+    c.IncludeXmlComments(Path.Combine(basePath, "Entity.xml"), true);
+    c.IncludeXmlComments(Path.Combine(basePath, "HybirdFrameworkCore.xml"), true);
+    
+   
 });
 
 builder.Services.AddControllers().AddJsonOptions(configure =>

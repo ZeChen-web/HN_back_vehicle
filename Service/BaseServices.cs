@@ -1,5 +1,4 @@
 ﻿using System.Linq.Expressions;
-using Entity.Common;
 using Repository;
 using SqlSugar;
 
@@ -876,70 +875,7 @@ public class BaseServices<T> where T : class, new()
         return await BaseDal.GetSumAsync(predicate, field, blUseNoLock);
     }
 
-    /// <summary>
-    ///     根据条件查询分页数据
-    /// </summary>
-    /// <param name="predicate"></param>
-    /// <param name="orderBy"></param>
-    /// <param name="pageIndex">当前页面索引</param>
-    /// <param name="pageSize">分布大小</param>
-    /// <param name="blUseNoLock">是否使用WITH(NOLOCK)</param>
-    /// <returns></returns>
-    public IPageList<T> QueryPage(Expression<Func<T, bool>> predicate, string orderBy = "", int pageIndex = 1,
-        int pageSize = 20, bool blUseNoLock = false)
-    {
-        return BaseDal.QueryPage(predicate, orderBy, pageIndex, pageSize, blUseNoLock);
-    }
 
-    /// <summary>
-    ///     根据条件查询分页数据
-    /// </summary>
-    /// <param name="predicate"></param>
-    /// <param name="orderBy"></param>
-    /// <param name="pageIndex">当前页面索引</param>
-    /// <param name="pageSize">分布大小</param>
-    /// <param name="blUseNoLock">是否使用WITH(NOLOCK)</param>
-    /// <returns></returns>
-    public async Task<IPageList<T>> QueryPageAsync(Expression<Func<T, bool>> predicate, string orderBy = "",
-        int pageIndex = 1, int pageSize = 20, bool blUseNoLock = false)
-    {
-        return await BaseDal.QueryPageAsync(predicate, orderBy, pageIndex, pageSize, blUseNoLock);
-    }
-
-    /// <summary>
-    ///     根据条件查询分页数据
-    /// </summary>
-    /// <param name="predicate">判断集合</param>
-    /// <param name="orderByType">排序方式</param>
-    /// <param name="pageIndex">当前页面索引</param>
-    /// <param name="pageSize">分布大小</param>
-    /// <param name="orderByExpression"></param>
-    /// <param name="blUseNoLock">是否使用WITH(NOLOCK)</param>
-    /// <returns></returns>
-    public IPageList<T> QueryPage(Expression<Func<T, bool>> predicate,
-        Expression<Func<T, object>> orderByExpression, OrderByType orderByType, int pageIndex = 1,
-        int pageSize = 20, bool blUseNoLock = false)
-    {
-        return BaseDal.QueryPage(predicate, orderByExpression, orderByType, pageIndex, pageSize, blUseNoLock);
-    }
-
-    /// <summary>
-    ///     根据条件查询分页数据
-    /// </summary>
-    /// <param name="predicate">判断集合</param>
-    /// <param name="orderByType">排序方式</param>
-    /// <param name="pageIndex">当前页面索引</param>
-    /// <param name="pageSize">分布大小</param>
-    /// <param name="orderByExpression"></param>
-    /// <param name="blUseNoLock">是否使用WITH(NOLOCK)</param>
-    /// <returns></returns>
-    public async Task<IPageList<T>> QueryPageAsync(Expression<Func<T, bool>> predicate,
-        Expression<Func<T, object>> orderByExpression, OrderByType orderByType, int pageIndex = 1,
-        int pageSize = 20, bool blUseNoLock = false)
-    {
-        return await BaseDal.QueryPageAsync(predicate, orderByExpression, orderByType, pageIndex, pageSize,
-            blUseNoLock);
-    }
 
     /// <summary>
     ///     查询-多表查询

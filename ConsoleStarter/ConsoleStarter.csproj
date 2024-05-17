@@ -16,7 +16,7 @@
     <ItemGroup>
         <PackageReference Include="log4net" Version="2.0.15"/>
         <PackageReference Include="Newtonsoft.Json" Version="13.0.3"/>
-        <PackageReference Include="SqlSugarCore" Version="5.1.4.95"/>
+        <PackageReference Include="SqlSugarCore" Version="5.1.4.115"/>
     </ItemGroup>
 
     <ItemGroup>
