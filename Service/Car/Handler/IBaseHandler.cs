@@ -1,6 +1,6 @@
 ﻿using DotNetty.Transport.Channels;
 
-namespace Service.Charger.Handler;
+namespace Service.Car.Handler;
 
 public interface IBaseHandler : IChannelHandler
 {

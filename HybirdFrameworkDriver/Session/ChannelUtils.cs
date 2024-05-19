@@ -15,8 +15,19 @@ public static class ChannelUtils
      */
     public static void AddChannelSession(IChannel channel, IoSession session)
     {
-        var attribute = channel.GetAttribute(SessionKey);
-        attribute.Set(session);
+        AddAttr(channel, SessionKey, session);
+    }
+
+    public static void AddAttr<T>(IChannel channel, AttributeKey<T> key, T t) where T : class
+    {
+        var attribute = channel.GetAttribute(key);
+        attribute.Set(t);
+    }
+
+    public static T? GetAttr<T>(IChannel channel, AttributeKey<T> key) where T : class
+    {
+        var attribute = channel.GetAttribute(key);
+        return attribute.Get();
     }
 
     public static IoSession GetSessionBy(IChannel channel)

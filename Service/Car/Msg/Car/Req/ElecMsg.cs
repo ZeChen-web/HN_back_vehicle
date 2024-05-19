@@ -1,0 +1,12 @@
+﻿using HybirdFrameworkCore.Autofac.Attribute;
+
+namespace Service.Car.Msg.Car.Req;
+
+public class ElecMsg
+{
+    /// <summary>
+    /// 累计放电量
+    /// </summary>
+    [Property(248, 24, scale: 0.01, round: 2)]
+    public double AccDischargeCount { get; set; }
+}

@@ -17,6 +17,7 @@
         <PackageReference Include="DotNetty.Transport" Version="0.7.5"/>
         <PackageReference Include="HslCommunication" Version="11.1.1"/>
         <PackageReference Include="log4net" Version="2.0.15"/>
+        <PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="8.0.0" />
     </ItemGroup>
 
     <ItemGroup>

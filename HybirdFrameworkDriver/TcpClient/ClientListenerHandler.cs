@@ -11,10 +11,13 @@ public class ClientListenerHandler<TH, TD, TE> : ChannelHandlerAdapter where TH 
     where TE : ChannelHandlerAdapter, new()
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(ClientListenerHandler<TH, TD, TE>));
+    
+    private bool AutoReconnect { get; set; }
 
-    public ClientListenerHandler(TcpClient<TH, TD, TE> client)
+    public ClientListenerHandler(TcpClient<TH, TD, TE> client, bool autoReconnect)
     {
         Client = client;
+        AutoReconnect = autoReconnect;
     }
 
     public TcpClient<TH, TD, TE> Client { get; set; }
@@ -47,7 +50,10 @@ public class ClientListenerHandler<TH, TD, TE> : ChannelHandlerAdapter where TH 
         context.Channel.CloseAsync().Wait();
         context.Channel.CloseCompletion.Wait();
 
-        new Thread(Client.Connect).Start();
+        if (AutoReconnect)
+        {
+            new Thread(Client.BaseConnect).Start();
+        }
     }
 
     public override void UserEventTriggered(IChannelHandlerContext context, object evt)
