@@ -93,5 +93,6 @@ app.MapControllers();
 
 AppInfo.Container = app.Services.GetAutofacRoot();
 
-CarServerMgr.InitServer();
+var listen = builder.Configuration.GetSection("Listen");
+CarServerMgr.InitServer(int.Parse(listen.GetSection("Port").Value ?? "5588"));
 app.Run();
