@@ -81,4 +81,10 @@ public class SetParamMsg: BaseMsg
     /// </summary>
     [Property(536, 24, scale: 0.01, round: 2)]
     public double ElectricityToBeSettled { get; set; }
+
+    public SetParamMsg()
+    {
+        Cmd = 0x11;
+        Length = 70;
+    }
 }

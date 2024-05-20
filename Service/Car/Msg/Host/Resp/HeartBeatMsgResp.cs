@@ -9,4 +9,11 @@ public class HeartBeatMsgResp : BaseMsg
     /// </summary>
     [Property(248, 8)]
     public byte HostStatus { get; set; }
+
+    public HeartBeatMsgResp(byte hostStatus)
+    {
+        Cmd = 0x04;
+        Length = 33;
+        HostStatus = hostStatus;
+    }
 }

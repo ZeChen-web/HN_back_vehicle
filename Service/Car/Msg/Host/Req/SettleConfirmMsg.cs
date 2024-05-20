@@ -8,4 +8,10 @@ public class SettleConfirmMsg : BaseMsg
     /// </summary>
     [Property(248, 8)]
     public byte Command { get; set; } = 0x55;
+
+    public SettleConfirmMsg()
+    {
+        Cmd = 0x09;
+        Length = 33;
+    }
 }

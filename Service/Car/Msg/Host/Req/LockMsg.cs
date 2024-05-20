@@ -8,4 +8,10 @@ public class LockMsg : BaseMsg
     /// </summary>
     [Property(248, 8)]
     public byte Command { get; set; } = 0x55;
+
+    public LockMsg()
+    {
+        Cmd = 0x05;
+        Length = 33;
+    }
 }

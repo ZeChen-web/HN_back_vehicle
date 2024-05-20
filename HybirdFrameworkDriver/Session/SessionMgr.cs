@@ -1,5 +1,4 @@
 ﻿using System.Collections.Concurrent;
-using DotNetty.Buffers;
 using DotNetty.Transport.Channels;
 using log4net;
 
@@ -83,9 +82,9 @@ public class SessionMgr
     }
 
 
-    public static void Broadcast(IByteBuffer buffer, ConcurrentDictionary<string, IoSession> dictionary)
+    public static void Broadcast(Object buffer)
     {
-        foreach (var session in dictionary.Values) session.Send(buffer);
+        foreach (var session in Dictionary.Values) session.Send(buffer);
     }
 
     public static object GetAttr(IoSession session, string key)

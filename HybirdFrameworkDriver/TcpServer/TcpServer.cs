@@ -2,6 +2,7 @@
 using Autofac;
 using Autofac.Core;
 using DotNetty.Codecs;
+using DotNetty.Common.Internal.Logging;
 using DotNetty.Handlers.Logging;
 using DotNetty.Handlers.Timeout;
 using DotNetty.Transport.Bootstrapping;
@@ -10,6 +11,8 @@ using DotNetty.Transport.Channels.Sockets;
 using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Autofac.Attribute;
 using log4net;
+using Microsoft.Extensions.Logging;
+using LogLevel = DotNetty.Handlers.Logging.LogLevel;
 
 namespace HybirdFrameworkDriver.TcpServer;
 
@@ -27,9 +30,18 @@ public class TcpServer<TH, TD, TE> : IDisposable where TH : IChannelHandler
     private static ServerBootstrap? bootstrap;
 
     private int _port = 9000;
+    
+    public LogLevel? LogLevel { get; set; }
+    
+    public Action? ChannelInActiveAction { get; set; }
 
     public TcpServer()
     {
+        
+        if (LogLevel != null)
+        {
+            InternalLoggerFactory.DefaultFactory.AddProvider(new Log4NetProvider());
+        }
         bossGroup = new MultithreadEventLoopGroup();
         workerGroup = new MultithreadEventLoopGroup();
         bootstrap = new ServerBootstrap();
@@ -40,9 +52,12 @@ public class TcpServer<TH, TD, TE> : IDisposable where TH : IChannelHandler
             .Handler(new LoggingHandler())
             .ChildHandler(new ActionChannelInitializer<ISocketChannel>(channel =>
             {
-                var serverListenerHandler = new ServerListenerHandler<TH, TD, TE>();
+                var serverListenerHandler = new ServerListenerHandler<TH, TD, TE>
+                {
+                    ChannelInActiveAction = ChannelInActiveAction
+                };
                 var pipeline = channel.Pipeline;
-                pipeline.AddLast(new LoggingHandler(""));
+                pipeline.AddLast(new LoggingHandler());
                 pipeline.AddLast(serverListenerHandler);
                 pipeline.AddLast(new IdleStateHandler(0, 0, 180)); //检测空闲连接
                 //业务handler ，这里是实际处理业务的Handler

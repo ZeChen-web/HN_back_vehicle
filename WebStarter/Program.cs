@@ -4,6 +4,7 @@ using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Configuration;
 using HybirdFrameworkCore.Entity;
 using HybirdFrameworkCore.Redis;
+using Service.Car.Server;
 using SqlSugar;
 using SqlSugar.IOC;
 
@@ -92,4 +93,5 @@ app.MapControllers();
 
 AppInfo.Container = app.Services.GetAutofacRoot();
 
+CarServerMgr.InitServer();
 app.Run();

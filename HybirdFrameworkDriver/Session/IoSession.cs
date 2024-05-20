@@ -1,5 +1,4 @@
 ﻿using System.Collections.Concurrent;
-using DotNetty.Buffers;
 using DotNetty.Transport.Channels;
 using log4net;
 
@@ -25,7 +24,7 @@ public class IoSession
     public ConcurrentDictionary<string, object> BusinessMap { get; } = new();
 
 
-    public void Send(IByteBuffer buffer)
+    public void Send(Object buffer)
     {
         Channel.WriteAndFlushAsync(buffer);
     }

@@ -13,6 +13,8 @@ public class ServerListenerHandler<TH, TD, TE> : ChannelHandlerAdapter where TH 
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(ServerListenerHandler<TH, TD, TE>));
 
+    public Action? ChannelInActiveAction { get; set; }
+
     public override void ChannelRegistered(IChannelHandlerContext context)
     {
         base.ChannelRegistered(context);
@@ -35,6 +37,11 @@ public class ServerListenerHandler<TH, TD, TE> : ChannelHandlerAdapter where TH 
     public override void ChannelInactive(IChannelHandlerContext context)
     {
         base.ChannelInactive(context);
+        if (ChannelInActiveAction != null)
+        {
+            ChannelInActiveAction();
+        }
+
         SessionMgr.UnregisterSession(context.Channel);
         Log.Info("inactive " + context.Channel);
     }

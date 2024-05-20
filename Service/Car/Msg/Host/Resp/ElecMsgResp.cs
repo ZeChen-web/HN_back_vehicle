@@ -15,6 +15,8 @@ public class ElecMsgResp : BaseMsg
     /// <param name="result"></param>
     public ElecMsgResp(byte result)
     {
+        Cmd = 0x02;
+        Length = 33;
         this.Result = result;
     }
 }
