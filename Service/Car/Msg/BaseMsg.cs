@@ -1,10 +1,11 @@
 ﻿using HybirdFrameworkCore.Autofac.Attribute;
+using HybirdFrameworkCore.Utils;
 using HybirdFrameworkDriver.Common;
 using Service.Car.Common;
 
 namespace Service.Car.Msg;
 
-public class BaseMsg: IToBytes
+public class BaseMsg : IToBytes
 {
     [Property(0, 8 * 3)] public byte[] StartChar { get; set; } = CarConst.StartChar;
     [Property(24, 16)] public ushort Length { get; set; }
@@ -51,6 +52,6 @@ public class BaseMsg: IToBytes
 
     public byte[] ToBytes()
     {
-        throw new NotImplementedException();
+        return ModelConvert.Encode(this);
     }
 }

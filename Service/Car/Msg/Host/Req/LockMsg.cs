@@ -1,6 +1,11 @@
-﻿namespace Service.Car.Msg.Host.Req;
+﻿using HybirdFrameworkCore.Autofac.Attribute;
 
-public class LockMsg
+namespace Service.Car.Msg.Host.Req;
+
+public class LockMsg : BaseMsg
 {
-    
+    /// <summary>
+    /// </summary>
+    [Property(248, 8)]
+    public byte Command { get; set; } = 0x55;
 }

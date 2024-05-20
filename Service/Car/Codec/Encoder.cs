@@ -2,6 +2,7 @@
 using DotNetty.Codecs;
 using DotNetty.Transport.Channels;
 using log4net;
+using Service.Car.Common;
 using Service.Car.Msg;
 
 namespace Service.Car.Codec;
@@ -23,5 +24,6 @@ public class Encoder : MessageToByteEncoder<BaseMsg>
     {
         byte[] bytes = obj.ToBytes();
         output.WriteBytes(bytes);
+        output.WriteBytes(CarConst.EndChar);
     }
 }
