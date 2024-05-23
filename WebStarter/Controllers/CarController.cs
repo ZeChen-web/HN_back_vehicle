@@ -125,4 +125,24 @@ public class CarController : ControllerBase
 
         return true;
     }
+
+    public bool Clear()
+    {
+        if (CarServerMgr.CarServer?.CarNo == null)
+        {
+            CarServerMgr.CarServer.Clean();
+            return true;
+        }
+
+        IoSession? session = SessionMgr.GetSession(CarServerMgr.CarServer.CarNo);
+        if (session == null)
+        {
+            CarServerMgr.CarServer.Clean();
+            return true;
+        }
+
+        session.Close();
+        CarServerMgr.CarServer.Clean();
+        return true;
+    }
 }

@@ -36,15 +36,21 @@ public class CarServer : TcpServer<IBaseHandler, Decoder, Encoder>
 
     public CarServer() : base()
     {
-        this.ChannelInActiveAction = () =>
-        {
-            Connected = false;
-            HeartBeatMsg = null;
-            ElecMsg = null;
-            LockMsgResp = null;
-            UnLockMsgResp = null;
-            SetParamMsgResp = null;
-            SettleConfirmMsgResp = null;
-        };
+        this.ChannelInActiveAction = Clean;
+    }
+
+    /// <summary>
+    ///  清理数据
+    /// </summary>
+    public void Clean()
+    {
+        Connected = false;
+        CarNo = null;
+        HeartBeatMsg = null;
+        ElecMsg = null;
+        LockMsgResp = null;
+        UnLockMsgResp = null;
+        SetParamMsgResp = null;
+        SettleConfirmMsgResp = null;
     }
 }

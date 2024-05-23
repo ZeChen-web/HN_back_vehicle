@@ -16,15 +16,8 @@ public class SessionMgr
 
     public static IoSession? GetSession(string key)
     {
-        if (Dictionary.ContainsKey(key))
-        {
-            IoSession? value;
-            Dictionary.TryGetValue(key, out value);
-
-            return value;
-        }
-
-        return null;
+        Dictionary.TryGetValue(key, out IoSession? value);
+        return value;
     }
 
     public static List<IoSession> GetSessionList()
@@ -57,6 +50,18 @@ public class SessionMgr
         ChannelUtils.AddChannelSession(channel, ioSession);
         ioSession.Key = channel.Id.ToString();
         Dictionary.AddOrUpdate(channel.Id.ToString(), ioSession, (k, oldSession) => ioSession);
+    }
+
+    public static void ChangeSessionKey(IoSession ioSession, string newKey)
+    {
+        var oldKey = ioSession.Key;
+        if (oldKey != null)
+        {
+            Dictionary.Remove(oldKey, out IoSession? session);
+        }
+
+        ioSession.Key = newKey;
+        Dictionary.AddOrUpdate(newKey, ioSession, (k, oldSession) => ioSession);
     }
 
 
