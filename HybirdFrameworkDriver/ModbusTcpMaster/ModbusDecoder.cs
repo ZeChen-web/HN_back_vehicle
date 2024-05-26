@@ -91,7 +91,7 @@ public static class ModbusDecoder
                 }
                 case ModbusProperty<float> floatProperty:
                 {
-                    SetPropertyValue(startRegisterNo, floatProperty, decodeUseBytes);
+                    SetPropertyValue(startRegisterNo, floatProperty, decodeUseBytes, true);
                     // SetPropertyValue(floatProperty.RegisterNo, floatProperty, decodeUseBytes);
                     break;
                 }
@@ -112,7 +112,7 @@ public static class ModbusDecoder
         return t;
     }
 
-    private static void SetPropertyValue<T>(int startRegisterNo, ModbusProperty<T> field, byte[] bytes)
+    private static void SetPropertyValue<T>(int startRegisterNo, ModbusProperty<T> field, byte[] bytes, bool unSign = true)
     {
         var registerNo = field.RegisterNo;
         var start = field.Start;
@@ -134,7 +134,7 @@ public static class ModbusDecoder
                 _ => length
             };
 
-        var value = BitUtls.Bytes2Value(bytes, valueType, start, length, scale, round, offset);
+        var value = BitUtls.Bytes2Value(bytes, valueType, start, length, scale, round, offset, unSign);
         field.Value = (T)value;
     }
 }

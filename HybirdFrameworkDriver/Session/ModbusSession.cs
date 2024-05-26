@@ -30,6 +30,6 @@ public class ModbusSession
 
     public byte[]? Read(int registerNo, int length)
     {
-        return ModbusTcpMaster.BatchRead(registerNo, length);
+        return ModbusTcpMaster.BatchReadHolderRegister(registerNo, length);
     }
 }

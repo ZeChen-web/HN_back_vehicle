@@ -1,4 +1,5 @@
 ﻿using System.Collections.Concurrent;
+using DotNetty.Buffers;
 using DotNetty.Transport.Channels;
 using log4net;
 
@@ -16,8 +17,15 @@ public class SessionMgr
 
     public static IoSession? GetSession(string key)
     {
-        Dictionary.TryGetValue(key, out IoSession? value);
+        if (Dictionary.ContainsKey(key))
+        {
+            IoSession? value;
+            Dictionary.TryGetValue(key, out value);
+
         return value;
+    }
+
+        return null;
     }
 
     public static List<IoSession> GetSessionList()

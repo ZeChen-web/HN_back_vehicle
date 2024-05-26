@@ -12,7 +12,7 @@ public class ModbusTcpMaster
 
     private static readonly ILog Log = LogManager.GetLogger(typeof(ModbusTcpMaster));
 
-    private ModbusTcpNet ModbusTcpNet;
+    private ModbusTcpNet? ModbusTcpNet;
 
     public string Ip { get; set; } = "127.0.0.1";
 
@@ -22,6 +22,11 @@ public class ModbusTcpMaster
 
     public int Duration { get; set; } = 1000;
     public bool Connected { get; set; }
+
+    /// <summary>
+    /// 自动重连开关
+    /// </summary>
+    public bool AutoReConnect { get; set; }
 
     public string connectId { get; set; }
 
@@ -36,8 +41,8 @@ public class ModbusTcpMaster
 
     public bool Connect()
     {
+        Thread.Sleep(Duration);
         GetLog().Info($"begin to connect {Ip}:{Port}");
-
         try
         {
             if (ModbusTcpNet == null)
@@ -55,12 +60,20 @@ public class ModbusTcpMaster
                 else
                 {
                     GetLog().Info($"connect {Ip}:{Port} failed {result.Message}");
+                    if (AutoReConnect)
+                    {
+                        return Connect();
+                    }
                 }
             }
         }
         catch (Exception e)
         {
             GetLog().Error($"connect {Ip}:{Port} exception {e.Message}");
+            if (AutoReConnect)
+            {
+                return Connect();
+            }
         }
 
         return Connected;
@@ -112,13 +125,65 @@ public class ModbusTcpMaster
         return null;
     }
 
-    public byte[]? BatchRead(int registerNo, int length)
+    public byte[]? BatchReadHolderRegister(int registerNo, int length)
     {
         OperateResult<byte[]> result = ModbusTcpNet.Read("x=3;" + registerNo, (ushort)length);
         if (result.IsSuccess) return result.Content;
 
         return null;
     }
+
+    public byte[]? BatchReadInputRegister(int registerNo, int length)
+    {
+        OperateResult<byte[]> result = ModbusTcpNet.Read("x=4;" + registerNo, (ushort)length);
+        if (result.IsSuccess) return result.Content;
+
+        return null;
+    }
+
+    /// <summary>
+    /// 读取线圈，需要指定起始地址，如果富文本地址不指定，默认使用的功能码是 0x01<br />
+    /// To read the coil, you need to specify the start address. If the rich text address is not specified, the default function code is 0x01.
+    /// </summary>
+    /// <param name="address">起始地址，格式为"1234"</param>
+    /// <returns>带有成功标志的bool对象</returns>
+    public OperateResult<bool> ReadCoil(string address) => ModbusTcpNet.ReadBool(address);
+
+    /// <summary>
+    /// 批量的读取线圈，需要指定起始地址，读取长度，如果富文本地址不指定，默认使用的功能码是 0x01<br />
+    /// For batch reading coils, you need to specify the start address and read length. If the rich text address is not specified, the default function code is 0x01.
+    /// </summary>
+    /// <param name="address">起始地址，格式为"1234"</param>
+    /// <param name="length">读取长度</param>
+    /// <returns>带有成功标志的bool数组对象</returns>
+    public OperateResult<bool[]> ReadCoil(string address, ushort length)
+    {
+        return ModbusTcpNet.ReadBool(address, length);
+    }
+
+    /// <summary>
+    /// 读取输入线圈，需要指定起始地址，如果富文本地址不指定，默认使用的功能码是 0x02<br />
+    /// To read the input coil, you need to specify the start address. If the rich text address is not specified, the default function code is 0x02.
+    /// </summary>
+    /// <param name="address">起始地址，格式为"1234"</param>
+    /// <returns>带有成功标志的bool对象</returns>
+    public OperateResult<bool> ReadDiscrete(string address)
+    {
+        return ModbusTcpNet.ReadDiscrete(address);
+    }
+
+    /// <summary>
+    /// 批量的读取输入点，需要指定起始地址，读取长度，如果富文本地址不指定，默认使用的功能码是 0x02<br />
+    /// To read input points in batches, you need to specify the start address and read length. If the rich text address is not specified, the default function code is 0x02
+    /// </summary>
+    /// <param name="address">起始地址，格式为"1234"</param>
+    /// <param name="length">读取长度</param>
+    /// <returns>带有成功标志的bool数组对象</returns>
+    public OperateResult<bool[]> ReadDiscrete(string address, ushort length)
+    {
+        return ModbusTcpNet.ReadDiscrete(address, length);
+    }
+
 
     public bool WriteValue<T>(ModbusProperty<T> property)
     {

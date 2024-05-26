@@ -1,3 +1,4 @@
+using System.Net;
 using System.Reflection;
 using Autofac;
 using Autofac.Core;
@@ -138,7 +139,7 @@ public class TcpClient<TH, TD, TE> : IDisposable where TH : IChannelHandler
         {
             try
             {
-                Task<IChannel> task = _bootstrap!.ConnectAsync(Host, Port);
+                Task<IChannel> task = _bootstrap!.ConnectAsync(new IPEndPoint(IPAddress.Parse(Host), Port));
                 Channel = task.Result;
                 Connected = Channel.Open;
             }
