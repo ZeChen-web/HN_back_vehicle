@@ -126,6 +126,11 @@ public class CarController : ControllerBase
         return true;
     }
 
+    /// <summary>
+    /// 清空数据
+    /// </summary>
+    /// <returns></returns>
+    [HttpGet("/clear")]
     public bool Clear()
     {
         if (CarServerMgr.CarServer?.CarNo == null)
