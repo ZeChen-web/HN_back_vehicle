@@ -14,7 +14,7 @@ public class CarServer : TcpServer<IBaseHandler, Decoder, Encoder>
     /// 客户端连接状态
     /// </summary>
     public bool Connected { get; set; }
-    
+
     public string? CarNo { get; set; }
 
     public HeartBeatMsg? HeartBeatMsg { get; set; }
@@ -22,7 +22,7 @@ public class CarServer : TcpServer<IBaseHandler, Decoder, Encoder>
     /// <summary>
     /// 1 待机 2 换电
     /// </summary>
-    public byte StationStatus { get; set; }
+    public byte StationStatus { get; set; } = 1;
 
     /// <summary>
     /// 度电数据车载设备连接上换电站的 Wifi 网络时，主动上送度电数据报文（命令代码： 0x01），发送周期 60s，服务器回复相应的报文(命令代码：0x02)
@@ -37,7 +37,7 @@ public class CarServer : TcpServer<IBaseHandler, Decoder, Encoder>
     public CarServer() : base()
     {
         this.ChannelInActiveAction = Clean;
-        this.LogLevel = DotNetty.Handlers.Logging.LogLevel.TRACE;
+        this.LogLevel = DotNetty.Handlers.Logging.LogLevel.INFO;
     }
 
     /// <summary>
