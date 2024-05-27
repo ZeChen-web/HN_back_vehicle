@@ -37,6 +37,7 @@ public class CarServer : TcpServer<IBaseHandler, Decoder, Encoder>
     public CarServer() : base()
     {
         this.ChannelInActiveAction = Clean;
+        this.LogLevel = DotNetty.Handlers.Logging.LogLevel.TRACE;
     }
 
     /// <summary>
