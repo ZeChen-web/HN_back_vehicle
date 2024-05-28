@@ -15,7 +15,7 @@ builder.Host.ConfigureContainer<ContainerBuilder>(cb =>
 {
     cb.Register(c =>
     {
-        var db = new SqlSugarClient(new ConnectionConfig
+        var db = new SqlSugarScope(new ConnectionConfig
         {
             ConfigId = AppSettingsConstVars.ConfigId,
             ConnectionString = AppSettingsConstVars.DbSqlConnection, // �������ݿ������ַ���
