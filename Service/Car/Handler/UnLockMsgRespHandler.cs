@@ -21,7 +21,6 @@ public class UnLockMsgRespHandler : SimpleChannelInboundHandler<UnLockMsgResp>, 
     protected override void ChannelRead0(IChannelHandlerContext ctx, UnLockMsgResp msg)
     {
         CarServerMgr.CarServer.Connected = true;
-        CarServerMgr.CarServer.UnLockMsgResp = msg;
+        CarServerMgr.CarServer.UnLockMsgPair.SetResp(msg);
     }
-
 }

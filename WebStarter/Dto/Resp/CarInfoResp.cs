@@ -13,7 +13,7 @@ public class CarInfoResp
     public bool Connected { get; set; }
 
     /// <summary>
-    /// 车牌号
+    /// vin码
     /// </summary>
     public string? CarNo { get; set; }
 

@@ -21,6 +21,6 @@ public class SetParamMsgRespHandler : SimpleChannelInboundHandler<SetParamMsgRes
     protected override void ChannelRead0(IChannelHandlerContext ctx, SetParamMsgResp msg)
     {
         CarServerMgr.CarServer.Connected = true;
-        CarServerMgr.CarServer.SetParamMsgResp = msg;
+        CarServerMgr.CarServer.SetParamMsgPair.SetResp(msg);
     }
 }

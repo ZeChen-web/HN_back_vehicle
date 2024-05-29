@@ -21,6 +21,6 @@ public class LockMsgRespHandler : SimpleChannelInboundHandler<LockMsgResp>, IBas
     protected override void ChannelRead0(IChannelHandlerContext ctx, LockMsgResp msg)
     {
         CarServerMgr.CarServer.Connected = true;
-        CarServerMgr.CarServer.LockMsgResp = msg;
+        CarServerMgr.CarServer.LockMsgPair.SetResp(msg);
     }
 }

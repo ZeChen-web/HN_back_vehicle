@@ -21,6 +21,6 @@ public class SettleConfirmMsgRespHandler : SimpleChannelInboundHandler<SettleCon
     protected override void ChannelRead0(IChannelHandlerContext ctx, SettleConfirmMsgResp msg)
     {
         CarServerMgr.CarServer.Connected = true;
-        CarServerMgr.CarServer.SettleConfirmMsgResp = msg;
+        CarServerMgr.CarServer.SettleConfirmMsgPair.SetResp(msg);
     }
 }
