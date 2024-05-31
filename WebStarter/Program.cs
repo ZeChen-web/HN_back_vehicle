@@ -4,11 +4,13 @@ using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Configuration;
 using HybirdFrameworkCore.Entity;
 using HybirdFrameworkCore.Redis;
+using log4net;
 using Service.Car.Server;
 using SqlSugar;
 using SqlSugar.IOC;
 
 var builder = WebApplication.CreateBuilder(args);
+var log = LogManager.GetLogger(typeof(Program));
 
 builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
 builder.Host.ConfigureContainer<ContainerBuilder>(cb =>
@@ -60,15 +62,11 @@ builder.Services.AddControllers().AddJsonOptions(configure =>
     configure.JsonSerializerOptions.Converters.Add(new DatetimeJsonConverter());
 });
 //redis
-var section = builder.Configuration.GetSection("Redis");
-//连接字符串
-var redisConnectionString = section.GetSection("Connection").Value;
-//实例名称
-var instanceName = section.GetSection("InstanceName").Value;
-//默认数据库 
-var _defaultDB = int.Parse(section.GetSection("DefaultDB").Value ?? "0");
+var redisConnectionString = AppSettingsHelper.GetContent("Redis", "Connection");
+var instanceName = AppSettingsHelper.GetContent("Redis", "InstanceName");//默认数据库 
+var defaultDb = int.Parse(AppSettingsHelper.GetContent("Redis", "DefaultDB") ?? "0");
 if (redisConnectionString != null && instanceName != null)
-    builder.Services.AddSingleton(new RedisHelper(redisConnectionString, instanceName, _defaultDB));
+    builder.Services.AddSingleton(new RedisHelper(redisConnectionString, instanceName, defaultDb));
 
 
 builder.Services.AddControllers();
@@ -80,12 +78,10 @@ var app = builder.Build();
 
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-    app.UseStaticFiles();
-}
+// Configure the HTTP request pipeline.
+app.UseSwagger();
+app.UseSwaggerUI();
+app.UseStaticFiles();
 
 app.UseAuthorization();
 app.UseCors("myCors");
@@ -94,6 +90,7 @@ app.MapControllers();
 var list = AppSettingsHelper.GetContent("Kestrel", "Endpoints", "http", "Url");
 foreach (var s in list.Split(";"))
 {
+    log.Info($"use url={s}");
     app.Urls.Add(s);
 }
 
