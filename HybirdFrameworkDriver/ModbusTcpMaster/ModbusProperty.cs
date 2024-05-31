@@ -1,12 +1,16 @@
 ﻿namespace HybirdFrameworkDriver.ModbusTcpMaster;
 
+/// <summary>
+/// 
+/// </summary>
+/// <typeparam name="T"></typeparam>
 public class ModbusProperty<T> : IModbusProperty
 {
     /// <summary>
     /// </summary>
     /// <param name="registerNo">寄存器编号</param>
     /// <param name="start">根据类型：Register为第几个寄存器</param>
-    /// <param name="length">根据类型：Register 为 几个寄存器</param>
+    /// <param name="length">根据类型：Register 为 几个寄存器(2byte)</param>
     /// <param name="type">Register/Bit</param>
     /// <param name="scale">精度</param>
     /// <param name="round">保留几位小数</param>

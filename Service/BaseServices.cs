@@ -289,7 +289,7 @@ public class BaseServices<T> where T : class, new()
     /// </summary>
     /// <param name="entity">实体数据</param>
     /// <returns></returns>
-    public int Insert(T entity)
+    public T Insert(T entity)
     {
         return BaseDal.Insert(entity);
     }
@@ -299,7 +299,7 @@ public class BaseServices<T> where T : class, new()
     /// </summary>
     /// <param name="entity">实体数据</param>
     /// <returns></returns>
-    public async Task<int> InsertAsync(T entity)
+    public async Task<T> InsertAsync(T entity)
     {
         return await BaseDal.InsertAsync(entity);
     }
@@ -310,7 +310,7 @@ public class BaseServices<T> where T : class, new()
     /// <param name="entity">实体数据</param>
     /// <param name="insertColumns">插入的列</param>
     /// <returns></returns>
-    public int Insert(T entity, Expression<Func<T, object>> insertColumns = null)
+    public T Insert(T entity, Expression<Func<T, object>> insertColumns = null)
     {
         return BaseDal.Insert(entity, insertColumns);
     }
@@ -321,7 +321,7 @@ public class BaseServices<T> where T : class, new()
     /// <param name="entity">实体数据</param>
     /// <param name="insertColumns">插入的列</param>
     /// <returns></returns>
-    public async Task<int> InsertAsync(T entity, Expression<Func<T, object>> insertColumns = null)
+    public async Task<T> InsertAsync(T entity, Expression<Func<T, object>> insertColumns = null)
     {
         return await BaseDal.InsertAsync(entity, insertColumns);
     }
@@ -353,7 +353,7 @@ public class BaseServices<T> where T : class, new()
     /// </summary>
     /// <param name="entity">实体类</param>
     /// <returns></returns>
-    public int Insert(List<T> entity)
+    public bool Insert(List<T> entity)
     {
         return BaseDal.Insert(entity);
     }
@@ -363,7 +363,7 @@ public class BaseServices<T> where T : class, new()
     /// </summary>
     /// <param name="entity">实体类</param>
     /// <returns></returns>
-    public async Task<int> InsertAsync(List<T> entity)
+    public async Task<bool> InsertAsync(List<T> entity)
     {
         return await BaseDal.InsertAsync(entity);
     }

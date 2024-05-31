@@ -20,8 +20,8 @@ public class SysBatteryReplaceLogServices : BaseServices<sysBatteryReplaceLog>
         var result = false;
         if (_sysBatteryReplaceLog != null)
         {
-            var resuklt = _dal.Insert(_sysBatteryReplaceLog);
-            if (resuklt > 0) result = true;
+            _dal.Insert(_sysBatteryReplaceLog);
+            result = true;
         }
 
         return result;

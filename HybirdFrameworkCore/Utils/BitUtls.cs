@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using HybirdFrameworkCore.Const;
 
 namespace HybirdFrameworkCore.Utils;
 
@@ -129,6 +130,65 @@ public static class BitUtls
     #endregion
 
     #region Func
+    
+    
+    /// <summary>
+    /// 按字节序反序
+    /// </summary>
+    /// <param name="bytes"></param>
+    /// <returns></returns>
+    public static byte[] ReverseByteSeq(byte[] bytes)
+    {
+        byte[] result = new byte [bytes.Length];
+        for (int i = 0, count = bytes.Length - 1; i < count; i += 2)
+        {
+            result[i] = bytes[i + 1];
+            result[i + 1] = bytes[i];
+        }
+
+        return result;
+    }
+    
+    /// <summary>
+    /// 按字序反序
+    /// </summary>
+    /// <param name="bytes"></param>
+    /// <returns></returns>
+    public static byte[] ReverseWordSeq(byte[] bytes)
+    {
+        byte[] result = new byte [bytes.Length];
+        for (int i = 0, count = bytes.Length - 3; i < count; i += 4)
+        {
+            result[i] = bytes[i + 2];
+            result[i + 1] = bytes[i+3];
+            result[i + 2] = bytes[i];
+            result[i + 3] = bytes[i+1];
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="bytes"></param>
+    /// <param name="byteSeq"></param>
+    /// <param name="wordSeq"></param>
+    /// <returns></returns>
+    public static byte[] ProcessEnding(byte[] bytes, EndingConst.ByteSeq byteSeq, EndingConst.WordSeq wordSeq)
+    {
+        if (byteSeq == EndingConst.ByteSeq.BA)
+        {
+            bytes = ReverseByteSeq(bytes);
+        }
+
+        if (wordSeq == EndingConst.WordSeq.DC)
+        {
+            bytes = ReverseWordSeq(bytes);
+        }
+
+        return bytes;
+    }
 
     public static string Bytes2BinaryString(byte[] bytes)
     {

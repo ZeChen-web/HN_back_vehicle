@@ -8,6 +8,7 @@
         /// <summary>
         /// 状态码
         /// </summary>
+  
         public int Status { get; set; } = 200;
         /// <summary>
         /// 操作是否成功
@@ -53,7 +54,7 @@
         /// </summary>
         /// <param name="msg">消息</param>
         /// <returns></returns>
-        public static Result<T> Fail(string msg = "失败")
+        public static Result<T> Fail(string? msg = "失败")
         {
             return Message(false, msg, default);
         }

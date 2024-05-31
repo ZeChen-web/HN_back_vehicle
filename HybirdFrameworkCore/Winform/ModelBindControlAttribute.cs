@@ -1,7 +1,7 @@
 ﻿namespace HybirdFrameworkCore.Winform;
 
 [AttributeUsage(AttributeTargets.Property)]
-public class ModelBindControlAttribute : Attribute
+public class ModelBindControlAttribute : System.Attribute
 {
     private readonly string ModelName;
 
@@ -17,7 +17,7 @@ public class ModelBindControlAttribute : Attribute
 }
 
 [AttributeUsage(AttributeTargets.Property)]
-public class NoEditAttribute : Attribute
+public class NoEditAttribute : System.Attribute
 {
     private readonly string ModelName;
 

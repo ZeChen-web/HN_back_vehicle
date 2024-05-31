@@ -4,7 +4,11 @@ public class ScopeAttribute : System.Attribute
 {
     public readonly string Scope;
 
-    public ScopeAttribute(string scope)
+    /// <summary>
+    /// 向容器注入bean，默认单例模式
+    /// </summary>
+    /// <param name="scope"></param>
+    public ScopeAttribute(string scope = "SingleInstance")
     {
         Scope = scope;
     }

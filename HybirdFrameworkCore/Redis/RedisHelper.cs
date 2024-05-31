@@ -83,18 +83,31 @@ public class RedisHelper : IDisposable
     /// </summary>
     /// <param name="key">键</param>
     /// <returns>对应的值，如果键不存在则返回null</returns>
-    public string GetStrValue(string key)
+    public string? GetStrValue(string key)
     {
         var db = GetConnect().GetDatabase(_defaultDB);
         return db.StringGet(key);
     }
 
     /// <summary>
+    /// 先进先出队列
+    /// </summary>
+    /// <param name="topic"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public void PublishAsync(string topic, string value)
+    {
+        ISubscriber sub = GetConnect().GetSubscriber();
+        sub.PublishAsync(topic, value);
+    }
+
+
+    /// <summary>
     ///     获取Redis中的值（异步版本）
     /// </summary>
     /// <param name="key">键</param>
     /// <returns>一个表示异步操作的任务，任务的结果是对应的值，如果键不存在则返回null</returns>
-    public async Task<string> GetAsync(string key)
+    public async Task<string?> GetAsync(string key)
     {
         var db = GetConnect().GetDatabase(_defaultDB);
         return await db.StringGetAsync(key);
@@ -105,11 +118,12 @@ public class RedisHelper : IDisposable
     /// </summary>
     /// <param name="key">键</param>
     /// <param name="value">值</param>
+    /// <param name="expiry">值</param>
     /// <returns>操作是否成功</returns>
-    public bool SetKeyValueStr(string key, string value)
+    public bool SetKeyValueStr(string key, string value, TimeSpan? expiry = default(TimeSpan?))
     {
         var db = GetConnect().GetDatabase(_defaultDB);
-        return db.StringSet(key, value);
+        return db.StringSet(key, value, expiry);
     }
 
     /// <summary>
@@ -123,4 +137,40 @@ public class RedisHelper : IDisposable
         var db = GetConnect().GetDatabase(_defaultDB);
         return await db.StringSetAsync(key, value);
     }
+
+
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="key"></param>
+    /// <returns></returns>
+    public List<string> GetStrListValue(string key)
+    {
+        var db = GetConnect().GetDatabase(_defaultDB);
+        RedisValue[] redisValues = db.ListRange(key);
+        // 将RedisValue数组转换为string的List  
+        return redisValues.Select(value => (string)value).ToList();
+    }
+    /// <summary>
+    /// 设置一个 Redis LIST  
+    /// </summary>
+    /// <param name="key"></param>
+    /// <param name="values"></param>
+    public void SetListInRedis(string key, List<string> values)
+    {
+        var db = GetConnect().GetDatabase(_defaultDB);
+        // 清空已存在的key（如果需要的话）  
+        db.KeyDelete(key); // 注意：这将会删除key及其关联的所有数据  
+        // 将List<string>中的每个元素推送到Redis LIST的右边  
+        values.ForEach(value => db.ListRightPush(key, value));
+    }
+
+
+    public bool Remove(string key)
+    {
+        var db = GetConnect().GetDatabase(_defaultDB);
+        return db.KeyDelete(key);
+    }
+
 }

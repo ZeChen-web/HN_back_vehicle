@@ -1,6 +1,6 @@
 ﻿using HslCommunication;
-using HslCommunication.Core;
 using HslCommunication.ModBus;
+using HybirdFrameworkCore.Const;
 using HybirdFrameworkCore.Utils;
 using log4net;
 
@@ -18,7 +18,15 @@ public class ModbusTcpMaster
 
     public int Port { get; set; } = 502;
 
-    public static DataFormat DataFormat { get; set; } = DataFormat.ABCD;
+    /// <summary>
+    /// 字节序
+    /// </summary>
+    public EndingConst.ByteSeq ByteSeq { get; set; } = EndingConst.ByteSeq.AB;
+
+    /// <summary>
+    /// 字序
+    /// </summary>
+    public EndingConst.WordSeq WordSeq { get; set; } = EndingConst.WordSeq.CD;
 
     public int Duration { get; set; } = 1000;
     public bool Connected { get; set; }
@@ -48,7 +56,6 @@ public class ModbusTcpMaster
             if (ModbusTcpNet == null)
             {
                 ModbusTcpNet = new ModbusTcpNet(Ip, Port);
-                ModbusTcpNet.DataFormat = DataFormat;
                 var result = ModbusTcpNet.ConnectServer();
                 connectId = ModbusTcpNet.ConnectionId;
                 if (result.IsSuccess)
@@ -112,6 +119,11 @@ public class ModbusTcpMaster
                 }
 
         GetLog().Info("stop listen");
+    }
+
+    public void Reset()
+    {
+        ReadAction(this);
     }
 
     public byte[]? ReadRegister(int registerNo, int start, int length)
@@ -184,6 +196,23 @@ public class ModbusTcpMaster
         return ModbusTcpNet.ReadDiscrete(address, length);
     }
 
+    /// <summary>
+    /// 将数据写入到Modbus的寄存器上去，需要指定起始地址和数据内容，如果富文本地址不指定，默认使用的功能码是 0x10<br />
+    /// To write data to Modbus registers, you need to specify the start address and data content. If the rich text address is not specified, the default function code is 0x10
+    /// </summary>
+    /// <param name="address">起始地址，比如"100"，"x=4;100"，"s=1;100","s=1;x=4;100"</param>
+    /// <param name="value">写入的数据，长度根据data的长度来指示</param>
+    /// <returns>返回写入结果</returns>
+    /// <remarks>富地址格式，支持携带站号信息，功能码信息，具体参照类的示例代码</remarks>
+    /// <example>
+    /// 此处演示批量写入的示例
+    /// <code lang="cs" source="HslCommunication_Net45.Test\Documentation\Samples\Modbus\Modbus.cs" region="WriteExample1" title="Write示例" />
+    /// </example>
+    public OperateResult Write(string address, byte[] value)
+    {
+        return ModbusTcpNet.Write(address, value);
+    }
+
 
     public bool WriteValue<T>(ModbusProperty<T> property)
     {
@@ -213,14 +242,13 @@ public class ModbusTcpMaster
                         OperateResult<byte[]> readResultRegister = ModbusTcpNet.Read("x=3;" + registerNo, 1);
                         if (readResultRegister.IsSuccess)
                         {
-                            switch (DataFormat)
+                            if (ByteSeq == EndingConst.ByteSeq.AB)
                             {
-                                case DataFormat.ABCD:
                                     readResultRegister.Content[1] = setValue[0];
-                                    break;
-                                case DataFormat.BADC:
+                            }
+                            else
+                            {
                                     readResultRegister.Content[0] = setValue[0];
-                                    break;
                             }
 
                             operateResult = ModbusTcpNet.Write("x=16;" + registerNo, readResultRegister.Content);
@@ -230,22 +258,7 @@ public class ModbusTcpMaster
                     //其他类型 String 占用几个寄存器 直接补0
                     else
                     {
-                        var preWriteCont = new byte[length * 2];
-
-                        switch (DataFormat)
-                        {
-                            case DataFormat.ABCD:
-                                for (var i = 0; i < setValue.Length; i++)
-                                    if (i % 2 == 0)
-                                        preWriteCont[i + 1] = setValue[i];
-                                    else
-                                        preWriteCont[i - 1] = setValue[i];
-
-                                break;
-                            case DataFormat.BADC:
-                                Array.Copy(setValue, preWriteCont, setValue.Length);
-                                break;
-                        }
+                        var preWriteCont = BitUtls.ProcessEnding(setValue, ByteSeq, WordSeq);
 
                         operateResult = ModbusTcpNet.Write("x=16;" + registerNo, preWriteCont);
                         result = operateResult.IsSuccess;
@@ -253,23 +266,7 @@ public class ModbusTcpMaster
                 }
                 else if (setValue.Length == length * 2)
                 {
-                    var preWriteCont = new byte[setValue.Length];
-
-                    switch (DataFormat)
-                    {
-                        case DataFormat.ABCD:
-                            for (var i = 0; i < setValue.Length; i++)
-                                if (i % 2 == 0)
-                                    preWriteCont[i + 1] = setValue[i];
-                                else
-                                    preWriteCont[i - 1] = setValue[i];
-
-                            break;
-                        case DataFormat.BADC:
-                            //Array.Copy(setValue, preWriteCont, setValue.Length);
-                            break;
-                    }
-
+                    var preWriteCont = BitUtls.ProcessEnding(setValue, ByteSeq, WordSeq);
                     operateResult = ModbusTcpNet.Write("x=16;" + registerNo, preWriteCont);
                     result = operateResult.IsSuccess;
                 }

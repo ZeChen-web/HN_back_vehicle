@@ -1,12 +1,16 @@
-﻿using HslCommunication.Core;
+﻿using HybirdFrameworkCore.Const;
 using HybirdFrameworkCore.Utils;
 using log4net;
 
 namespace HybirdFrameworkDriver.ModbusTcpMaster;
 
+/// <summary>
+/// 
+/// </summary>
 public static class ModbusDecoder
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(ModbusDecoder));
+
 
     public static T Decode<T>(byte[] bytes) where T : class, new()
     {
@@ -14,7 +18,7 @@ public static class ModbusDecoder
         return Decode<T>(bytes, t);
     }
 
-    public static T Decode<T>(byte[] bytes, T t) where T : class, new()
+    public static T Decode<T>(byte[] bytes, T t, EndingConst.ByteSeq byteSeq = EndingConst.ByteSeq.AB, EndingConst.WordSeq wordSeq = EndingConst.WordSeq.CD) where T : class, new()
     {
         var fields = t.GetType().GetProperties()
             .Where(it => it.PropertyType.GetGenericTypeDefinition() == typeof(ModbusProperty<>))
@@ -29,19 +33,15 @@ public static class ModbusDecoder
             }
 
         var decodeUseBytes = new byte[bytes.Length];
-        switch (ModbusTcpMaster.DataFormat)
-        {
-            case DataFormat.ABCD:
-                for (var i = 0; i < bytes.Length; i++)
-                    if (i % 2 == 0)
-                        decodeUseBytes[i + 1] = bytes[i];
-                    else
-                        decodeUseBytes[i - 1] = bytes[i];
 
-                break;
-            case DataFormat.BADC:
-                decodeUseBytes = bytes;
-                break;
+        if (byteSeq == EndingConst.ByteSeq.AB)
+        {
+            decodeUseBytes = BitUtls.ReverseByteSeq(bytes);
+        }
+        
+        if (wordSeq == EndingConst.WordSeq.CD)
+        {
+            decodeUseBytes = BitUtls.ReverseWordSeq(decodeUseBytes);
         }
 
         foreach (var field in fields)
@@ -112,7 +112,8 @@ public static class ModbusDecoder
         return t;
     }
 
-    private static void SetPropertyValue<T>(int startRegisterNo, ModbusProperty<T> field, byte[] bytes, bool unSign = true)
+    private static void SetPropertyValue<T>(int startRegisterNo, ModbusProperty<T> field, byte[] bytes,
+        bool unSign = true)
     {
         var registerNo = field.RegisterNo;
         var start = field.Start;

@@ -50,17 +50,14 @@ public class AutofacModuleRegister : Module
             {
                 if (ScopeConst.InstancePerLifetimeScope == scope.Scope)
                 {
-                    Log.Debug($"register InstancePerLifetimeScope {type}");
                     instancePerLifetimeScopeList.Add(type);
                 }
                 else if (ScopeConst.InstancePerDependency == scope.Scope)
                 {
-                    Log.Debug($"register InstancePerDependency {type}");
                     instancePerDependencyList.Add(type);
                 }
                 else
                 {
-                    Log.Debug($"register SingleInstance {type}");
                     defaultList.Add(type);
                 }
             }
