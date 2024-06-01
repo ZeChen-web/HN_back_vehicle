@@ -55,7 +55,7 @@ public class CarController : ControllerBase
         CarServerMgr.CarServer.LockMsgPair.Req = lockMsg;
         SessionMgr.Broadcast(lockMsg);
 
-        return CarServerMgr.CarServer.LockMsgPair.GetResp(TimeSpan.FromMinutes(1))?.Result == 0;
+        return CarServerMgr.CarServer.LockMsgPair.GetResp(TimeSpan.FromSeconds(5))?.Result == 0;
     }
 
     /// <summary>
@@ -80,7 +80,7 @@ public class CarController : ControllerBase
         CarServerMgr.CarServer.UnLockMsgPair.Req = unLockMsg;
         SessionMgr.Broadcast(unLockMsg);
 
-        return CarServerMgr.CarServer.UnLockMsgPair.GetResp(TimeSpan.FromMinutes(1))?.Result == 0;
+        return CarServerMgr.CarServer.UnLockMsgPair.GetResp(TimeSpan.FromSeconds(5))?.Result == 0;
     }
 
     /// <summary>
@@ -101,7 +101,7 @@ public class CarController : ControllerBase
         CarServerMgr.CarServer.SettleConfirmMsgPair.Req = settleConfirmMsg;
         SessionMgr.Broadcast(settleConfirmMsg);
 
-        return CarServerMgr.CarServer.SettleConfirmMsgPair.GetResp(TimeSpan.FromMinutes(1))?.Result == 0;
+        return CarServerMgr.CarServer.SettleConfirmMsgPair.GetResp(TimeSpan.FromSeconds(5))?.Result == 0;
     }
 
     /// <summary>
@@ -136,7 +136,7 @@ public class CarController : ControllerBase
         CarServerMgr.CarServer.SetParamMsgPair.Req = setParamMsg;
         SessionMgr.Broadcast(setParamMsg);
 
-        return CarServerMgr.CarServer.SetParamMsgPair.GetResp(TimeSpan.FromMinutes(1))?.Result ==0;
+        return CarServerMgr.CarServer.SetParamMsgPair.GetResp(TimeSpan.FromSeconds(5))?.Result ==0;
     }
    
     /// <summary>
