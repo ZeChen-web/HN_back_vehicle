@@ -15,8 +15,13 @@ namespace Rfid
             {
                 LogLevel = LogLevel.TRACE
             };
-            rfidServer.Start();
-            Console.In.ReadLine();
+            rfidServer.Start(5037);
+            string? readLine = Console.In.ReadLine();
+            while (true)
+            {
+                 readLine= Console.In.ReadLine();
+            }
+
         }
     }
 }
