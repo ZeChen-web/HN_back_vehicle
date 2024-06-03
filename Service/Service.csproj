@@ -24,4 +24,10 @@
         <ProjectReference Include="..\Repository\Repository.csproj"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <Reference Include="SRGReaderAPI">
+        <HintPath>bin\Debug\net6.0\SRGReaderAPI.dll</HintPath>
+      </Reference>
+    </ItemGroup>
+
 </Project>

@@ -30,14 +30,14 @@ public class TcpServer<TH, TD, TE> : IDisposable where TH : IChannelHandler
     private static ServerBootstrap? bootstrap;
 
     private int _port = 9000;
-    
+
     public LogLevel? LogLevel { get; set; }
-    
+
     public Action? ChannelInActiveAction { get; set; }
 
     public void InitBootstrap()
     {
-        
+
         if (LogLevel != null)
         {
             InternalLoggerFactory.DefaultFactory.AddProvider(new Log4NetProvider());
@@ -75,7 +75,8 @@ public class TcpServer<TH, TD, TE> : IDisposable where TH : IChannelHandler
     public void Dispose()
     {
         Log.Info(this + " Dispose");
-        bossGroup?.ShutdownGracefullyAsync();
+        bossGroup?.ShutdownGracefullyAsync().Wait();
+        workerGroup?.ShutdownGracefullyAsync().Wait();
     }
 
     private void ResolveEncode(IChannelPipeline pipeline)
