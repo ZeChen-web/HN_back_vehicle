@@ -3,6 +3,10 @@
 public class SetParam
 {
     /// <summary>
+    /// 车vin
+    /// </summary>
+    public string CarNo { get; set; }
+    /// <summary>
     /// 车辆累计放电量
     /// </summary>
     public double AccDischargeCount { get; set; }

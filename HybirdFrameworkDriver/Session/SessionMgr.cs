@@ -1,5 +1,4 @@
 ﻿using System.Collections.Concurrent;
-using DotNetty.Buffers;
 using DotNetty.Transport.Channels;
 using log4net;
 
@@ -22,8 +21,8 @@ public class SessionMgr
             IoSession? value;
             Dictionary.TryGetValue(key, out value);
 
-        return value;
-    }
+            return value;
+        }
 
         return null;
     }
