@@ -8,12 +8,14 @@
         /// <summary>
         /// 状态码
         /// </summary>
-  
+
         public int Status { get; set; } = 200;
+
         /// <summary>
         /// 操作是否成功
         /// </summary>
         public bool IsSuccess { get; set; } = false;
+
         /// <summary>
         /// 返回信息
         /// </summary>
@@ -29,12 +31,11 @@
         /// </summary>
         /// <param name="msg">消息</param>
         /// <returns></returns>
-        public static Result<T> Success(string msg = "成功")
+        public static Result<T> Success(T t = default)
         {
-            return Message(true, msg, default);
+            return Message(true, "成功", t);
         }
-     
-       
+
 
         /// <summary>
         /// 返回成功
@@ -46,9 +47,8 @@
         {
             return Message(true, msg, data);
         }
-        
-   
-        
+
+
         /// <summary>
         /// 返回失败
         /// </summary>
@@ -58,8 +58,8 @@
         {
             return Message(false, msg, default);
         }
-  
-        
+
+
         /// <summary>
         /// 返回失败
         /// </summary>
@@ -70,7 +70,7 @@
         {
             return Message(false, msg, data);
         }
-        
+
         /// <summary>
         /// 返回消息
         /// </summary>
@@ -82,7 +82,7 @@
         {
             return new Result<T>() { Msg = msg, Data = data, IsSuccess = success };
         }
-        
+
         /// <summary>
         /// 返回消息
         /// </summary>
@@ -90,15 +90,9 @@
         /// <param name="msg">消息</param>
         /// <param name="data">数据</param>
         /// <returns></returns>
-        public static Result<T> Message(bool success,  T data)
+        public static Result<T> Message(bool success, T data)
         {
-            return new Result<T>() { Msg="查询成功", Data = data, IsSuccess = success };
+            return new Result<T>() { Msg = "查询成功", Data = data, IsSuccess = success };
         }
-        
-     
-        
     }
-
-   
-
 }

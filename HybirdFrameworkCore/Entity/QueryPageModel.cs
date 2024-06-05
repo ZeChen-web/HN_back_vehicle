@@ -5,7 +5,8 @@ public class QueryPageModel
     /// <summary>
     ///页码
     /// </summary>
-    public int Page { get; set; } = 1;
+    public int PageNum { get; set; } = 1;
+
     /// <summary>
     /// 页数
     /// </summary>

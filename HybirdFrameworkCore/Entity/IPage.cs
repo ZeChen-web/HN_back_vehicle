@@ -13,7 +13,7 @@ public class IPage<T>
     public IPage(int total, QueryPageModel page, List<T>? rows)
     {
         Total = total;
-        PageNum = page.Page;
+        PageNum = page.PageNum;
         PageSize = page.PageSize;
         Rows = rows;
     }
