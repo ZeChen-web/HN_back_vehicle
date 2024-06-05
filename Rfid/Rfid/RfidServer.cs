@@ -21,7 +21,6 @@ public class RfidServer: IDisposable
     private static MultithreadEventLoopGroup? workerGroup;
     private static ServerBootstrap? bootstrap;
 
-    private int _port = 9000;
 
     public LogLevel? LogLevel { get; set; }
 
@@ -58,9 +57,10 @@ public class RfidServer: IDisposable
         {
             InitBootstrap();
         }
-
-        IChannel channel = bootstrap.BindAsync(_port).Result;
-        Log.Info($"server listen {_port}");
+        RfidMgr.Connect();
+        IChannel channel = bootstrap.BindAsync(port).Result;
+        Log.Info($"server listen {port}");
+       
     }
 
     public void Dispose()
