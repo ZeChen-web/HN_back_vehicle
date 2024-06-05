@@ -22,8 +22,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\HybirdFrameworkCore\HybirdFrameworkCore.csproj"/>
-        <ProjectReference Include="..\HybirdFrameworkDriver\HybirdFrameworkDriver.csproj"/>
         <ProjectReference Include="..\Repository\Repository.csproj"/>
         <ProjectReference Include="..\Service\Service.csproj"/>
     </ItemGroup>
@@ -32,6 +30,21 @@
         <Content Update="appsettings.prod.json">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Reference Include="HybirdFrameworkCore">
+        <HintPath>..\Common\lib\HybirdFrameworkCore.dll</HintPath>
+      </Reference>
+      <Reference Include="HybirdFrameworkDriver">
+        <HintPath>..\Common\lib\HybirdFrameworkDriver.dll</HintPath>
+      </Reference>
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="HybirdFrameworkCore.xml">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
     </ItemGroup>
 
 </Project>

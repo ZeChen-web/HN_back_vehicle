@@ -12,8 +12,13 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\HybirdFrameworkCore\HybirdFrameworkCore.csproj"/>
         <ProjectReference Include="..\Entity\Entity.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Reference Include="HybirdFrameworkCore">
+        <HintPath>..\Common\lib\HybirdFrameworkCore.dll</HintPath>
+      </Reference>
     </ItemGroup>
 
 </Project>

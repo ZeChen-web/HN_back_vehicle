@@ -15,8 +15,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\HybirdFrameworkCore\HybirdFrameworkCore.csproj"/>
-        <ProjectReference Include="..\HybirdFrameworkDriver\HybirdFrameworkDriver.csproj"/>
         <ProjectReference Include="..\Entity\Entity.csproj"/>
         <ProjectReference Include="..\Repository\Repository.csproj"/>
         <ProjectReference Include="..\Service\Service.csproj"/>
@@ -46,6 +44,15 @@
         <Compile Update="Form2.cs">
             <SubType>Form</SubType>
         </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Reference Include="HybirdFrameworkCore">
+        <HintPath>..\Common\lib\HybirdFrameworkCore.dll</HintPath>
+      </Reference>
+      <Reference Include="HybirdFrameworkDriver">
+        <HintPath>..\Common\lib\HybirdFrameworkDriver.dll</HintPath>
+      </Reference>
     </ItemGroup>
 
 </Project>

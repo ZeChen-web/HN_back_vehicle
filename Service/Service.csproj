@@ -7,6 +7,9 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="Autofac" Version="7.1.0" />
+        <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="8.0.0" />
+        <PackageReference Include="AutoMapper" Version="13.0.1" />
         <PackageReference Include="DotNetty.Buffers" Version="0.7.5"/>
         <PackageReference Include="DotNetty.Codecs" Version="0.7.5"/>
         <PackageReference Include="DotNetty.Codecs.Mqtt" Version="0.7.5"/>
@@ -14,17 +17,24 @@
         <PackageReference Include="DotNetty.Handlers" Version="0.7.5"/>
         <PackageReference Include="DotNetty.Transport" Version="0.7.5"/>
         <PackageReference Include="log4net" Version="2.0.15"/>
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="7.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="7.0.0" />
         <PackageReference Include="SqlSugarCore" Version="5.1.4.115"/>
+        <PackageReference Include="StackExchange.Redis" Version="2.7.33" />
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\HybirdFrameworkCore\HybirdFrameworkCore.csproj"/>
-        <ProjectReference Include="..\HybirdFrameworkDriver\HybirdFrameworkDriver.csproj"/>
         <ProjectReference Include="..\Entity\Entity.csproj"/>
         <ProjectReference Include="..\Repository\Repository.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
+      <Reference Include="HybirdFrameworkCore">
+        <HintPath>..\Common\lib\HybirdFrameworkCore.dll</HintPath>
+      </Reference>
+      <Reference Include="HybirdFrameworkDriver">
+        <HintPath>..\Common\lib\HybirdFrameworkDriver.dll</HintPath>
+      </Reference>
       <Reference Include="SRGReaderAPI">
         <HintPath>bin\Debug\net6.0\SRGReaderAPI.dll</HintPath>
       </Reference>
