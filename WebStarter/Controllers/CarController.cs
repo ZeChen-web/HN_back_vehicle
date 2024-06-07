@@ -26,7 +26,7 @@ public class CarController : ControllerBase{
     [HttpGet("/getCarInfo/{carNo}")]
     public CarInfoResp? GetCarInfo(string carNo)
     {
-        IoSession? ioSession = SessionMgr.GetSession(carNo);
+        IoSession? ioSession = CarServerMgr.CarServer?.SessionMgr.GetSession(carNo);
         CarInfoResp carInfoResp = new CarInfoResp()
         {
             Connected = CarServerMgr.CarServer != null && ioSession != null,
@@ -61,7 +61,7 @@ public class CarController : ControllerBase{
     public List<CarInfoResp> GetCarInfoList()
     {
         List<CarInfoResp> result = new List<CarInfoResp>();
-        List<IoSession> sessionList = SessionMgr.GetSessionList();
+        List<IoSession> sessionList = CarServerMgr.CarServer?.SessionMgr.GetSessionList();
         foreach (var ioSession in sessionList)
         {
 
@@ -99,7 +99,7 @@ public class CarController : ControllerBase{
     {
         Log.Info($"Lock {carNo}");
 
-        IoSession? ioSession = SessionMgr.GetSession(carNo);
+        IoSession? ioSession = CarServerMgr.CarServer?.SessionMgr.GetSession(carNo);
         if (CarServerMgr.CarServer == null || ioSession?.Channel == null)
         {
             Log.Info("ioSession is null return false");
@@ -111,7 +111,7 @@ public class CarController : ControllerBase{
             CarNo = carNo
         };
         CarServerMgr.CarServer.LockMsgPair.Req = lockMsg;
-        ioSession.Channel.WriteAndFlushAsync(lockMsg);
+        ioSession.Send(lockMsg);
 
         return CarServerMgr.CarServer.LockMsgPair.GetResp(TimeSpan.FromSeconds(5))?.Result == 0;
     }
@@ -125,7 +125,7 @@ public class CarController : ControllerBase{
     public bool UnLock(string carNo)
     {
         Log.Info($"UnLock {carNo} ");
-        IoSession? ioSession = SessionMgr.GetSession(carNo);
+        IoSession? ioSession = CarServerMgr.CarServer?.SessionMgr.GetSession(carNo);
         if (CarServerMgr.CarServer == null || ioSession?.Channel == null)
         {
             Log.Info("ioSession is null return false");
@@ -138,7 +138,7 @@ public class CarController : ControllerBase{
         };
 
         CarServerMgr.CarServer.UnLockMsgPair.Req = unLockMsg;
-        ioSession.Channel.WriteAndFlushAsync(unLockMsg);
+        ioSession.Send(unLockMsg);
 
         return CarServerMgr.CarServer.UnLockMsgPair.GetResp(TimeSpan.FromSeconds(5))?.Result == 0;
     }
@@ -152,7 +152,7 @@ public class CarController : ControllerBase{
     public bool SettleConfirm(string carNo)
     {
         Log.Info($"SettleConfirm {carNo}");
-        IoSession? ioSession = SessionMgr.GetSession(carNo);
+        IoSession? ioSession = CarServerMgr.CarServer?.SessionMgr.GetSession(carNo);
         if (CarServerMgr.CarServer == null || ioSession?.Channel == null)
         {
             Log.Info("ioSession is null return false");
@@ -161,7 +161,7 @@ public class CarController : ControllerBase{
 
         var settleConfirmMsg = new SettleConfirmMsg() { CarNo = carNo };
         CarServerMgr.CarServer.SettleConfirmMsgPair.Req = settleConfirmMsg;
-        ioSession.Channel.WriteAndFlushAsync(settleConfirmMsg);
+        ioSession.Send(settleConfirmMsg);
 
         return CarServerMgr.CarServer.SettleConfirmMsgPair.GetResp(TimeSpan.FromSeconds(5))?.Result == 0;
     }
@@ -174,7 +174,7 @@ public class CarController : ControllerBase{
     public bool SetParam(SetParam setParam)
     {
         Log.Info($"SetParam  {JsonConvert.SerializeObject(setParam)}");
-        IoSession? ioSession = SessionMgr.GetSession(setParam.CarNo);
+        IoSession? ioSession = CarServerMgr.CarServer?.SessionMgr.GetSession(setParam.CarNo);
         if (CarServerMgr.CarServer == null || ioSession?.Channel == null)
         {
             Log.Info("ioSession is null return false");
@@ -198,7 +198,7 @@ public class CarController : ControllerBase{
             ElectricityToBeSettled = setParam.ElectricityToBeSettled,
         };
         CarServerMgr.CarServer.SetParamMsgPair.Req = setParamMsg;
-        SessionMgr.Broadcast(setParamMsg);
+        ioSession.Send(setParamMsg);
 
         return CarServerMgr.CarServer.SetParamMsgPair.GetResp(TimeSpan.FromSeconds(5))?.Result ==0;
     }
@@ -216,7 +216,7 @@ public class CarController : ControllerBase{
             return true;
         }
 
-        IoSession? session = SessionMgr.GetSession(carNo);
+        IoSession? session = CarServerMgr.CarServer?.SessionMgr.GetSession(carNo);
         if (session == null)
         {
             CarServerMgr.CarServer.Clean();

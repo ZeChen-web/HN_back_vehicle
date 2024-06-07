@@ -27,15 +27,15 @@ public class HeartBeatMsgHandler : SimpleChannelInboundHandler<HeartBeatMsg>, IB
     {
 
         Log.Info($"receive HeartBeatMsg = {msg}");
-        IoSession? ioSession = SessionMgr.GetSession(ctx.Channel.Id.ToString());
+        IoSession? ioSession = CarServerMgr.CarServer?.SessionMgr.GetSession(ctx.Channel.Id.ToString());
         if (ioSession != null && ioSession.Key != msg.CarNo)
         {
-            SessionMgr.ChangeSessionKey(ioSession, msg.CarNo);
+            CarServerMgr.CarServer?.SessionMgr.ChangeSessionKey(ioSession, msg.CarNo);
         }
 
         if (ioSession == null)
         {
-            ioSession = SessionMgr.GetSession(msg.CarNo);
+            ioSession = CarServerMgr.CarServer?.SessionMgr.GetSession(msg.CarNo);
         }
 
         ioSession.BusinessMap.AddOrUpdate("HeartBeatMsg", msg, ((s, o) => msg));

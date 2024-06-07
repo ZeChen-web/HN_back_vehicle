@@ -1,7 +1,10 @@
-﻿using System.Windows;
+﻿using System;
+using System.IO;
+using System.Windows;
 using Autofac;
 using HybirdFrameworkCore.Autofac;
 using HybirdFrameworkCore.Configuration;
+using log4net.Config;
 using SqlSugar;
 using SqlSugar.IOC;
 
@@ -14,6 +17,7 @@ public partial class App : Application
 {
     public App()
     {
+        XmlConfigurator.ConfigureAndWatch(new FileInfo(AppDomain.CurrentDomain.BaseDirectory + @"\log4net.config"));
         var cb = new ContainerBuilder();
         cb.Register(c =>
         {

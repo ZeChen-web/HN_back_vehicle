@@ -7,7 +7,7 @@ internal class Program
 {
     public static void Main(string[] args)
     {
-        XmlConfigurator.ConfigureAndWatch(new FileInfo(AppDomain.CurrentDomain.BaseDirectory + @"\log4net.xml"));
+        XmlConfigurator.ConfigureAndWatch(new FileInfo(AppDomain.CurrentDomain.BaseDirectory + @"\log4net.config"));
         var exportDb = new ExportDb();
         exportDb.Export();
     }
