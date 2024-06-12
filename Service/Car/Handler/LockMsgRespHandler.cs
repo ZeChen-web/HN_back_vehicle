@@ -1,6 +1,7 @@
 ﻿using DotNetty.Transport.Channels;
 using HybirdFrameworkCore.Autofac.Attribute;
 using log4net;
+using Newtonsoft.Json;
 using Service.Car.Msg.Car.Resp;
 using Service.Car.Msg.Host.Req;
 using Service.Car.Server;
@@ -26,7 +27,7 @@ public class LockMsgRespHandler : SimpleChannelInboundHandler<LockMsgResp>, IBas
     {
         LockMsg? lockMsg = CarServerMgr.CarServer.LockMsgPair.Req;
 
-        Log.Info($"receive LockMsgResp = {msg}, lockMsg={lockMsg}");
+        Log.Info($"receive LockMsgResp = {JsonConvert.SerializeObject(msg)}, lockMsg={JsonConvert.SerializeObject(lockMsg)}");
         if (lockMsg != null && lockMsg.CarNo == msg.CarNo)
         {
             CarServerMgr.CarServer.LockMsgPair.SetResp(msg);

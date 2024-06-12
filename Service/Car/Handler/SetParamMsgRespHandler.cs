@@ -1,6 +1,7 @@
 ﻿using DotNetty.Transport.Channels;
 using HybirdFrameworkCore.Autofac.Attribute;
 using log4net;
+using Newtonsoft.Json;
 using Service.Car.Msg.Car.Resp;
 using Service.Car.Server;
 
@@ -22,7 +23,7 @@ public class SetParamMsgRespHandler : SimpleChannelInboundHandler<SetParamMsgRes
     /// <exception cref="NotImplementedException"></exception>
     protected override void ChannelRead0(IChannelHandlerContext ctx, SetParamMsgResp msg)
     {
-        Log.Info($"receive SetParamMsgResp = {msg}");
+        Log.Info($"receive SetParamMsgResp = {JsonConvert.SerializeObject(msg)}");
         CarServerMgr.CarServer.SetParamMsgPair.SetResp(msg);
     }
 }

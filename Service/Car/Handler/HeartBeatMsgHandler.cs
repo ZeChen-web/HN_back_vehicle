@@ -2,6 +2,7 @@
 using HybirdFrameworkCore.Autofac.Attribute;
 using HybirdFrameworkDriver.Session;
 using log4net;
+using Newtonsoft.Json;
 using Service.Car.Msg.Car.Req;
 using Service.Car.Msg.Host.Resp;
 using Service.Car.Server;
@@ -26,8 +27,8 @@ public class HeartBeatMsgHandler : SimpleChannelInboundHandler<HeartBeatMsg>, IB
     protected override void ChannelRead0(IChannelHandlerContext ctx, HeartBeatMsg msg)
     {
 
-        Log.Info($"receive HeartBeatMsg = {msg}");
-        IoSession? ioSession = CarServerMgr.CarServer?.SessionMgr.GetSession(ctx.Channel.Id.ToString());
+        Log.Info($"receive HeartBeatMsg = {JsonConvert.SerializeObject(msg)}");
+        IoSession? ioSession = SessionMgr.GetSession(ctx.Channel.Id.ToString());
         if (ioSession != null && ioSession.Key != msg.CarNo)
         {
             CarServerMgr.CarServer?.SessionMgr.ChangeSessionKey(ioSession, msg.CarNo);

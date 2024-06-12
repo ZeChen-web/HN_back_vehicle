@@ -1,8 +1,10 @@
-﻿using DotNetty.Buffers;
+﻿using Dm.util;
+using DotNetty.Buffers;
 using DotNetty.Codecs;
 using DotNetty.Transport.Channels;
 using HybirdFrameworkCore.Utils;
 using log4net;
+using Newtonsoft.Json;
 using Service.Car.Common;
 using Service.Car.Msg;
 using Service.Car.Msg.Car.Req;
@@ -59,7 +61,8 @@ public class Decoder : ByteToMessageDecoder
         byte[] data = new byte[length];
         buffer.ReadBytes(data);
 
-        return data[5] switch
+
+        BaseMsg msg = data[5] switch
         {
             0x01 => ModelConvert.Decode<ElecMsg>(data),
             0x03 => ModelConvert.Decode<HeartBeatMsg>(data),
@@ -69,6 +72,9 @@ public class Decoder : ByteToMessageDecoder
             0x12 => ModelConvert.Decode<SetParamMsgResp>(data),
             _ => new BaseMsg()
         };
+        Log.Info($"receive original ={BitUtls.BytesToHexStr(data)} , data={JsonConvert.SerializeObject(msg)}");
+
+        return msg;
     }
 
     private IByteBuffer? FindDelimiter(IByteBuffer buffer)
