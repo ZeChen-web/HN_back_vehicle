@@ -28,7 +28,7 @@ public class HeartBeatMsgHandler : SimpleChannelInboundHandler<HeartBeatMsg>, IB
     {
 
         Log.Info($"receive HeartBeatMsg = {JsonConvert.SerializeObject(msg)}");
-        IoSession? ioSession = SessionMgr.GetSession(ctx.Channel.Id.ToString());
+        IoSession? ioSession =  CarServerMgr.CarServer?.SessionMgr.GetSession(ctx.Channel.Id.ToString());
         if (ioSession != null && ioSession.Key != msg.CarNo)
         {
             CarServerMgr.CarServer?.SessionMgr.ChangeSessionKey(ioSession, msg.CarNo);
