@@ -1,12 +1,14 @@
-﻿using HybirdFrameworkCore.Autofac.Attribute;
+﻿using System.Text;
+using HybirdFrameworkCore.Autofac.Attribute;
 using HybirdFrameworkCore.AutoTask;
 using HybirdFrameworkDriver.TcpServer;
 using log4net;
-using Service.TBox.Codec;
 using Service.TBox.Handler;
 using Service.TBox.Msg.Host;
 using Service.TBox.Msg.TBox;
 using Service.TBox.MyTask;
+using Decoder = Service.TBox.Codec.Decoder;
+using Encoder = Service.TBox.Codec.Encoder;
 using VinMsg = Service.TBox.Msg.Host.VinMsg;
 
 namespace Service.TBox.Server;
@@ -38,11 +40,14 @@ public class TBoxServer : TcpServer<IBaseHandler, Decoder, Encoder>
     public SubMileMsg SubMileMsg { get; set; }
     public TotalMileMsg TotalMileMsg { get; set; }
     public VersionMsg VersionMsg { get; set; }
-    public Msg.TBox.VinMsg VinMsg { get; set; }
+    public Msg.TBox.VinMsg[] VinMsgs { get; set; } = new Msg.TBox.VinMsg[3];
 
     #endregion
 
     #region func
+
+    #region Send
+
 
     /// <summary>
     ///
@@ -146,5 +151,42 @@ public class TBoxServer : TcpServer<IBaseHandler, Decoder, Encoder>
     {
         TBoxServerMgr.Server?.SessionMgr.Broadcast(new RestartMsg(restart));
     }
+    #endregion
+
+    #region Read
+
+    /// <summary>
+    /// 读取vin
+    /// </summary>
+    /// <returns></returns>
+    public string? ReadVin()
+    {
+        if (VinMsgs[0] != null && VinMsgs[1] != null && VinMsgs[2] != null)
+        {
+            byte[] bytes = new byte[17];
+            bytes[0] = VinMsgs[0].B2;
+            bytes[1] = VinMsgs[0].B3;
+            bytes[2] = VinMsgs[0].B4;
+            bytes[3] = VinMsgs[0].B5;
+            bytes[4] = VinMsgs[0].B6;
+            bytes[5] = VinMsgs[0].B7;
+            bytes[6] = VinMsgs[0].B8;
+            bytes[7] = VinMsgs[1].B2;
+            bytes[8] = VinMsgs[1].B3;
+            bytes[9] = VinMsgs[1].B4;
+            bytes[10] = VinMsgs[1].B5;
+            bytes[11] = VinMsgs[1].B6;
+            bytes[12] = VinMsgs[1].B7;
+            bytes[13] = VinMsgs[1].B8;
+            bytes[14] = VinMsgs[2].B2;
+            bytes[15] = VinMsgs[2].B3;
+            bytes[16] = VinMsgs[2].B4;
+            return Encoding.ASCII.GetString(bytes);
+        }
+
+        return null;
+    }
+
+    #endregion
     #endregion
 }
