@@ -102,7 +102,7 @@ var listen = builder.Configuration.GetSection("Listen");
 CarServerMgr.InitServer(int.Parse(listen.GetSection("Port").Value ?? "5588"));
 
 var tBoxListen = builder.Configuration.GetSection("TBoxListen");
-TBoxServerMgr.InitTBoxServer(int.Parse(listen.GetSection("Port").Value ?? "9999"));
+TBoxServerMgr.InitTBoxServer(int.Parse(tBoxListen.GetSection("Port").Value ?? "9999"));
 
 TaskInit.Init();
 
