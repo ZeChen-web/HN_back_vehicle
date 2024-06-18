@@ -1,6 +1,7 @@
 ﻿using DotNetty.Buffers;
 using DotNetty.Codecs;
 using DotNetty.Transport.Channels;
+using HybirdFrameworkCore.Utils;
 using log4net;
 using Service.TBox.Msg;
 
@@ -21,6 +22,8 @@ public class Encoder : MessageToByteEncoder<BaseMsg>
         byte[] bytes = obj.ToBytes();
         byte[] result =
             { 88, bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7], 0, 0, 0, 0 };
+
+        Log.Info($"send={BitUtls.BytesToHexStr(result)}");
         output.WriteBytes(result);
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Autofac;
+using DotNetty.Handlers.Logging;
 using HybirdFrameworkCore.Autofac;
 
 namespace Service.TBox.Server;
@@ -12,7 +13,7 @@ public class TBoxServerMgr
         if (Server == null)
         {
             Server = AppInfo.Container.Resolve<TBoxServer>();
-            Server.LogLevel = 0;
+            Server.LogLevel = LogLevel.TRACE;
             Server.Start(port);
         }
     }

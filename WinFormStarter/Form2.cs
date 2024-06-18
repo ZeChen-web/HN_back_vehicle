@@ -2,11 +2,7 @@
 using Autofac.Core;
 using DotNetty.Handlers.Logging;
 using HybirdFrameworkCore.Autofac;
-using HybirdFrameworkCore.Utils;
 using log4net;
-using Newtonsoft.Json;
-using Service.TBox;
-using Service.TBox.Codec;
 using Service.TBox.Server;
 
 namespace WinFormStarter;
@@ -22,22 +18,6 @@ public partial class Form2 : Form
     {
         InitializeComponent();
         this.txtPort.Text = "9999";
-        Task.Run(() =>
-        {
-            while (true)
-            {
-                if (Decoder.Msgs.TryDequeue(out var msg))
-                {
-
-                    AppendText(rTxtParsed, JsonConvert.SerializeObject(msg) + "\r\n");
-                }
-                if (Decoder.BytesQueue.TryDequeue(out var bytes))
-                {
-                    AppendText(rTxtOriginal, BitUtls.BytesToHexStr(bytes) + "\r\n");
-                }
-                Thread.Sleep(50);
-            }
-        });
     }
 
     private void AppendText(RichTextBox r, string msg)
