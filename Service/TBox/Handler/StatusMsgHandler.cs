@@ -2,17 +2,20 @@
 using HybirdFrameworkCore.Autofac.Attribute;
 using log4net;
 using Service.TBox.Msg.TBox;
+using Service.TBox.Server;
 
 namespace Service.TBox.Handler;
 
 [Order(8)]
 [Scope("InstancePerDependency")]
-public class StatusMsgHandler : SimpleChannelInboundHandler<OtherMsg>, IBaseHandler
+public class StatusMsgHandler : SimpleChannelInboundHandler<StatusMsg>, IBaseHandler
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(StatusMsgHandler));
 
-    protected override void ChannelRead0(IChannelHandlerContext ctx, OtherMsg msg)
+    protected override void ChannelRead0(IChannelHandlerContext ctx, StatusMsg msg)
     {
         Log.Info($"receive OtherMsg={msg}");
+        var server = TBoxServerMgr.Server;
+        if (server != null) server.StatusMsg = msg;
     }
 }
