@@ -40,6 +40,7 @@ public class TBoxServer : TcpServer<IBaseHandler, Decoder, Encoder>
     public SubMileMsg SubMileMsg { get; set; }
     public TotalMileMsg TotalMileMsg { get; set; }
     public VersionMsg VersionMsg { get; set; }
+    public RestartMsg RestartMsg { get; set; }
     public Msg.TBox.VinMsg[] VinMsgs { get; set; } = new Msg.TBox.VinMsg[3];
 
     #endregion
