@@ -8,7 +8,7 @@ namespace Service.TBox.MyTask;
 public class VinTask : ITask
 {
     public static readonly string TaskName = "VinTask";
-    private volatile bool _stop = true;
+    private volatile bool _stop = false;
 
     public string Name()
     {

@@ -25,7 +25,7 @@ public class CarController : ControllerBase{
     /// 获取车辆数据
     /// </summary>
     /// <returns></returns>
-    [HttpGet("/getCarInfo/{carNo}")]
+    [HttpGet("getCarInfo/{carNo}")]
     public CarInfoResp? GetCarInfo(string carNo)
     {
         IoSession? ioSession = CarServerMgr.CarServer?.SessionMgr.GetSession(carNo);
@@ -59,7 +59,7 @@ public class CarController : ControllerBase{
     /// 获取车辆数据
     /// </summary>
     /// <returns></returns>
-    [HttpGet("/getCarInfoList")]
+    [HttpGet("getCarInfoList")]
     public List<CarInfoResp> GetCarInfoList()
     {
         List<CarInfoResp> result = new List<CarInfoResp>();
@@ -96,7 +96,7 @@ public class CarController : ControllerBase{
     /// </summary>
     /// <param name="carNo">vin码</param>
     /// <returns></returns>
-    [HttpGet("/lock/{carNo}")]
+    [HttpGet("lock/{carNo}")]
     public bool Lock(string carNo)
     {
         Log.Info($"Lock {carNo}");
@@ -123,7 +123,7 @@ public class CarController : ControllerBase{
     /// </summary>
     /// <param name="carNo">vin码</param>
     /// <returns></returns>
-    [HttpGet("/unLock/{carNo}")]
+    [HttpGet("unLock/{carNo}")]
     public bool UnLock(string carNo)
     {
         Log.Info($"UnLock {carNo} ");
@@ -150,7 +150,7 @@ public class CarController : ControllerBase{
     /// </summary>
     /// <param name="carNo">vin码</param>
     /// <returns></returns>
-    [HttpGet("/SettleConfirm/{carNo}")]
+    [HttpGet("SettleConfirm/{carNo}")]
     public bool SettleConfirm(string carNo)
     {
         Log.Info($"SettleConfirm {carNo}");
@@ -172,7 +172,7 @@ public class CarController : ControllerBase{
     /// 设置参数
     /// </summary>
     /// <returns></returns>
-    [HttpPost("/setParam")]
+    [HttpPost("setParam")]
     public bool SetParam(SetParam setParam)
     {
         Log.Info($"SetParam  {JsonConvert.SerializeObject(setParam)}");
@@ -209,7 +209,7 @@ public class CarController : ControllerBase{
     /// 清空数据
     /// </summary>
     /// <returns></returns>
-    [HttpGet("/clear/{carNo}")]
+    [HttpGet("clear/{carNo}")]
     public bool Clear(string carNo)
     {
         if (CarServerMgr.CarServer == null)

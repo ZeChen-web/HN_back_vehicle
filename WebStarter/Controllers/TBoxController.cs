@@ -19,7 +19,7 @@ public class TBoxController : ControllerBase
     /// </summary>
     /// <param name="carNo">vin码</param>
     /// <returns></returns>
-    [HttpGet("/TBoxConnect/{carNo}")]
+    [HttpGet("connect/{carNo}")]
     public bool Connect(string carNo)
     {
         Log.Info($"Connect {carNo}");
@@ -32,7 +32,7 @@ public class TBoxController : ControllerBase
     /// </summary>
     /// <param name="carNo">vin码</param>
     /// <returns>"0：未解锁未上锁  1：解锁成功  2：上锁成功  3：无效数据 其他状态无效" </returns>
-    [HttpGet("/TBoxlock/{carNo}")]
+    [HttpGet("lock/{carNo}")]
     public int Lock(string carNo)
     {
         Log.Info($"Lock {carNo}");
@@ -45,7 +45,7 @@ public class TBoxController : ControllerBase
     /// </summary>
     /// <param name="carNo">vin码</param>
     /// <returns>发送状态</returns>
-    [HttpGet("/TBoxUnLock/{carNo}")]
+    [HttpGet("unLock/{carNo}")]
     public int UnLock(string carNo)
     {
         Log.Info($"UnLock {carNo}");
@@ -57,7 +57,7 @@ public class TBoxController : ControllerBase
     /// 获取车辆信息
     /// </summary>
     /// <returns></returns>
-    [HttpGet("/TBoxGetCarInfo/{carNo}")]
+    [HttpGet("getCarInfo/{carNo}")]
     public TBoxInfo GetCarInfo(string carNo)
     {
         Log.Info($"DisConnect {carNo}");
@@ -89,7 +89,7 @@ public class TBoxController : ControllerBase
     /// </summary>
     /// <param name="carNo">vin码</param>
     /// <returns>发送状态</returns>
-    [HttpGet("/disConnect/{carNo}")]
+    [HttpGet("disConnect/{carNo}")]
     public bool DisConnect(string carNo)
     {
         Log.Info($"DisConnect {carNo}");
@@ -102,7 +102,7 @@ public class TBoxController : ControllerBase
     /// </summary>
     /// <param name="carNo">vin码</param>
     /// <returns></returns>
-    [HttpGet("/TBoxReset")]
+    [HttpGet("reset")]
     public bool Reset()
     {
         Log.Info($"Reset ");
