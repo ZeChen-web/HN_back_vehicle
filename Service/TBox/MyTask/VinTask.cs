@@ -22,13 +22,17 @@ public class VinTask : ITask
 
     public void Handle()
     {
-        foreach (var vinMsg in TBoxServerMgr.Server?.SendVinMsg)
+        if (TBoxServerMgr.Server?.SendVinMsg != null)
         {
-            if (vinMsg != null)
+            foreach (var vinMsg in TBoxServerMgr.Server?.SendVinMsg)
             {
-                TBoxServerMgr.Server?.SessionMgr.Broadcast(vinMsg);
+                if (vinMsg != null)
+                {
+                    TBoxServerMgr.Server?.SessionMgr.Broadcast(vinMsg);
+                }
             }
         }
+
     }
 
     public bool Stoped()

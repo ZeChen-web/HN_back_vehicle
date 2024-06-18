@@ -7,6 +7,7 @@ using HybirdFrameworkCore.Entity;
 using HybirdFrameworkCore.Redis;
 using log4net;
 using Service.Car.Server;
+using Service.TBox.Server;
 using SqlSugar;
 using SqlSugar.IOC;
 
@@ -99,6 +100,9 @@ AppInfo.Container = app.Services.GetAutofacRoot();
 
 var listen = builder.Configuration.GetSection("Listen");
 CarServerMgr.InitServer(int.Parse(listen.GetSection("Port").Value ?? "5588"));
+
+var tBoxListen = builder.Configuration.GetSection("TBoxListen");
+TBoxServerMgr.InitTBoxServer(int.Parse(listen.GetSection("Port").Value ?? "9999"));
 
 TaskInit.Init();
 
