@@ -15,7 +15,14 @@ public class StatusMsgHandler : SimpleChannelInboundHandler<StatusMsg>, IBaseHan
     protected override void ChannelRead0(IChannelHandlerContext ctx, StatusMsg msg)
     {
         Log.Info($"receive OtherMsg={msg}");
-        var server = TBoxServerMgr.Server;
-        if (server != null) server.StatusMsg = msg;
+        TBoxServerMgr.Server.StatusMsg = msg;
+        if (msg.Online == 1)
+        {
+            TBoxServerMgr.Server.Connected = true;
+        }
+        else
+        {
+            TBoxServerMgr.Server.Connected = false;
+        }
     }
 }

@@ -18,6 +18,8 @@ public class TBoxServer : TcpServer<IBaseHandler, Decoder, Encoder>
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(TBoxServer));
 
+    public bool Connected { get; set; }
+
     #region HostMsg
 
     public LockMsg LockMsg = new LockMsg(3);
@@ -48,7 +50,6 @@ public class TBoxServer : TcpServer<IBaseHandler, Decoder, Encoder>
     #region func
 
     #region Send
-
 
     /// <summary>
     ///
@@ -115,22 +116,21 @@ public class TBoxServer : TcpServer<IBaseHandler, Decoder, Encoder>
         SendVinMsg[1] = new VinMsg()
         {
             Seq = 2,
-            B2 = (byte)vin[7+0],
-            B3 = (byte)vin[7+1],
-            B4 = (byte)vin[7+2],
-            B5 = (byte)vin[7+3],
-            B6 = (byte)vin[7+4],
-            B7 = (byte)vin[7+5],
-            B8 = (byte)vin[7+6],
+            B2 = (byte)vin[7 + 0],
+            B3 = (byte)vin[7 + 1],
+            B4 = (byte)vin[7 + 2],
+            B5 = (byte)vin[7 + 3],
+            B6 = (byte)vin[7 + 4],
+            B7 = (byte)vin[7 + 5],
+            B8 = (byte)vin[7 + 6],
         };
         SendVinMsg[2] = new VinMsg()
         {
             Seq = 3,
-            B2 = (byte)vin[14+0],
-            B3 = (byte)vin[14+1],
-            B4 = (byte)vin[14+2],
+            B2 = (byte)vin[14 + 0],
+            B3 = (byte)vin[14 + 1],
+            B4 = (byte)vin[14 + 2],
         };
-
     }
 
     /// <summary>
@@ -152,6 +152,7 @@ public class TBoxServer : TcpServer<IBaseHandler, Decoder, Encoder>
     {
         TBoxServerMgr.Server?.SessionMgr.Broadcast(new RestartMsg(restart));
     }
+
     #endregion
 
     #region Read
@@ -189,5 +190,37 @@ public class TBoxServer : TcpServer<IBaseHandler, Decoder, Encoder>
     }
 
     #endregion
+
+    public void Reset()
+    {
+
+        StopSendLock();
+        StopSendVin();
+
+        LockMsg.Lock = 3;
+        SendVin = null;
+        SendVinMsg[0] = null;
+        SendVinMsg[1] = null;
+        SendVinMsg[2] = null;
+        VinMsgs[0] = null;
+        VinMsgs[1] = null;
+        VinMsgs[2] = null;
+
+        BatteryOneSn = null;
+        BatteryTwoSn = null;
+        BatteryThreeSn = null;
+        BatteryFourSn = null;
+        BatteryInfo1 = null;
+        LockStatusMsg = null;
+        SocMsg = null;
+        SohMsg = null;
+        StatusMsg = null;
+        SubMileMsg = null;
+        TotalMileMsg = null;
+        VersionMsg = null;
+        RestartMsg = null;
+        Connected = false;
+    }
+
     #endregion
 }
