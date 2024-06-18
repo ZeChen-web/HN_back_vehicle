@@ -17,6 +17,6 @@ public class VinMsgHandler : SimpleChannelInboundHandler<VinMsg>, IBaseHandler
     {
         Log.Info($"receive VinMsg={JsonConvert.SerializeObject(msg)}");
         var server = TBoxServerMgr.Server;
-        if (server != null) server.VinMsgs[msg.Seq] = msg;
+        if (server != null) server.VinMsgs[msg.Seq-1] = msg;
     }
 }

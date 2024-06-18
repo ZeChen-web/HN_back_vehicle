@@ -12,6 +12,7 @@ public class TBoxServerMgr
         if (Server == null)
         {
             Server = AppInfo.Container.Resolve<TBoxServer>();
+            Server.LogLevel = 0;
             Server.Start(port);
         }
     }
