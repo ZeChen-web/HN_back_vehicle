@@ -4,5 +4,5 @@ namespace Service.TBox.Msg.TBox;
 
 public class SohMsg : BaseMsg
 {
-    [Property(80, 16)] public float Soh { get; set; }
+    [Property(32, 16)] public float Soh { get; set; }
 }

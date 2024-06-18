@@ -7,7 +7,7 @@ public class LockMsg : BaseMsg
     /// <summary>
     ///  0：断开连接  1：加锁  2：解锁  3：无效
     /// </summary>
-    [Property(80, 2)]
+    [Property(32, 2)]
     public byte Lock { get; set; }
 
     public LockMsg(byte @lock)

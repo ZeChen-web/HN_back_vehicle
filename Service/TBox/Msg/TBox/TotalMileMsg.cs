@@ -4,5 +4,5 @@ namespace Service.TBox.Msg.TBox;
 
 public class TotalMileMsg : BaseMsg
 {
-    [Property(80, 32)] public double TotalMile { get; set; }
+    [Property(32, 32)] public double TotalMile { get; set; }
 }

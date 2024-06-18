@@ -4,5 +4,5 @@ namespace Service.TBox.Msg.TBox;
 
 public class LockStatusMsg : BaseMsg
 {
-    [Property(80, 2)] public byte LockStatus { get; set; }
+    [Property(32, 2)] public byte LockStatus { get; set; }
 }

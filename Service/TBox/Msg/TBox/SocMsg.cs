@@ -4,5 +4,5 @@ namespace Service.TBox.Msg.TBox;
 
 public class SocMsg : BaseMsg
 {
-    [Property(80, 8)] public ushort Soc { get; set; }
+    [Property(32, 8)] public ushort Soc { get; set; }
 }
