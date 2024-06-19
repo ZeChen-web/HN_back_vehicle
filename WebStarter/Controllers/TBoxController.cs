@@ -77,6 +77,7 @@ public class TBoxController : ControllerBase
             VersionMsg = TBoxServerMgr.Server?.VersionMsg,
             RestartMsg = TBoxServerMgr.Server?.RestartMsg,
             Vin = TBoxServerMgr.Server?.ReadVin(),
+            BatteryNo = TBoxServerMgr.Server?.BatteryNo(),
             CarConnected = TBoxServerMgr.Server != null && TBoxServerMgr.Server.Connected,
             TBoxConnected = TBoxServerMgr.Server != null
         };

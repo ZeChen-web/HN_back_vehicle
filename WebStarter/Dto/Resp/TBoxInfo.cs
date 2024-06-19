@@ -19,6 +19,7 @@ public class TBoxInfo
     public VersionMsg VersionMsg { get; set; }
     public RestartMsg RestartMsg { get; set; }
     public String Vin { get; set; }
+    public String BatteryNo { get; set; }
     public bool CarConnected { get; set; }
     public bool TBoxConnected { get; set; }
 }
