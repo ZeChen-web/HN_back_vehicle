@@ -5,9 +5,11 @@ using HybirdFrameworkDriver.Session;
 using log4net;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using Service.Api.Resp;
 using Service.Car.Msg.Car.Req;
 using Service.Car.Msg.Host.Req;
 using Service.Car.Server;
+using Service.TBox.Service;
 using WebStarter.Dto.Req;
 using WebStarter.Dto.Resp;
 
@@ -18,7 +20,8 @@ namespace WebStarter.Controllers;
 /// </summary>
 [ApiController]
 [Route("[controller]")]
-public class CarController : ControllerBase{
+public class CarController : ControllerBase
+{
     private static readonly ILog Log = LogManager.GetLogger(typeof(CarController));
 
     /// <summary>
@@ -28,30 +31,7 @@ public class CarController : ControllerBase{
     [HttpGet("getCarInfo/{carNo}")]
     public CarInfoResp? GetCarInfo(string carNo)
     {
-        IoSession? ioSession = CarServerMgr.CarServer?.SessionMgr.GetSession(carNo);
-        CarInfoResp carInfoResp = new CarInfoResp()
-        {
-            Connected = CarServerMgr.CarServer != null && ioSession != null,
-            CarNo = carNo
-        };
-
-        if (ObjUtils.IsNotNull(ioSession))
-        {
-            ioSession.BusinessMap.TryGetValue("ElecMsg", out var elecMsg);
-            if (elecMsg != null)
-            {
-                carInfoResp.ElecMsg = (ElecMsg)elecMsg;
-            }
-
-            ioSession.BusinessMap.TryGetValue("HeartBeatMsg", out var heartBeatMsg);
-            if (heartBeatMsg != null)
-            {
-                carInfoResp.HeartBeatMsg = (HeartBeatMsg)heartBeatMsg;
-            }
-        }
-
-
-        return carInfoResp;
+        return TBoxService.GetHnCZCarInfo(carNo);
     }
 
 
@@ -66,7 +46,6 @@ public class CarController : ControllerBase{
         List<IoSession> sessionList = CarServerMgr.CarServer?.SessionMgr.GetSessionList();
         foreach (var ioSession in sessionList)
         {
-
             CarInfoResp carInfoResp = new CarInfoResp()
             {
                 Connected = true,
@@ -82,12 +61,16 @@ public class CarController : ControllerBase{
             ioSession.BusinessMap.TryGetValue("HeartBeatMsg", out var heartBeatMsg);
             if (heartBeatMsg != null)
             {
-                carInfoResp.HeartBeatMsg = (HeartBeatMsg)heartBeatMsg;
+                var beatMsg = (HeartBeatMsg)heartBeatMsg;
+                CarStatus carStatus = new CarStatus();
+                carStatus.LockStatus = beatMsg.LockStatus;
+                carStatus.Keys = beatMsg.KeyStatus;
+                carInfoResp.CarStatus = carStatus;
             }
 
             result.Add(carInfoResp);
-
         }
+
         return result;
     }
 
@@ -202,7 +185,7 @@ public class CarController : ControllerBase{
         CarServerMgr.CarServer.SetParamMsgPair.Req = setParamMsg;
         ioSession.Send(setParamMsg);
 
-        return CarServerMgr.CarServer.SetParamMsgPair.GetResp(TimeSpan.FromSeconds(5))?.Result ==0;
+        return CarServerMgr.CarServer.SetParamMsgPair.GetResp(TimeSpan.FromSeconds(5))?.Result == 0;
     }
 
     /// <summary>

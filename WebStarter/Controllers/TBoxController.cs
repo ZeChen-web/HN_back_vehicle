@@ -1,6 +1,8 @@
 ﻿using log4net;
 using Microsoft.AspNetCore.Mvc;
+using Service.Api.Resp;
 using Service.TBox.Server;
+using Service.TBox.Service;
 using WebStarter.Dto.Resp;
 
 namespace WebStarter.Controllers;
@@ -58,30 +60,11 @@ public class TBoxController : ControllerBase
     /// </summary>
     /// <returns></returns>
     [HttpGet("getCarInfo/{carNo}")]
-    public TBoxInfo GetCarInfo(string carNo)
+    public CarInfoResp GetCarInfo(string carNo)
     {
-        Log.Info($"DisConnect {carNo}");
-        TBoxInfo result = new TBoxInfo()
-        {
-            BatteryOneSn = TBoxServerMgr.Server?.BatteryOneSn,
-            BatteryTwoSn = TBoxServerMgr.Server?.BatteryTwoSn,
-            BatteryThreeSn = TBoxServerMgr.Server?.BatteryThreeSn,
-            BatteryFourSn = TBoxServerMgr.Server?.BatteryFourSn,
-            BatteryInfo1 = TBoxServerMgr.Server?.BatteryInfo1,
-            LockStatusMsg = TBoxServerMgr.Server?.LockStatusMsg,
-            SocMsg = TBoxServerMgr.Server?.SocMsg,
-            SohMsg = TBoxServerMgr.Server?.SohMsg,
-            StatusMsg = TBoxServerMgr.Server?.StatusMsg,
-            SubMileMsg = TBoxServerMgr.Server?.SubMileMsg,
-            TotalMileMsg = TBoxServerMgr.Server?.TotalMileMsg,
-            VersionMsg = TBoxServerMgr.Server?.VersionMsg,
-            RestartMsg = TBoxServerMgr.Server?.RestartMsg,
-            Vin = TBoxServerMgr.Server?.ReadVin(),
-            BatteryNo = TBoxServerMgr.Server?.BatteryNo(),
-            CarConnected = TBoxServerMgr.Server != null && TBoxServerMgr.Server.Connected,
-            TBoxConnected = TBoxServerMgr.Server != null
-        };
-        return result;
+        Log.Info($"getCarInfo {carNo}");
+
+        return TBoxService.GetHnYQCarInfo(carNo);
     }
 
 
