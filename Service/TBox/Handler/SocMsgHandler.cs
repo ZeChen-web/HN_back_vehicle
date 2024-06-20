@@ -3,6 +3,7 @@ using HybirdFrameworkCore.Autofac.Attribute;
 using log4net;
 using Newtonsoft.Json;
 using Service.TBox.Msg.TBox;
+using Service.TBox.Server;
 
 namespace Service.TBox.Handler;
 
@@ -15,5 +16,7 @@ public class SocMsgHandler : SimpleChannelInboundHandler<SocMsg>, IBaseHandler
     protected override void ChannelRead0(IChannelHandlerContext ctx, SocMsg msg)
     {
         Log.Info($"receive SocMsg={JsonConvert.SerializeObject(msg)}");
+        var server = TBoxServerMgr.Server;
+        if (server != null) server.SocMsg = msg;
     }
 }

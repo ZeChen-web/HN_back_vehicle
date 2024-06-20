@@ -1,6 +1,8 @@
 ﻿using log4net;
 using Microsoft.AspNetCore.Mvc;
+using Service.Api.Resp;
 using Service.TBox.Server;
+using Service.TBox.Service;
 using WebStarter.Dto.Resp;
 
 namespace WebStarter.Controllers;
@@ -24,7 +26,7 @@ public class TBoxController : ControllerBase
     {
         Log.Info($"Connect {carNo}");
         TBoxServerMgr.Server.StartSendVin(carNo);
-        return TBoxServerMgr.Server != null && TBoxServerMgr.Server.Connected;
+        return TBoxServerMgr.Server != null && TBoxServerMgr.Server.BatteryNo()!=null;
     }
 
     /// <summary>
@@ -33,11 +35,11 @@ public class TBoxController : ControllerBase
     /// <param name="carNo">vin码</param>
     /// <returns>"0：未解锁未上锁  1：解锁成功  2：上锁成功  3：无效数据 其他状态无效" </returns>
     [HttpGet("lock/{carNo}")]
-    public int Lock(string carNo)
+    public bool Lock(string carNo)
     {
         Log.Info($"Lock {carNo}");
         TBoxServerMgr.Server?.StartSendLock(1);
-        return TBoxServerMgr.Server?.LockStatusMsg?.LockStatus ?? 100;
+        return TBoxServerMgr.Server?.LockStatusMsg?.LockStatus==2;
     }
 
     /// <summary>
@@ -46,11 +48,11 @@ public class TBoxController : ControllerBase
     /// <param name="carNo">vin码</param>
     /// <returns>发送状态</returns>
     [HttpGet("unLock/{carNo}")]
-    public int UnLock(string carNo)
+    public bool UnLock(string carNo)
     {
         Log.Info($"UnLock {carNo}");
         TBoxServerMgr.Server?.StartSendLock(2);
-        return TBoxServerMgr.Server?.LockStatusMsg?.LockStatus ?? 100;
+        return TBoxServerMgr.Server?.LockStatusMsg?.LockStatus ==1;
     }
 
     /// <summary>
@@ -58,30 +60,11 @@ public class TBoxController : ControllerBase
     /// </summary>
     /// <returns></returns>
     [HttpGet("getCarInfo/{carNo}")]
-    public TBoxInfo GetCarInfo(string carNo)
+    public CarInfoResp GetCarInfo(string carNo)
     {
-        Log.Info($"DisConnect {carNo}");
-        TBoxInfo result = new TBoxInfo()
-        {
-            BatteryOneSn = TBoxServerMgr.Server?.BatteryOneSn,
-            BatteryTwoSn = TBoxServerMgr.Server?.BatteryTwoSn,
-            BatteryThreeSn = TBoxServerMgr.Server?.BatteryThreeSn,
-            BatteryFourSn = TBoxServerMgr.Server?.BatteryFourSn,
-            BatteryInfo1 = TBoxServerMgr.Server?.BatteryInfo1,
-            LockStatusMsg = TBoxServerMgr.Server?.LockStatusMsg,
-            SocMsg = TBoxServerMgr.Server?.SocMsg,
-            SohMsg = TBoxServerMgr.Server?.SohMsg,
-            StatusMsg = TBoxServerMgr.Server?.StatusMsg,
-            SubMileMsg = TBoxServerMgr.Server?.SubMileMsg,
-            TotalMileMsg = TBoxServerMgr.Server?.TotalMileMsg,
-            VersionMsg = TBoxServerMgr.Server?.VersionMsg,
-            RestartMsg = TBoxServerMgr.Server?.RestartMsg,
-            Vin = TBoxServerMgr.Server?.ReadVin(),
-            BatteryNo = TBoxServerMgr.Server?.BatteryNo(),
-            CarConnected = TBoxServerMgr.Server != null && TBoxServerMgr.Server.Connected,
-            TBoxConnected = TBoxServerMgr.Server != null
-        };
-        return result;
+        Log.Info($"getCarInfo {carNo}");
+
+        return TBoxService.GetHnYQCarInfo(carNo);
     }
 
 
