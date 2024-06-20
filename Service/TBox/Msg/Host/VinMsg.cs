@@ -4,6 +4,7 @@ namespace Service.TBox.Msg.Host;
 
 public class VinMsg : BaseMsg
 {
+    
     [Property(32, 8)] public byte Seq { get; set; }
     [Property(40, 8)] public byte B2 { get; set; }
     [Property(48, 8)] public byte B3 { get; set; }
