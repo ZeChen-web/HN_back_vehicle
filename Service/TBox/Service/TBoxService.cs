@@ -1,3 +1,4 @@
+using AutoMapper;
 using HybirdFrameworkCore.Utils;
 using HybirdFrameworkDriver.Session;
 using log4net;
@@ -39,7 +40,10 @@ public class TBoxService
             ioSession.BusinessMap.TryGetValue("ElecMsg", out var elecMsg);
             if (elecMsg != null)
             {
-                carInfoResp.ElecMsg = (ElecMsg)elecMsg;
+                ElecMsg value = (ElecMsg)elecMsg;
+                var config = new MapperConfiguration(cfg => cfg.CreateMap<ElecMsg, ElecInfo>().ReverseMap());
+                IMapper mapper = config.CreateMapper();
+                carInfoResp.ElecMsg = mapper.Map<ElecInfo>(value);
             }
 
             ioSession.BusinessMap.TryGetValue("HeartBeatMsg", out var heartBeatMsg);

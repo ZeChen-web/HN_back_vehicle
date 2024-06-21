@@ -15,7 +15,7 @@ public class CarInfoResp
     /// 度电数据
     /// </summary>
     /// <returns></returns>
-    public ElecMsg? ElecMsg { get; set; }
+    public ElecInfo? ElecMsg { get; set; }
 
     /// <summary>
     /// 车辆信息
