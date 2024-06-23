@@ -73,7 +73,7 @@ public class TBoxService
         CarInfoResp carInfoResp = new CarInfoResp()
         {
             CarNo = carNo,
-            Connected = TBoxServerMgr.Server != null && TBoxServerMgr.Server.Connected,
+            Connected = TBoxServerMgr.Server != null,
             CarInfo = new()
             {
                 CarNo = carNo,
