@@ -76,7 +76,7 @@ public class TBoxServer : TcpServer<IBaseHandler, Decoder, Encoder>
     }
 
     /// <summary>
-    ///
+    /// 开始发送vin码
     /// </summary>
     /// <param name="vin"></param>
     public void StartSendVin(string vin)
@@ -134,7 +134,7 @@ public class TBoxServer : TcpServer<IBaseHandler, Decoder, Encoder>
     }
 
     /// <summary>
-    ///
+    /// 停发vin码
     /// </summary>
     public void StopSendVin()
     {

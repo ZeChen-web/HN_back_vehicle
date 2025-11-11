@@ -2,6 +2,9 @@
 
 namespace Service.Car.Msg.Car.Req;
 
+/// <summary>
+/// 度电数据
+/// </summary>
 public class ElecMsg : BaseMsg
 {
     /// <summary>
