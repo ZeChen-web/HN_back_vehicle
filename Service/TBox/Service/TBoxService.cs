@@ -104,7 +104,8 @@ public class TBoxService
                 Keys = serverStatusMsg?.Keys,
                 LockStatus = lockStatusMsg?.LockStatus,
                 Break = serverStatusMsg?.Break,
-                Gear = serverStatusMsg?.Gear
+                Gear = serverStatusMsg?.Gear,
+                MainRelay=serverStatusMsg?.MainRelay,
             }
         };
         return carInfoResp;

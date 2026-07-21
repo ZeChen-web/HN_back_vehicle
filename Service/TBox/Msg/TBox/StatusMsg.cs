@@ -23,7 +23,7 @@ public class StatusMsg : BaseMsg
     public byte Keys { get; set; }
 
     /// <summary>
-    /// 主继电器状态	"0:无效值1:开启 2:闭合"
+    /// 主继电器状态	"0:无效值1:开启 2:闭合" 1开启是下高压
     /// </summary>
     [Property(40, 2)]
     public byte MainRelay { get; set; }

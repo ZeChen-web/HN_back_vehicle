@@ -10,6 +10,6 @@ public class CarServerMgr
     public static void InitServer(int port)
     {
         CarServer = AppInfo.Container.Resolve<CarServer>();
-        CarServer.Start(port);
+        CarServer.Start(port,3,3,3);
     }
 }

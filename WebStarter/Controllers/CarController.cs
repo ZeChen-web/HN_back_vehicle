@@ -131,6 +131,43 @@ public class CarController : ControllerBase
         return CarServerMgr.CarServer.UnLockMsgPair.GetResp(TimeSpan.FromSeconds(8))?.Result == 0;
     }
 
+
+    /// <summary>
+    /// 解锁所有车辆，仅测试
+    /// </summary>
+    /// <returns></returns>
+    [HttpGet("unLockAll")]
+    public bool UnLockAll()
+    {
+        Log.Info($"UnLockAll");
+        if (CarServerMgr.CarServer == null)
+        {
+            Log.Info("CarServer is null return false");
+            return false;
+        }
+
+        List<IoSession> sessionList = CarServerMgr.CarServer.SessionMgr.GetSessionList();
+        if (sessionList == null || sessionList.Count == 0)
+        {
+            Log.Info("No sessions connected");
+            return false;
+        }
+
+        foreach (var ioSession in sessionList)
+        {
+            if (ioSession?.Channel == null) continue;
+
+            UnLockMsg unLockMsg = new UnLockMsg()
+            {
+                CarNo = ioSession.Key
+            };
+
+            CarServerMgr.CarServer.UnLockMsgPair.Req = unLockMsg;
+            ioSession.Send(unLockMsg);
+        }
+
+        return true;
+    }
     /// <summary>
     /// 结算
     /// </summary>

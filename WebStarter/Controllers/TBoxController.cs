@@ -73,6 +73,18 @@ public class TBoxController : ControllerBase
 
 
     /// <summary>
+    /// 无效
+    /// </summary>
+    /// <param name="carNo">vin码</param>
+    /// <returns>发送状态</returns>
+    [HttpGet("Invalid/{carNo}")]
+    public bool Invalid(string carNo)
+    {
+        Log.Info($"Invalid {carNo}");
+        TBoxServerMgr.Server?.StartSendLock(3);
+        return TBoxServerMgr.Server != null && !TBoxServerMgr.Server.Connected;
+    }
+    /// <summary>
     /// 断开连接
     /// </summary>
     /// <param name="carNo">vin码</param>
@@ -95,6 +107,18 @@ public class TBoxController : ControllerBase
     {
         Log.Info($"Reset ");
         TBoxServerMgr.Server?.Reset();
+        return true;
+    }
+
+    /// <summary>
+    /// 重启指令
+    /// </summary>
+    /// <returns></returns>
+    [HttpGet("SendRestart")]
+    public bool SendRestart()
+    {
+        Log.Info($"SendRestart");
+        TBoxServerMgr.Server?.SendRestart(1);
         return true;
     }
 }

@@ -3,7 +3,11 @@ namespace Service.Api.Resp;
 public class CarStatus
 {
     /// <summary>
-    /// 车辆档位	最小值：-1，最大值 14 ，0x0F表示无效，-1 代表倒档 R；0 代表空挡 N；大于 0 代表前进档 D；
+    /// 车辆档位	最小值：-1，最大值 14 ，
+    /// 0x0F表示无效，
+    /// -1 代表倒档 R；
+    /// 0 代表空挡 N；
+    /// 大于 0 代表前进档 D；
     /// </summary>
     public short? Gear { get; set; }
 
@@ -25,4 +29,9 @@ public class CarStatus
     /// 3：无效数据
     /// </summary>
     public byte? LockStatus { get; set; }
+    
+    /// <summary>
+    /// 
+    /// </summary>
+    public byte? MainRelay { get; set; }
 }
